@@ -6,6 +6,11 @@ set(PROJECT_DESCRIPTION "C/C++ WebRTC network library featuring Data Channels, M
 
 include(GNUInstallDirs)
 
+if(SANITIZE)
+	add_compile_options(-fsanitize=${SANITIZE} -fno-omit-frame-pointer -fno-sanitize-recover=all)
+	add_link_options(-fsanitize=${SANITIZE})
+endif()
+
 # Options
 option(BUILD_SHARED_LIBS "Build shared library" ON)
 option(BUILD_SHARED_DEPS_LIBS "Build submodules as shared libraries" OFF)
@@ -26,6 +31,9 @@ option(WARNINGS_AS_ERRORS "Treat warnings as errors" OFF)
 option(CAPI_STDCALL "Set calling convention of C API callbacks stdcall" OFF)
 option(SCTP_DEBUG "Enable SCTP debugging output to verbose log" OFF)
 option(RTC_UPDATE_VERSION_HEADER "Enable updating the version header" OFF)
+option(CODE_COVERAGE "Instrument the library and tests for code coverage (GCC/Clang)" OFF)
+set(SANITIZE "" CACHE STRING "Comma-separated sanitizers to enable, e.g. address,undefined or thread")
+set(UNIT_TEST_PATTERNS "*;impl/*" CACHE STRING "Glob patterns under test/unit selecting the unit test files to build")
 
 if(NOT NO_MEDIA AND NOT PREFER_SYSTEM_LIB)
 	# libsrtp2 v2.7.0 requires cmake >= v3.21.0
@@ -615,6 +623,38 @@ if(NOT NO_TESTS)
 	target_compile_definitions(datachannel-benchmark PRIVATE BENCHMARK_MAIN=1)
 	target_include_directories(datachannel-benchmark PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 	target_link_libraries(datachannel-benchmark datachannel Threads::Threads)
+
+	# Unit tests: one test file per source file, linked statically to reach the implementation
+	set(UNIT_TESTS_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/test/unit/main.cpp)
+	foreach(UNIT_TEST_PATTERN ${UNIT_TEST_PATTERNS})
+		file(GLOB UNIT_TEST_MATCHES CONFIGURE_DEPENDS
+			${CMAKE_CURRENT_SOURCE_DIR}/test/unit/${UNIT_TEST_PATTERN}.cpp)
+		list(APPEND UNIT_TESTS_SOURCES ${UNIT_TEST_MATCHES})
+	endforeach()
+	list(REMOVE_DUPLICATES UNIT_TESTS_SOURCES)
+
+	add_executable(datachannel-unit-tests ${UNIT_TESTS_SOURCES})
+	set_target_properties(datachannel-unit-tests PROPERTIES
+		CXX_STANDARD 17
+		OUTPUT_NAME unit-tests)
+	target_include_directories(datachannel-unit-tests PRIVATE
+		${CMAKE_CURRENT_SOURCE_DIR}/include/rtc
+		${CMAKE_CURRENT_SOURCE_DIR}/src
+		${CMAKE_CURRENT_SOURCE_DIR}/test/unit)
+	target_compile_definitions(datachannel-unit-tests PRIVATE
+		$<TARGET_PROPERTY:datachannel-static,COMPILE_DEFINITIONS>)
+	target_link_libraries(datachannel-unit-tests
+		datachannel-static
+		$<TARGET_PROPERTY:datachannel-static,LINK_LIBRARIES>)
+endif()
+
+if(CODE_COVERAGE)
+	foreach(COVERAGE_TARGET datachannel datachannel-static datachannel-tests datachannel-unit-tests)
+		if(TARGET ${COVERAGE_TARGET})
+			target_compile_options(${COVERAGE_TARGET} PRIVATE --coverage -O0 -g)
+			target_link_options(${COVERAGE_TARGET} PRIVATE --coverage)
+		endif()
+	endforeach()
 endif()
 
 # Examples
