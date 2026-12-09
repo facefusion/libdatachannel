@@ -73,6 +73,9 @@ or crashes from API misuse or configuration; **low** = wrong values with limited
 | 48 | `src/rtp.cpp:905-914` | `RtpRtx::copyTo` returns `totalSize` for a packet 2 bytes shorter and leaves the RTX SSRC in place | `rtp.cpp` `RtpRtx.copyTo_returnsNewSize` |
 | 49 | `src/h264rtppacketizer.cpp:44,55`, `src/h265rtppacketizer.cpp:44,55` | Length-separator mode hits an `assert` on truncated input before the graceful "ignoring" branch (debug abort) | `h264rtppacketizer.cpp` `H264RtpPacketizer.splitFrame_lengthTruncated`, `h265rtppacketizer.cpp` `…_lengthTruncated` |
 | 50 | `src/rtppacketizer.cpp:202` | `memcpy(dst, nullptr, 0)` for an empty payload (also via an H264 frame without start code) | `rtppacketizer.cpp` `RtpPacketizer.packetize_emptyPayload`, `h264rtppacketizer.cpp` `H264RtpPacketizer.splitFrame_noStartCode` |
+| 60 | `src/impl/sctptransport.cpp:800-833` | Deprecated partial PPIDs (52, 54) resize the reassembly buffer to `mMaxMessageSize` unconditionally: a legacy peer's "abc" + "def" arrives as "abc" padded with zeros to 256 KiB, and "def" is lost | `impl/sctptransport.cpp` `SctpTransport.processData_partialString`, `processData_partialBinary` |
+| 61 | `src/impl/tlstransport.cpp:813` | `SSL_shutdown()` output is never flushed, so `close_notify` is not sent and the peer cannot tell a clean close from a truncation | `impl/tlstransport.cpp` `TlsTransport.stop_sendsCloseNotify` |
+| 62 | `src/impl/dtlssrtptransport.cpp` (`sendMedia`) | The DSCP the caller set is lost: the encrypted copy made by `make_message(size, orig)` resets it, so audio goes out marked as video (AF42 instead of EF) | `impl/dtlssrtptransport.cpp` `DtlsSrtpTransport.sendMedia_customDscp` |
 
 ## Low
 
