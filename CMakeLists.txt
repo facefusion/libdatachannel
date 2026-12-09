@@ -650,7 +650,9 @@ if(NOT NO_TESTS)
 	# Integration tests: end to end over loopback, sharing the unit test runner
 	add_executable(datachannel-integration-tests EXCLUDE_FROM_ALL
 		test/unit/main.cpp
-		test/integration/packet_loss.cpp)
+		test/integration/packet_loss.cpp
+		test/integration/malformed_rtp.cpp
+		test/integration/network_conditions.cpp)
 	set_target_properties(datachannel-integration-tests PROPERTIES
 		CXX_STANDARD 17
 		OUTPUT_NAME integration-tests)

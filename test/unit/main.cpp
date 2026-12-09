@@ -20,6 +20,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cstdlib>
 #include <iostream>
 
 using namespace std::chrono;
@@ -59,7 +60,9 @@ int main(int argc, char **argv) {
 		return 0;
 	}
 
-	rtc::InitLogger(rtc::LogLevel::None);
+	// RTC_TEST_LOG=1..6 shows the library's log (Fatal to Verbose) for debugging a test
+	const char *logLevel = std::getenv("RTC_TEST_LOG");
+	rtc::InitLogger(logLevel ? static_cast<rtc::LogLevel>(std::atoi(logLevel)) : rtc::LogLevel::None);
 
 	int passed = 0;
 	std::vector<std::string> failures;

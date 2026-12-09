@@ -93,6 +93,49 @@ facefusion chooses AV1 whenever the browser offers it, so on a lossy link its de
   `integration-tests PacketLoss.AV1_` (see "Packet loss matrix" below): random loss, a burst, a lost first or middle
   packet and an early marker packet all deliver corrupted frames.
 
+How a frame gets corrupted, from `reassemble`:
+
+1. Lost middle fragment: packet n ends with a fragment (Y bit), packet n+1 is lost, packet n+2 starts with a
+   continuation (Z bit). `pendingFragment` collects the bytes of n and n+2 and emits them as one OBU with a new size
+   field. In the matrix the first byte (OBU header) matches and everything after it differs.
+2. Lost first packet: the first packet in the buffer has the Z bit, so its first element is the tail of an OBU whose
+   header was lost. `pendingFragment` is empty, the tail is treated as a whole OBU and its first payload byte is read
+   as the OBU header. In the matrix not even the first byte matches.
+3. Early marker: the marker packet flushes the buffer while the packet ahead of it is still in flight (case 1), then
+   the late packet starts a new buffer with the old timestamp.
+
+A lost last packet did not corrupt anything in the matrix, because each test frame is a single OBU: the unfinished
+fragment stays in `pendingFragment` and the frame comes out empty, so nothing is emitted. With several OBUs per frame,
+as real encoders produce, the same loss should deliver a frame without its last OBU. This is not covered by a test yet.
+
+Proposed fix (not compiled or run): drop the temporal unit on any gap, like VP8 and VP9.
+
+```cpp
+// AV1RtpDepacketizer::reassemble
+uint16_t expectedSeqNumber = firstRtpHeader->seqNumber();
+
+// The marker bit is set on the last packet of a temporal unit: without it the tail was lost
+if (!reinterpret_cast<const RtpHeader *>((*buffer.rbegin())->data())->marker())
+	return nullptr;
+
+for (const auto &packet : buffer) {
+	auto rtpHeader = reinterpret_cast<const RtpHeader *>(packet->data());
+	if (rtpHeader->seqNumber() != expectedSeqNumber) // uint16_t arithmetic wraps at 65535
+		return nullptr;
+	expectedSeqNumber = rtpHeader->seqNumber() + 1;
+	// ... existing code; the check must come before the `continue` for packets without payload
+
+	if (isFirst && zBit && pendingFragment.empty())
+		return nullptr; // continuation whose start was lost
+	// ...
+}
+
+if (!pendingFragment.empty())
+	return nullptr; // last fragment never completed
+```
+
+Enabling `AV1RtpDepacketizer.reassemble_lostMiddleFragment` and the five disabled `PacketLoss.AV1_*` tests verifies it.
+
 ### 6. H264 and H265 deliver truncated and empty frames under packet loss (high)
 
 `src/h264rtpdepacketizer.cpp:48-136`, `src/h265rtpdepacketizer.cpp` (same structure): when an FU-A/FU fragment is
@@ -115,6 +158,45 @@ unit) and should be changed with the fix.
   depacketizers do; never return an empty frame. The early-marker case needs the same marker check in the base
   `VideoRtpDepacketizer`, so a lone late packet is not emitted as a frame.
 
+### 7. One malformed packet stops an H264 stream for good (critical, end-to-end confirmation of unit bug 2)
+
+`MalformedRtp.H264_ZeroPayload` and `MalformedRtp.H264_CsrcOverflow`: a single authenticated RTP packet whose payload
+starts with NAL type 0 (a zeroed payload, or a CSRC count of 15 that shifts the payload start) makes
+`H264RtpDepacketizer::reassemble` throw. `VideoRtpDepacketizer` never clears its buffer after the exception
+(`src/rtpdepacketizer.cpp:89-102`), so every later packet re-runs the same failing reassembly: 29 to 37 of the
+remaining 44 frames never arrive and the track stays dead until it is recreated. Any peer can send this, and so can
+a buggy encoder. H265 survives the same packets because NAL type 0 is valid there.
+
+### 8. The OpenSSL DTLS transport loses track of its scheduled receives (medium)
+
+`src/impl/dtlstransport.cpp:32-42, 947, 1034-1060`: `enqueueRecv()` counts pending `doRecv` tasks in
+`mPendingRecvCount` and skips enqueueing while one is pending. `handleTimeout()` also schedules `doRecv` for the
+retransmission timer, but without incrementing the counter, while `doRecv` always decrements it. After the first
+timer the counter is negative for the rest of the connection, so:
+
+- coalescing never happens again: every incoming DTLS record queues its own thread pool task;
+- during the handshake each of those `doRecv` calls ends in `handleTimeout()`, which arms another retransmission timer.
+  Timer chains pile up with every handshake packet received; the verbose log of a lossy handshake shows 8 timers
+  re-armed within the same millisecond.
+
+DTLS still retransmits correctly (OpenSSL only resends when its own timer expired), so the visible cost is CPU and
+thread pool load. Whether it plays a part in 9 is not established. Fix: increment `mPendingRecvCount` before
+scheduling the timer, or keep timers out of the counter and track a single armed timer.
+
+### 9. Lossy handshakes can end half-open (unconfirmed)
+
+Seen but not yet reproduced reliably:
+
+- With 20% loss and 10% duplication from the start, one peer finished the DTLS handshake (Connected, SCTP started)
+  while the other retransmitted until "Handshake timeout" (Failed) in 1 of 3 runs. The connected peer is only told
+  when ICE consent fails.
+- With half of one direction lost from the start, the connection opened or failed within 33 s in 8 of 9 runs; once it
+  had done neither after 45 s.
+
+`Network.connect_extremeLoss_reportsOutcome` (passes in the normal case) checks the outcome is reported within 45 s.
+DTLS itself behaves as specified under such loss: it retransmits after 1, 2, 4, 8 and 16 s and fails the handshake
+after about 31 s.
+
 ## Packet loss matrix
 
 `test/integration/packet_loss.cpp` (target `datachannel-integration-tests`, binary `integration-tests`) streams 50
@@ -135,6 +217,49 @@ did not touch arrives.
 48 tests pass, 3 runs out of 3 under ASan and UBSan; the 19 failing ones are disabled as bug reproducers. Bug 21 of
 `BUGS-VIA-UNIT-TESTS.md` (sequence comparison not wrap-aware) is not visible here: the packet after 65535 belongs to
 the frame that is already damaged.
+
+## Malformed RTP matrix
+
+`test/integration/malformed_rtp.cpp`: a handler after the sender's packetizer damages one packet of every fifth frame,
+or the stream itself, before SRTP, so the receiver authenticates the damage like traffic from a broken or malicious
+peer. 15 kinds of damage for each of the 6 codecs:
+
+- headers: cut to 8 bytes, empty payload, X bit without an extension, padding length 255, CSRC count 15, RTP
+  version 1, payload type 127;
+- payloads: random bytes, inverted first byte (codec descriptor), all zeros, an extra marker bit splitting a frame;
+- stream: marker bit missing, timestamp going backwards, timestamp reused, sequence numbers jumping by 20000.
+
+The checks: no crash or sanitizer report, every undamaged frame arrives intact (the stream recovers), corrupted frames
+only ever carry a damaged frame's timestamp, and stream anomalies corrupt nothing. 88 of 90 pass; the two failures are
+bug 7. No sanitizer report in any case.
+
+## Weak networks
+
+`test/integration/network_conditions.cpp` puts a UDP relay between the two peers (candidates are rewritten to point
+at it), so every ICE, DTLS, SCTP, RTP and RTCP packet crosses an impaired path: latency, jitter, random and
+Gilbert-Elliott burst loss, duplication, a bandwidth limit with a finite router queue (tail drop), a path MTU,
+blackouts, asymmetric conditions and a NAT rebinding.
+
+What held up (38 tests, all passing):
+
+- Connecting at 600 ms round trip, at 20% loss, under burst loss, at 32 kbit/s, with 30% duplication, with 50 ms
+  jitter, and on a 1000-byte path MTU (with `Configuration::mtu` set, 64 KB messages also arrive; without it, small
+  messages still work).
+- Reliable data channels stay exact and in order over a mobile-like link (60 ms, 20 ms jitter, 2% loss), 15% loss,
+  5% loss with 256 KB messages, duplication plus reordering, a 512 kbit/s bottleneck with a shallow queue, and 50% loss
+  of the return path.
+- An unreliable channel (`maxRetransmits = 0`) at 20% loss and 10% duplication delivers about 80% of the messages,
+  never duplicated, reordered or corrupted.
+- A 3 s blackout: the connection survives and messages sent during it arrive afterwards. A permanent blackout is
+  reported as disconnected or failed within ICE consent freshness. A NAT rebinding either recovers or is reported.
+  Closing during a blackout returns at once.
+- Media over mobile, jittery (20 ms ± 25 ms), congested (400 kbit/s), bursty and 0.6 s outage links: VP8, VP9 and
+  Opus never deliver a corrupted or duplicated frame and recover fully once the link is clean.
+
+What did not: AV1, H264 and H265 deliver corrupted frames under every condition except the outage (12 tests, disabled
+as bugs 5 and 6). **Jitter alone, with no loss at all, is enough:** 25 ms of jitter reorders packets inside a frame,
+and the marker packet arriving early flushes an incomplete frame. On Wi-Fi this is the normal case, so for AV1 users
+such as facefusion bug 5 matters even on links without packet loss.
 
 ## facefusion integration issues (client side)
 
