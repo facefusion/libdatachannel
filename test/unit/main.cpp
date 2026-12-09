@@ -76,10 +76,11 @@ int main(int argc, char **argv) {
 		} catch (const unit::Failure &e) {
 			error = e.what();
 		} catch (const std::exception &e) {
-			error = test.file + ":" + std::to_string(test.line) +
-			        ": uncaught exception: " + e.what();
+			error =
+			    test.file + ":" + std::to_string(test.line) + ": uncaught exception: " + e.what();
 		} catch (...) {
-			error = test.file + ":" + std::to_string(test.line) + ": uncaught non-standard exception";
+			error =
+			    test.file + ":" + std::to_string(test.line) + ": uncaught non-standard exception";
 		}
 		const auto elapsed = duration_cast<milliseconds>(steady_clock::now() - testStart).count();
 

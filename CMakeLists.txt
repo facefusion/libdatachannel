@@ -633,7 +633,7 @@ if(NOT NO_TESTS)
 	endforeach()
 	list(REMOVE_DUPLICATES UNIT_TESTS_SOURCES)
 
-	add_executable(datachannel-unit-tests ${UNIT_TESTS_SOURCES})
+	add_executable(datachannel-unit-tests EXCLUDE_FROM_ALL ${UNIT_TESTS_SOURCES})
 	set_target_properties(datachannel-unit-tests PROPERTIES
 		CXX_STANDARD 17
 		OUTPUT_NAME unit-tests)

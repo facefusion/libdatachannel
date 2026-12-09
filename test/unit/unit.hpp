@@ -58,13 +58,15 @@ struct Registrar {
 
 template <typename T, typename = void> struct is_streamable : std::false_type {};
 template <typename T>
-struct is_streamable<T, std::void_t<decltype(std::declval<std::ostream &>() << std::declval<const T &>())>>
+struct is_streamable<
+    T, std::void_t<decltype(std::declval<std::ostream &>() << std::declval<const T &>())>>
     : std::true_type {};
 
 template <typename T, typename = void> struct is_iterable : std::false_type {};
 template <typename T>
 struct is_iterable<T, std::void_t<decltype(std::begin(std::declval<const T &>())),
-                                  decltype(std::end(std::declval<const T &>()))>> : std::true_type {};
+                                  decltype(std::end(std::declval<const T &>()))>> : std::true_type {
+};
 
 template <typename T> std::string show(const T &value) {
 	std::ostringstream out;
@@ -126,7 +128,7 @@ void compare(bool result, const A &a, const B &b, const char *op, const char *ex
 
 #define TEST(Suite, Name)                                                                          \
 	static void unit_test_##Suite##_##Name();                                                      \
-	static const ::unit::Registrar unit_registrar_##Suite##_##Name(                               \
+	static const ::unit::Registrar unit_registrar_##Suite##_##Name(                                \
 	    #Suite, #Name, &unit_test_##Suite##_##Name, __FILE__, __LINE__);                           \
 	static void unit_test_##Suite##_##Name()
 
@@ -142,7 +144,7 @@ void compare(bool result, const A &a, const B &b, const char *op, const char *ex
 	do {                                                                                           \
 		const auto &unit_a = (a);                                                                  \
 		const auto &unit_b = (b);                                                                  \
-		::unit::compare(static_cast<bool>(unit_a op unit_b), unit_a, unit_b, #op, #a, #b,         \
+		::unit::compare(static_cast<bool>(unit_a op unit_b), unit_a, unit_b, #op, #a, #b,          \
 		                __FILE__, __LINE__);                                                       \
 	} while (0)
 
@@ -165,7 +167,7 @@ void compare(bool result, const A &a, const B &b, const char *op, const char *ex
 			             "expected " #expression " to throw " #Exception ", threw another type");  \
 		}                                                                                          \
 		if (!unit_thrown)                                                                          \
-			::unit::fail(__FILE__, __LINE__, "expected " #expression " to throw " #Exception);    \
+			::unit::fail(__FILE__, __LINE__, "expected " #expression " to throw " #Exception);     \
 	} while (0)
 
 #define CHECK_THROWS(expression) CHECK_THROWS_AS(expression, std::exception)

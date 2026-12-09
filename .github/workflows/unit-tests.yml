@@ -1,0 +1,52 @@
+name: Unit tests
+on:
+  push:
+    branches:
+    - master
+  pull_request:
+
+jobs:
+  unit-tests-linux:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+      with:
+        submodules: recursive
+        fetch-depth: 1
+
+    - name: Install packages
+      run: sudo apt update && sudo apt install libssl-dev
+
+    - name: Check every source file and function has a test
+      run: python3 test/unit/tools/test_map.py --strict --quiet
+
+    - name: cmake
+      run: cmake -B build -DCMAKE_BUILD_TYPE=Debug -DUSE_GNUTLS=0 -DNO_EXAMPLES=1 -DSANITIZE=address,undefined
+
+    - name: make
+      run: cmake --build build --target datachannel-unit-tests -j4
+
+    - name: test
+      run: ./build/unit-tests
+
+  unit-tests-nomedia:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v6
+      with:
+        submodules: recursive
+        fetch-depth: 1
+
+    - name: Install packages
+      run: sudo apt update && sudo apt install libssl-dev
+
+    - name: cmake
+      run: cmake -B build -DUSE_GNUTLS=0 -DNO_MEDIA=1 -DNO_EXAMPLES=1
+
+    - name: make
+      run: cmake --build build --target datachannel-unit-tests -j4
+
+    - name: test
+      run: ./build/unit-tests
