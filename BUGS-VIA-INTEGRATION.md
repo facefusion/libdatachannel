@@ -51,8 +51,8 @@ hangs forever. `DOC.md` says `rtcCleanup` destroys remaining objects, so this is
 so `userPointerMap` and `mutex` are gone before `peerConnectionMap`. Destroying the remaining peer connections then
 fires callbacks that read the freed `userPointerMap`.
 
-- Trigger: exit the process without deleting every peer connection or calling `rtcCleanup()`. facefusion does
-  exactly this on shutdown, and Python exits do not run user cleanup for objects held by daemon threads.
+- Trigger: exit the process without deleting every peer connection or calling `rtcCleanup()`. ctypes clients hit
+  this easily: Python exits do not run user cleanup for objects held by daemon threads.
 - Reproduce: connect a session, then `sys.exit(0)` with the ASan build: `AddressSanitizer: heap-use-after-free in
   getUserPointer src/capi.cpp:46`.
 - Fix: bundle the maps and mutex in one leaked singleton (never destroyed), or clear them before exit.
@@ -65,16 +65,16 @@ reporters, a NACK responder holding up to 512 sent packets) until `rtcDeleteTrac
 `rtcCleanup`. `DOC.md` does not say that tracks outlive their peer connection, and stale track ids keep accepting
 calls (`rtcSetTrackRtpTimestamp` returns `RTC_ERR_SUCCESS` on a track of a deleted peer connection).
 
-- facefusion never calls `rtcDeleteTrack`. `capi_churn` (200 sessions):
-  - facefusion's pattern: heap grows **~177 KiB per session**, linearly, released only by `rtcCleanup`.
+- `capi_churn` (200 sessions):
+  - deleting only the peer connection: heap grows **~177 KiB per session**, linearly, released only by `rtcCleanup`.
   - with `rtcDeleteTrack` for every track: ~15 KiB/session at first, flattening to ~1.5 KiB/session after
     800 sessions, all released by `rtcCleanup` (LeakSanitizer finds no unreachable leak). Most likely usrsctp's
     time-wait bookkeeping for closed associations, which is bounded by the session rate; not confirmed.
 - Reproduce: scenario `tracks_after_delete` (4/4 tracks still registered), `churn` vs `churn_delete_tracks`.
 - Fix options: delete a peer connection's tracks and data channels in `rtcDeletePeerConnection`, or document that
-  they must be deleted separately. facefusion should call `rtcDeleteTrack` for each of its four tracks.
+  they must be deleted separately.
 
-### 5. AV1 delivers corrupted frames under packet loss (high for facefusion)
+### 5. AV1 delivers corrupted frames under packet loss (high)
 
 With bug 1 patched in a scratch build, 5% random packet loss before facefusion's depacketizers gives:
 
@@ -87,7 +87,6 @@ With bug 1 patched in a scratch build, 5% random packet loss before facefusion's
 The AV1 depacketizer (`src/av1rtpdepacketizer.cpp`) never checks sequence numbers, so OBU fragments on both sides of
 a lost packet are joined into one corrupt OBU and handed to the application as a complete frame (also found by the
 unit tests: `AV1RtpDepacketizer.reassemble_lostMiddleFragment`). Reordering by one packet gives the same result.
-facefusion chooses AV1 whenever the browser offers it, so on a lossy link its decoder is fed broken frames.
 
 - Reproduce: scenarios `loss_av1`, `reorder_av1` against a build with the fix for bug 1, or without it
   `integration-tests PacketLoss.AV1_` (see "Packet loss matrix" below): random loss, a burst, a lost first or middle
@@ -259,46 +258,7 @@ What held up (38 tests, all passing):
 What did not: AV1, H264 and H265 deliver corrupted frames under every condition except the outage (12 tests, disabled
 as bugs 5 and 6). **Jitter alone, with no loss at all, is enough:** 25 ms of jitter reorders packets inside a frame,
 and the marker packet arriving early flushes an incomplete frame. On Wi-Fi this is the normal case, so for AV1 users
-such as facefusion bug 5 matters even on links without packet loss.
-
-## facefusion integration issues (client side)
-
-| # | Where (facefusion `v4`) | Issue | Effect |
-|---|---|---|---|
-| A | `apis/stream_manager.py`, `rtc.py` | Deletes only the peer connection, never the four tracks | Memory grows ~177 KiB per stream session (bug 4) |
-| B | shutdown | No `rtcCleanup()` before exit, peers may still exist | Use-after-free at exit (bug 3); after bug 2 is fixed `rtcCleanup()` is the safe way out |
-| C | `rtc.py:create_*_track_init` | mids `0`-`3` are hardcoded instead of taken from the offer | A browser that numbers transceivers differently gets an answer whose tracks never open or never receive frames, with no error: mids `1,0,3,2` → open, 0 frames; `video0…` → never open |
-| D | `rtc.py:get_payload_type` | `if payload_type_total:` treats negative error codes as success | Harmless today (reads a zeroed buffer), but `RTC_ERR_TOO_SMALL` with more than 16 payload types turns into "codec not offered" |
-| E | `rtc.py:add_*_track` | Passes a `rtcPacketizerInit` to `rtcSetVP8Depacketizer`, `rtcSetVP9Depacketizer`, `rtcSetOpusDepacketizer`, which take no such argument | Ignored by the C ABI; misleading |
-| F | `apis/stream_event.py:dispatch_frame` | Reads the frame timestamp as a `uint32` at offset 0 of `rtcFrameInfo` | Correct for the current layout only; breaks silently if a field is ever added in front |
-| G | receive chain | No NACK generator on the receiving side (libdatachannel only has the sender-side responder) | Any lost packet loses the whole frame; with the ASan build a 4 MB frame was lost on loopback |
-
-Suggested facefusion changes for A, B and D (sketch against `v4`):
-
-```python
-# rtc.py
-def delete_peer(rtc_peer : RtcPeer) -> None:
-	datachannel_library = datachannel_module.create_static_library()
-	peer_connection = rtc_peer.get('peer_connection')
-
-	if peer_connection:
-		datachannel_library.rtcDeletePeerConnection(peer_connection)
-
-		for media in ('video', 'audio'):
-			if rtc_peer.get(media):
-				datachannel_library.rtcDeleteTrack(rtc_peer.get(media).get('sender_track'))
-				datachannel_library.rtcDeleteTrack(rtc_peer.get(media).get('receiver_track'))
-
-
-def get_payload_type(sdp_offer : SdpOffer, codec : AudioCodec | VideoCodec) -> int:
-	...
-	if payload_type_total > 0:
-		return payload_type_buffer[0]
-	return 0
-
-# on shutdown, once every peer is deleted (and after bug 2 is fixed even with peers alive)
-datachannel_module.create_static_library().rtcCleanup()
-```
+bug 5 matters even on links without packet loss.
 
 ## What held up
 
