@@ -646,6 +646,18 @@ if(NOT NO_TESTS)
 	target_link_libraries(datachannel-unit-tests
 		datachannel-static
 		$<TARGET_PROPERTY:datachannel-static,LINK_LIBRARIES>)
+
+	# Integration tests: end to end over loopback, sharing the unit test runner
+	add_executable(datachannel-integration-tests EXCLUDE_FROM_ALL
+		test/unit/main.cpp
+		test/integration/packet_loss.cpp)
+	set_target_properties(datachannel-integration-tests PROPERTIES
+		CXX_STANDARD 17
+		OUTPUT_NAME integration-tests)
+	target_include_directories(datachannel-integration-tests PRIVATE
+		${CMAKE_CURRENT_SOURCE_DIR}/include/rtc
+		${CMAKE_CURRENT_SOURCE_DIR}/test/unit)
+	target_link_libraries(datachannel-integration-tests datachannel-static)
 endif()
 
 if(CODE_COVERAGE)

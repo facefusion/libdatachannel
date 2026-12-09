@@ -25,10 +25,13 @@ jobs:
       run: cmake -B build -DCMAKE_BUILD_TYPE=Debug -DUSE_GNUTLS=0 -DNO_EXAMPLES=1 -DSANITIZE=address,undefined
 
     - name: make
-      run: cmake --build build --target datachannel-unit-tests -j4
+      run: cmake --build build --target datachannel-unit-tests datachannel-integration-tests -j4
 
     - name: test
       run: ./build/unit-tests
+
+    - name: integration test
+      run: ./build/integration-tests
 
   unit-tests-nomedia:
     runs-on: ubuntu-latest

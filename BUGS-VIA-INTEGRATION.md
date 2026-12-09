@@ -89,7 +89,52 @@ a lost packet are joined into one corrupt OBU and handed to the application as a
 unit tests: `AV1RtpDepacketizer.reassemble_lostMiddleFragment`). Reordering by one packet gives the same result.
 facefusion chooses AV1 whenever the browser offers it, so on a lossy link its decoder is fed broken frames.
 
-- Reproduce: scenarios `loss_av1`, `reorder_av1` against a build with the fix for bug 1.
+- Reproduce: scenarios `loss_av1`, `reorder_av1` against a build with the fix for bug 1, or without it
+  `integration-tests PacketLoss.AV1_` (see "Packet loss matrix" below): random loss, a burst, a lost first or middle
+  packet and an early marker packet all deliver corrupted frames.
+
+### 6. H264 and H265 deliver truncated and empty frames under packet loss (high)
+
+`src/h264rtpdepacketizer.cpp:48-136`, `src/h265rtpdepacketizer.cpp` (same structure): when an FU-A/FU fragment is
+lost, `reassemble` stops appending the rest of that NAL unit but keeps the part already copied into the frame, and
+returns the frame even when it ends up empty. The application receives:
+
+| Lost or reordered packet | Delivered frame |
+|---|---|
+| a middle or later fragment | the frame cut off at the loss (2,335 of 3,505 bytes) |
+| the last fragment (marker) | the frame without its tail, flushed when the next timestamp arrives |
+| the first fragment, or sequence number 65535 at wraparound | an empty frame (0 bytes) |
+| the marker packet arriving before the one ahead of it | the truncated frame, then the late packet alone as a second frame with the same timestamp |
+
+A truncated slice NAL unit is undecodable, and nothing tells the application it is incomplete. The unit test
+`H264RtpDepacketizer.reassemble_fuALossDiscardsFollowingFragments` asserts this output (a cut-off `0x65 0x01` NAL
+unit) and should be changed with the fix.
+
+- Reproduce: `integration-tests PacketLoss.H264_` and `PacketLoss.H265_` (7 patterns each, disabled as `#if 0 // BUG`).
+- Fix: drop the whole frame when the sequence has a gap or the last packet lacks the marker bit, as the VP8 and VP9
+  depacketizers do; never return an empty frame. The early-marker case needs the same marker check in the base
+  `VideoRtpDepacketizer`, so a lone late packet is not emitted as a frame.
+
+## Packet loss matrix
+
+`test/integration/packet_loss.cpp` (target `datachannel-integration-tests`, binary `integration-tests`) streams 50
+frames over loopback for every codec while a media handler on the sending side drops, reorders or duplicates RTP
+packets. It does not use the media interceptor, so it runs on an unpatched library. Each test checks that every
+delivered frame is byte-identical to the sent one, that no frame is delivered twice, and that every frame the pattern
+did not touch arrives.
+
+| Codec | None | Random 5% | Burst | First | Middle | Last | Whole frame | Reorder in frame | Early marker | Frame late | Duplicate | Loss at 65535 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| VP8 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| VP9 | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass | pass |
+| AV1 | pass | **3 corrupt** | **8** | **8** | **8** | pass | pass | pass | **8** | pass | pass | pass |
+| H264 | pass | **6 corrupt** | **16** | **8 empty** | **8 truncated** | **8 truncated** | pass | pass | **16** | pass | pass | **1 empty** |
+| H265 | pass | **6 corrupt** | **16** | **8 empty** | **8 truncated** | **8 truncated** | pass | pass | **16** | pass | pass | **1 empty** |
+| Opus | pass | pass | pass | n/a | n/a | n/a | pass | n/a | n/a | pass | pass | pass |
+
+48 tests pass, 3 runs out of 3 under ASan and UBSan; the 19 failing ones are disabled as bug reproducers. Bug 21 of
+`BUGS-VIA-UNIT-TESTS.md` (sequence comparison not wrap-aware) is not visible here: the packet after 65535 belongs to
+the frame that is already damaged.
 
 ## facefusion integration issues (client side)
 
