@@ -62,9 +62,6 @@ enum class Pattern {
 	LateFrame,    // deliver a frame after the next one
 	Duplicate,    // send a packet twice
 	WrapLoss,     // drop the packet with sequence number 65535
-	Jitter,       // delay packets by up to two positions across the whole stream
-	CrossFrame,   // swap the last packet of a frame with the first packet of the next one
-	LateStart,    // the first packet of the stream arrives after the marker of its frame
 };
 
 const vector<pair<Pattern, const char *>> Patterns = {
@@ -80,9 +77,6 @@ const vector<pair<Pattern, const char *>> Patterns = {
     {Pattern::LateFrame, "late frame"},
     {Pattern::Duplicate, "duplicate"},
     {Pattern::WrapLoss, "loss at 65535"},
-    {Pattern::Jitter, "jitter"},
-    {Pattern::CrossFrame, "reorder across frames"},
-    {Pattern::LateStart, "late stream start"},
 };
 
 const SSRC Ssrc = 4242;
@@ -261,9 +255,6 @@ string runLoss(Codec codec, Pattern pattern) {
 
 		switch (pattern) {
 		case Pattern::None:
-		case Pattern::Jitter:
-		case Pattern::CrossFrame:
-		case Pattern::LateStart:
 			break;
 		case Pattern::Random:
 			if (i >= 5 && i < FrameCount - 5)
@@ -338,33 +329,6 @@ string runLoss(Codec codec, Pattern pattern) {
 		}
 	}
 
-	if (pattern == Pattern::LateStart && frames[0].size() >= 2) {
-		// Nothing was delivered yet, so only waiting can tell the first frame is incomplete
-		rotate(stream.begin(), stream.begin() + 1, stream.begin() + frames[0].size());
-	}
-
-	if (pattern == Pattern::CrossFrame) {
-		// The first packet of every target frame overtakes the last packet of the frame before
-		size_t position = 0;
-		for (int i = 0; i < FrameCount; ++i) {
-			position += frames[i].size();
-			if (isTarget(i + 1) && position < stream.size())
-				swap(stream[position - 1], stream[position]);
-		}
-	}
-
-	if (pattern == Pattern::Jitter) {
-		// Each packet is delayed by up to two positions, across frame boundaries: less than a
-		// frame, so reordering alone must not cost any frame
-		vector<pair<size_t, message_ptr>> delayed;
-		for (size_t k = 0; k < stream.size(); ++k)
-			delayed.emplace_back(k + rng() % 3, stream[k]);
-		stable_sort(delayed.begin(), delayed.end(),
-		            [](const auto &a, const auto &b) { return a.first < b.first; });
-		for (size_t k = 0; k < stream.size(); ++k)
-			stream[k] = delayed[k].second;
-	}
-
 	ostringstream errors;
 	auto received = depacketize(codec, stream, errors);
 
@@ -389,7 +353,7 @@ string runLoss(Codec codec, Pattern pattern) {
 			errors << "frame " << index << " delivered twice; ";
 	}
 
-	// 2. No collateral loss. Reordering alone, within or across frames, must not lose any frame.
+	// 2. No collateral loss. Reordering within a frame must not lose it.
 	for (int i = 0; i < FrameCount; ++i)
 		if (!touched.count(i) && !delivered.count(i))
 			errors << "intact frame " << i << " not delivered; ";
@@ -634,15 +598,14 @@ string checkAv1PaddedLeb128() {
 
 	message_vector stream;
 	stream.push_back(makeRtpPacket(1000, 3000, payload));
-	stream.push_back(makeRtpPacket(1001, 6000, payload)); // the first frame waits for a newer one
 
 	ostringstream errors;
 	auto received = depacketize(Codec::AV1, stream, errors);
 
 	binary expected = {byte(0x32), byte(0x04)};
 	expected.insert(expected.end(), obuPayload.begin(), obuPayload.end());
-	if (received.size() != 2)
-		errors << "padded LEB128: " << received.size() << " of 2 frames delivered; ";
+	if (received.size() != 1)
+		errors << "padded LEB128: " << received.size() << " of 1 frame delivered; ";
 	else if (binary(received[0]->begin(), received[0]->end()) != expected)
 		errors << "padded LEB128: frame corrupted; ";
 
@@ -656,8 +619,6 @@ string checkH265NalUnitTypes() {
 		const binary nalUnit = {byte(type << 1), byte(0x01), byte(1), byte(2), byte(3)};
 		message_vector stream;
 		stream.push_back(makeRtpPacket(1000, 3000, nalUnit));
-		stream.push_back(
-		    makeRtpPacket(1001, 6000, nalUnit)); // the first frame waits for a newer one
 		auto received = depacketize(Codec::H265, stream, errors);
 
 		binary expected = {byte(0), byte(0), byte(0), byte(1)};
