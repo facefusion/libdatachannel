@@ -160,8 +160,10 @@ void VideoRtpDepacketizer::process(message_vector &result) {
 		auto first = mBuffer.begin();
 		auto last = frameEnd(first, mBuffer.end());
 
-		// The frame follows the previous one without a gap: deliver it as soon as it is complete
-		bool continuous = !mNextSeqNumber || rtpHeader(*first)->seqNumber() == *mNextSeqNumber;
+		// The frame follows the previous one without a gap: deliver it as soon as it is complete.
+		// The first frame of the stream has no previous one, so its leading packets may still be
+		// in flight: it waits like a frame after a gap.
+		bool continuous = mNextSeqNumber && rtpHeader(*first)->seqNumber() == *mNextSeqNumber;
 		if (continuous && isComplete(first, last)) {
 			mNextSeqNumber = uint16_t(rtpHeader(*std::prev(last))->seqNumber() + 1);
 			emit(first, last, result);
