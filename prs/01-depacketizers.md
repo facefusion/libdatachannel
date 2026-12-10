@@ -17,7 +17,8 @@ and jitter are handled by an opt-in media handler in [PR 2](02-jitter-buffer.md)
 ## 1. PR message
 
 > Draft. `CONTRIBUTING.md` requires the description to be in the contributor's own words and to disclose the use
-> of AI tools: adjust it and fill in the disclosure before posting.
+> of AI tools: adjust it and fill in the disclosure before posting. Attach `av1-loss2-pli-on-master-vs-pr1.mp4` and
+> graphs 1 and 8 by dragging them into the description.
 
 **Title:** Make video depacketizers robust to loss and malformed packets
 
@@ -52,6 +53,16 @@ be lost.
 | Opus with malformed packets | **fail**: padding passed to the decoder | pass |
 
 7 of the 12 new tests fail on `master`, all pass with this PR, also under ASan and UBSan.
+
+End to end, with two peers over a UDP relay that impairs RTP (300 frames per run, same packet schedule for both):
+
+| Corrupted frames delivered | `master` | This PR |
+|---|---|---|
+| AV1, 2% loss / 5% burst loss | 12.3% / 8.2% | 0 / 0 |
+| H264, 2% loss / 5% burst loss | 15.8% / 14.3% | 0.2% / 0.2% (keyframes missing only the optional AUD) |
+| H265, 2% loss / 5% burst loss | 15.2% / 14.0% | 0 / 0 |
+
+Intact frames, freeze time, keyframe requests, latency and CPU stay the same as `master`.
 
 **Behaviour changes:**
 
@@ -133,7 +144,52 @@ No change: the only addition to a public class is a private non-virtual method.
 
 ### End-to-end results
 
-_Pending: the python-integration matrix is re-running on this build (`46ebcbb4`)._
+Measured with the python-integration harness:
+- **Setup:** two libdatachannel peers per build, connected through a UDP relay that impairs RTP only. VP8/VP9/AV1
+  are encoded live with libvpx/libaom, H264/H265 are pre-encoded with x264/x265, and Opus is encoded with libopus.
+  All video runs at 960x540, 30 fps and 2 Mbit/s.
+- **Runs:** 300 frames per run and 2 seeds per cell, 126 runs per build, plus a latency pass over 5 conditions.
+- **Builds:** `master` `d3ac6c23` and this PR `46ebcbb4`.
+- **Fairness:** packet fate depends only on the seed and the RTP sequence number, so both builds see exactly the same
+  packets dropped and delayed.
+
+![Under packet loss, corrupted frames drop from 8–16% to 0–0.2%](01-depacketizers/1-corrupted-loss.png)
+
+![Under packet loss, the same intact frames as master](01-depacketizers/2-intact-loss.png)
+
+![Freeze time with PLI under loss](01-depacketizers/3-freeze-time-pli-loss.png)
+
+![Keyframe requests under loss](01-depacketizers/4-pli-count-loss.png)
+
+![Corrupted frames per codec and condition](01-depacketizers/5-corrupted-frames.png)
+
+![Intact frames, difference to master in every cell](01-depacketizers/6-intact-difference.png)
+
+![Latency](01-depacketizers/7-latency.png)
+
+![Live side-by-side: AV1 under 2% loss](01-depacketizers/8-live-av1-loss2.png)
+
+In short:
+
+| | `master` | This PR |
+|---|---|---|
+| Corrupted frames, 2% loss: AV1 / H264 / H265 | 12.3 / 15.8 / 15.2% | 0 / 0.2 / 0% |
+| Corrupted frames, 5% burst loss: AV1 / H264 / H265 | 8.2 / 14.3 / 14.0% | 0 / 0.2 / 0% |
+| Corrupted frames, VP8 / VP9 / Opus | 0 | 0 |
+| Intact frames, any condition | — | within −2.5 to +1.0 per 300 of `master` (noise band: ±4) |
+| Freeze time and PLI under loss, PLI on | — | equal, e.g. AV1 at 2% loss 4.4 → 4.6 s and 28 → 27 PLI per 10 s |
+| Latency p50 / p95, clean link | 0.24 / 0.37 ms | 0.24 / 0.39 ms |
+| Latency p50 / p95, 20 ± 10 ms jitter | 30.63 / 39.73 ms | 30.62 / 39.63 ms |
+| CPU of the libdatachannel threads, H264/H265 per 10 s | 86–134 ms | 88–111 ms |
+
+The corrupted frames become dropped frames: intact frames stay the same. Under reorder and jitter, corrupted frames
+also go to 0 (AV1 at 5% reorder: 78.5 → 0 per 300), with the same intact count as `master`.
+
+The 5 corrupted frames left over the whole matrix are all H264/H265 keyframes missing only their leading AUD packet
+(see [Known limitations](#known-limitations)). The AUD is optional, so they still decode.
+
+Live recordings (`master` left, this PR right, identical packet schedule): AV1 under 2% loss with PLI on, and H264
+under 2% loss.
 
 ## 3. Testing structure
 
