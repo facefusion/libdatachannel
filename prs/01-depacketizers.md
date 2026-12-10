@@ -54,9 +54,29 @@ Also fixed:
 - H265 dropped NAL unit type 47, which RFC 7798 allows.
 - AV1 read LEB128 values with at most 4 bytes; AV1 allows 8, including padded encodings.
 
+**Tests**
+
 `test/depacketizer.cpp` runs every codec (VP8, VP9, AV1, H264, H265, Opus) through its packetizer and depacketizer
-under 14 loss and reordering patterns and 16 kinds of malformed packets. On `master`, 9 of its 12 tests fail. With
-this PR, all pass.
+under 14 loss and reordering patterns and 16 kinds of malformed packets. Run against `master`'s unpatched source,
+9 of its 12 tests fail. With this PR, all pass.
+
+| Test | `master` | This PR | What fails without the fix |
+|---|---|---|---|
+| VP8 under packet loss | fail | pass | jitter and reorder across frames lose intact frames |
+| VP9 under packet loss | fail | pass | jitter and reorder across frames lose intact frames |
+| AV1 under packet loss | fail | pass | corrupted frames on any loss and on an early marker; intact frames lost on jitter and reorder |
+| H264 under packet loss | fail | pass | truncated, empty and duplicated frames; intact frames lost on jitter and reorder |
+| H265 under packet loss | fail | pass | truncated, empty and duplicated frames; intact frames lost on jitter and reorder |
+| AV1 with malformed packets | fail | pass | padded LEB128 sizes rejected |
+| H264 with malformed packets | fail | pass | one packet with NAL type 0 throws and stops the stream for good |
+| H265 with malformed packets | fail | pass | NAL unit type 47 dropped |
+| Opus with malformed packets | fail | pass | RTP padding passed to the decoder |
+| Opus under packet loss | pass | pass | (regression guard) |
+| VP8 with malformed packets | pass | pass | (regression guard) |
+| VP9 with malformed packets | pass | pass | (regression guard) |
+
+Every fix in this PR has at least one check that fails without it. The three tests that pass on `master` cover
+depacketizers that were not broken, so a fix in one codec cannot silently break another.
 
 The behaviour change to be aware of: an application now receives fewer frames on a lossy link, but never a broken
 one, and a frame with a gap can be held for about one frame interval while late packets may still arrive.
