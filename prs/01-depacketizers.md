@@ -6,7 +6,7 @@
 | Base | `master` at `976f5757` |
 | State | prepared |
 | Risk | high: what reaches the application changes (incomplete frames are dropped, frames can wait for late packets) |
-| Size | +901 −34 in 10 files: library +171 −34, tests +730 |
+| Size | +926 −34 in 10 files: library +186 −34, tests +740 |
 | Owns | `include/rtc/rtpdepacketizer.hpp`, `src/rtpdepacketizer.cpp`, `src/{av1,h264,h265,vp8,vp9}rtpdepacketizer.cpp`, `test/depacketizer.cpp` |
 | Shares | `test/main.cpp`, `CMakeLists.txt` (test registration only, slot after the frame order tests) |
 | Fixes | integration #5 #6 #7, unit #2 #3 #3a #21 #51 #52, mutation M7 |
@@ -35,7 +35,8 @@ The video depacketizers deliver broken frames to the application as soon as the 
 This PR changes `VideoRtpDepacketizer` to keep packets in a small reorder window across frames:
 
 - A frame is delivered as soon as it is complete (contiguous sequence numbers ending with the marker bit) and
-  directly follows the previous frame. On a clean link, nothing waits.
+  directly follows the previous frame. On a clean link, nothing waits. The first frame of a stream waits for the
+  next one, since its leading packets may still be in flight.
 - A frame with a gap waits for the missing packets until a newer frame is complete. Then it is dropped, instead of
   being delivered broken.
 - Late packets of frames already handled are discarded. A large jump back in sequence numbers restarts
@@ -57,7 +58,7 @@ Also fixed:
 **Tests**
 
 `test/depacketizer.cpp` runs every codec (VP8, VP9, AV1, H264, H265, Opus) through its packetizer and depacketizer
-under 14 loss and reordering patterns and 16 kinds of malformed packets. Run against `master`'s unpatched source,
+under 15 loss and reordering patterns and 16 kinds of malformed packets. Run against `master`'s unpatched source,
 9 of its 12 tests fail. With this PR, all pass.
 
 | Test | `master` | This PR | What fails without the fix |
@@ -120,15 +121,20 @@ On each packet, `incoming()` does the following:
 
 1. Drops it if it is behind `mNextSeqNumber` (a late packet of a frame already handled). If it is more than 1024
    behind, the sender restarted or jumped: the window is cleared and depacketization starts over.
-2. Inserts it, then runs `process()`.
+2. Inserts it. Then it runs `process()` only if the packet has the marker bit, arrived out of order, or the window is
+   full: a packet appended in order without the marker bit cannot complete a frame. This keeps the work per frame
+   linear in its packets.
 
 `process()` loops over the frame at the front of the window. A frame is the run of packets with the same timestamp,
 up to and including the first packet with the marker bit (`frameEnd()`), so two frames that reuse a timestamp stay
 apart.
 
 - **Deliver:** the front frame is complete (`isComplete()`: contiguous, ends with the marker) and starts at
-  `mNextSeqNumber`. It is reassembled, removed, and `mNextSeqNumber` moves past it. This is the only path taken on a
-  clean link, so nothing waits.
+  `mNextSeqNumber`. It is moved out of the window (`take()`, which extracts the set nodes instead of copying them),
+  reassembled, and `mNextSeqNumber` moves past it. This is the only path taken on a clean link, so nothing waits.
+- **First frame:** with no previous frame, `mNextSeqNumber` is unset, so the first frame of a stream (and the first
+  after a restart) cannot be known to start where it should. It waits like a frame after a gap. Otherwise, at stream
+  start on a jittery link, the first keyframe could go out without parameter sets that are still in flight.
 - **Wait:** otherwise, the missing packets may still arrive. The frame stays as long as no newer frame in the window
   is complete.
 - **Give up:** once a newer frame is complete, packets missing before it are not expected anymore. Every frame before
@@ -145,6 +151,7 @@ What this costs:
 
 | Situation | Latency | Frames lost |
 |---|---|---|
+| Stream start | the first frame waits for the next one (one frame interval) | none |
 | Clean link | none | none |
 | Reorder within a frame, or across frames, by less than a frame | until the late packet arrives | none |
 | Real loss | until the next frame is complete (about one frame interval) | the damaged frame only |
@@ -164,10 +171,32 @@ frames with a leading gap to the codec, and the codec decides with what the payl
 
 ### Known limitation
 
-If the lost leading packets carried complete NAL units (H264/H265) or complete OBUs (AV1), for example an SPS or a
-sequence header packetized on its own, and a newer frame completes before they arrive, the frame is delivered without
-them. RTP alone cannot detect this: neither codec has a frame-start bit. The Dependency Descriptor extension
-(`start_of_frame`) would allow it. That is out of scope here.
+If the lost leading packets carried complete NAL units (H264/H265) or complete OBUs (AV1), for example an AUD, an
+SPS or a sequence header packetized on its own, and a newer frame completes before they arrive, the frame is
+delivered without them. RTP alone cannot detect this: neither codec has a frame-start bit. The Dependency Descriptor
+extension (`start_of_frame`) would allow it. That is out of scope here.
+
+This holds even when the previous frame was delivered and ended with its marker. The missing packets can be the head
+of the current frame, or a whole lost frame of one packet (a small P-frame or a temporal layer frame, common at low
+bitrates and with SVC). RTP does not tell the two apart, because the timestamps of lost packets are unknown.
+Dropping the frame in both cases would also drop a decodable frame after every whole-frame loss. End to end, the
+facefusion integrator saw this in 1 frame of 300 under H264 loss, and the only part missing was the AUD.
+
+### Performance
+
+Measured with a standalone benchmark against the built libraries (H264, depacketizer only, best of 7 runs, per
+packet):
+
+| Frames | `master` | This PR |
+|---|---|---|
+| 10 packets, in order | 0.22 µs | 0.31 µs |
+| 300 packets (keyframe), in order | 0.35 µs | 0.44 µs |
+| 10 packets, jitter | 0.21 µs | 0.33 µs |
+| 300 packets, jitter | 0.35 µs | 0.65 µs |
+
+The window costs about 0.1 µs per packet in order, and up to 0.3 µs under jitter with large frames, where every
+late packet checks the frames in the window. A first version re-scanned the front frame on every packet, which took 3.1 µs per packet on keyframes. That is
+fixed by checking frames only when a packet can complete one.
 
 ### Smaller fixes
 
@@ -215,7 +244,7 @@ makeFrame(codec, i)  ->  packetizer  ->  pattern (drop / reorder / duplicate / d
 
 ### Loss and reordering matrix (`test_depacketizer_loss_<codec>`)
 
-14 patterns × 6 codecs:
+15 patterns × 6 codecs:
 
 | Pattern | What happens | Counted as damage |
 |---|---|---|
@@ -233,6 +262,7 @@ makeFrame(codec, i)  ->  packetizer  ->  pattern (drop / reorder / duplicate / d
 | loss at 65535 | the packet with sequence number 65535 dropped | yes |
 | jitter | every packet delayed by 0–2 positions, across frame boundaries | no |
 | reorder across frames | the first packet of a frame overtakes the last packet of the frame before | no |
+| late stream start | the first packet of the stream arrives after the marker of its frame | no |
 
 Checks:
 
@@ -271,6 +301,7 @@ Hand-built packets cover what the packetizers never produce:
 |---|---|---|---|
 | `master` | every video codec fails (VP8 and VP9 on jitter and reorder across frames only) | AV1 (LEB128), H264 (exceptions), H265 (type 47), Opus (padding) fail | 37 of 46 pass |
 | first PR 1 design (flush on timestamp change) | every video codec fails reorder across frames and jitter | pass | 37 of 46 pass |
+| reorder window without the first-frame hold | every video codec fails late stream start | pass | 41 of 46 pass |
 | this PR | pass | pass | 46 of 46 pass |
 
 Every fix has at least one check that fails without it.
