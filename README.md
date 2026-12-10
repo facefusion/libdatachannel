@@ -1,5 +1,51 @@
 # libdatachannel - C/C++ WebRTC network library
 
+## Branch `next`
+
+`next` is the 0.25.0 release, plus the upstream changes made since then, plus our PRs. Each of our PRs has its own
+branch, based on `master`, that holds only the diff from `master` to that PR. The PR branch is merged into `next`.
+
+Release: [`v0.25.0`](https://github.com/paullouisageneau/libdatachannel/releases/tag/v0.25.0) (2026-11-29)
+
+Base: `paullouisageneau/libdatachannel` `master` at `976f5757`
+
+State: `planned` → `prepared` (branch ready, merged into `next`) → `submitted` (upstream PR open) → `merged`
+(upstream).
+
+### Third-party changes since 0.25.0
+
+| # | PR | Author | State | Risk | LOC |
+|---|---|---|---|---|---|
+| [#1683](https://github.com/paullouisageneau/libdatachannel/pull/1683) | Fix SctpTransport::start() deadlock on a buffered remote INIT | Ekko-Labs | merged | low | +1 −1 |
+| [#1685](https://github.com/paullouisageneau/libdatachannel/pull/1685) | Fix build with older libstdc++ versions | mertushka | merged | low | +1 −1 |
+| [#1673](https://github.com/paullouisageneau/libdatachannel/pull/1673) | Generate certificate on waiting thread if not started | Nemirtingas | merged | medium | +193 −6 |
+| `8daeb91b` | Update usrsctp | paullouisageneau | merged | medium | +1 −1 |
+| [#1646](https://github.com/paullouisageneau/libdatachannel/pull/1646) | Let libnice resolve STUN and TURN hostnames asynchronously | KasperBasalte | merged | medium | +47 −12 |
+| [#1688](https://github.com/paullouisageneau/libdatachannel/pull/1688) | Fix move on peek in WebSocket and Track | paullouisageneau | merged | low | +10 −12 |
+
+### Our PRs
+
+| # | PR | Branch | State | Risk | LOC |
+|---|---|---|---|---|---|
+| [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | `fix/ordered-flush` | merged | low | +177 −0 |
+| 1 | Video depacketizers under loss and reordering | `pr/01-depacketizer-loss` | planned | high | — |
+| 2 | Depacketizers recover from malformed packets | `pr/02-depacketizer-malformed` | planned | medium | — |
+| 3 | RTCP parsing hardening | `pr/03-rtcp-parsing` | planned | low | — |
+| 4 | C API object lifecycle | `pr/04-capi-lifecycle` | planned | high | — |
+| 5 | Header-extension and packetizer writers | `pr/05-packetizer-writers` | planned | low | — |
+| 6 | DataChannel backpressure and lifecycle | `pr/06-datachannel-lifecycle` | planned | high | — |
+| 7 | WebSocket and TCP server hardening | `pr/07-websocket-hardening` | planned | medium | — |
+| 8 | Callback reentrancy use-after-free | `pr/08-callback-reentrancy` | planned | high | — |
+| 9 | RTCP feedback correctness | `pr/09-rtcp-feedback` | planned | medium | — |
+| 10 | Configuration and SDP parsing | `pr/10-config-sdp-parsing` | planned | low | — |
+
+Risk: how likely the change is to break existing users. **High** means it changes threading, object lifetime or
+what reaches the application, for example dropping incomplete frames or deleting tracks with their peer connection.
+**Low** means it only rejects input that is invalid today.
+
+LOC: `git diff --shortstat master...<branch>` for our PRs, filled in when the PR is prepared; for third-party
+changes, the merge commit against its first parent.
+
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](https://www.mozilla.org/en-US/MPL/2.0/)
 [![Build with GnuTLS](https://github.com/paullouisageneau/libdatachannel/actions/workflows/build-gnutls.yml/badge.svg)](https://github.com/paullouisageneau/libdatachannel/actions/workflows/build-gnutls.yml)
 [![Build with Mbed TLS](https://github.com/paullouisageneau/libdatachannel/actions/workflows/build-mbedtls.yml/badge.svg)](https://github.com/paullouisageneau/libdatachannel/actions/workflows/build-mbedtls.yml)
