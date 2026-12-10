@@ -14,6 +14,7 @@
 #include "mediahandler.hpp"
 #include "message.hpp"
 
+#include <optional>
 #include <set>
 
 namespace rtc {
@@ -52,8 +53,12 @@ protected:
 
 private:
 	void incoming(message_vector &messages, const message_callback &send) override;
+	void process(message_vector &result);
+	void emit(message_buffer::iterator first, message_buffer::iterator last,
+	          message_vector &result);
 
-	message_buffer mBuffer;
+	message_buffer mBuffer; // packets of the frames being reassembled, in sequence order
+	optional<uint16_t> mNextSeqNumber; // first sequence number after the last frame handled
 };
 
 // Generic audio RTP depacketizer
