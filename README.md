@@ -1,5 +1,7 @@
 # libdatachannel - C/C++ WebRTC network library
 
+---
+
 ## Branch `next`
 
 `next` is the 0.25.0 release, plus the upstream changes made since then, plus our PRs. Each of our PRs has its own
@@ -16,6 +18,8 @@ Base: `paullouisageneau/libdatachannel` `master` at `976f5757`
 State: `planned` → `prepared` (branch ready, merged into `next`) → `submitted` (upstream PR open) → `merged`
 (upstream).
 
+---
+
 ### Third-party changes since 0.25.0
 
 | # | PR | Author | State | Risk | LOC |
@@ -26,6 +30,8 @@ State: `planned` → `prepared` (branch ready, merged into `next`) → `submitte
 | `8daeb91b` | Update usrsctp | paullouisageneau | merged | medium | +1 −1 |
 | [#1646](https://github.com/paullouisageneau/libdatachannel/pull/1646) | Let libnice resolve STUN and TURN hostnames asynchronously | KasperBasalte | merged | medium | +47 −12 |
 | [#1688](https://github.com/paullouisageneau/libdatachannel/pull/1688) | Fix move on peek in WebSocket and Track | paullouisageneau | merged | low | +10 −12 |
+
+---
 
 ### Our PRs
 
@@ -52,6 +58,8 @@ structure.
 
 LOC: `git diff --shortstat master...<branch>` for our PRs, filled in when the PR is prepared; for third-party
 changes, the merge commit against its first parent.
+
+---
 
 [![License: MPL 2.0](https://img.shields.io/badge/License-MPL_2.0-blue.svg)](https://www.mozilla.org/en-US/MPL/2.0/)
 [![Build with GnuTLS](https://github.com/paullouisageneau/libdatachannel/actions/workflows/build-gnutls.yml/badge.svg)](https://github.com/paullouisageneau/libdatachannel/actions/workflows/build-gnutls.yml)
