@@ -187,7 +187,7 @@ This holds even when the previous frame was delivered and ended with its marker.
 of the current frame, or a whole lost frame of one packet (a small P-frame or a temporal layer frame, common at low
 bitrates and with SVC). RTP does not tell the two apart, because the timestamps of lost packets are unknown.
 Dropping the frame in both cases would also drop a decodable frame after every whole-frame loss. End to end, the
-facefusion integrator saw this in 1 frame of 300 under H264 loss, and the only part missing was the AUD.
+python-integration test saw this in 1 frame of 300 under H264 loss, and the only part missing was the AUD.
 
 ### Performance
 
@@ -321,11 +321,11 @@ Hand-built packets cover what the packetizers never produce:
 
 Every fix has at least one check that fails without it.
 
-### End to end (facefusion integrator)
+### End to end (python-integration)
 
-The facefusion harness runs two libdatachannel peers through a UDP relay. The relay impairs RTP only, under clean,
+The python-integration harness runs two libdatachannel peers through a UDP relay. The relay impairs RTP only, under clean,
 2% loss, burst loss, 5% reorder, light jitter, jitter (20 ± 10 ms) and order-preserving jitter. It uses real
-VP8/VP9/AV1 encoders and pre-encoded H264/H265, with and without PLI on a gap. Reports are in facefusion
+VP8/VP9/AV1 encoders and pre-encoded H264/H265, with and without PLI on a gap. Reports are in the python-integration
 `.reports/pr-01-depacketizers/`, `.reports/next/` and `.reports/master/`.
 
 First numbers, on the first design: under jitter, `master` delivered 307 AV1 frames, all malformed, and the first
