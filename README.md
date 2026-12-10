@@ -15,7 +15,7 @@ Release: [`v0.25.0`](https://github.com/paullouisageneau/libdatachannel/releases
 
 Base: `paullouisageneau/libdatachannel` `master` at `976f5757`
 
-State: `planned` → `prepared` (branch ready, merged into `next`) → `submitted` (upstream PR open) → `merged`
+State: `proposal` (design open, waiting for the maintainer) → `planned` → `prepared` (branch ready, merged into `next`) → `submitted` (upstream PR open) → `merged`
 (upstream).
 
 ---
@@ -39,7 +39,7 @@ State: `planned` → `prepared` (branch ready, merged into `next`) → `submitte
 |---|---|---|---|---|---|
 | [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | `fix/ordered-flush` | merged | low | +177 −0 |
 | 1 | [Depacketizers](prs/01-depacketizers.md) | `pr/01-depacketizers` | prepared | medium | +799 −32 |
-| 2 | [Jitter buffer](prs/02-jitter-buffer.md) (opt-in media handler, not merged for now) | `pr/02-jitter-buffer` | planned | low | — |
+| 2 | [Jitter buffer](prs/02-jitter-buffer.md) (opt-in, waiting for the maintainer) | `pr/02-jitter-buffer` | proposal | low | — |
 | 3 | RTP/RTCP packet parsing | `pr/03-rtp-parsing` | planned | low | — |
 | 4 | RTCP feedback handlers | `pr/04-rtcp-feedback` | planned | medium | — |
 | 5 | Packetizers and extension writers | `pr/05-packetizers` | planned | low | — |
