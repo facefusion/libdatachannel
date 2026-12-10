@@ -79,8 +79,15 @@ under 15 loss and reordering patterns and 16 kinds of malformed packets. Run aga
 Every fix in this PR has at least one check that fails without it. The three tests that pass on `master` cover
 depacketizers that were not broken, so a fix in one codec cannot silently break another.
 
-The behaviour change to be aware of: an application now receives fewer frames on a lossy link, but never a broken
-one, and a frame with a gap can be held for about one frame interval while late packets may still arrive.
+The behaviour changes to be aware of:
+
+- An application now receives fewer frames on a lossy link, but never a broken one.
+- A frame with a gap can be held for about one frame interval while late packets may still arrive, and the first
+  frame of a stream waits for the next one.
+- A decoder that used to fail on a broken frame, and so froze the picture, now gets no frame at all and decodes the
+  following inter frames against a missing reference. In an end-to-end AV1 test at 2% loss, this showed as visible
+  artifacts in 37 of 600 frames, where `master` froze instead. Freeze time was the same. Applications should request
+  a keyframe (PLI) or hold the picture after a gap, as they already need to when whole frames are lost.
 
 AI disclosure: _to be filled in by the contributor_
 
