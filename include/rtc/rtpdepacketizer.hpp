@@ -57,7 +57,7 @@ private:
 	message_buffer take(message_buffer::iterator first, message_buffer::iterator last);
 	void emit(message_buffer &frame, message_vector &result);
 
-	message_buffer mBuffer; // packets of the frames being reassembled, in sequence order
+	message_buffer mBuffer;            // packets of the frames being reassembled, in sequence order
 	optional<uint16_t> mNextSeqNumber; // first sequence number after the last frame handled
 };
 

@@ -152,8 +152,7 @@ shared_ptr<MediaHandler> makePacketizer(Codec codec, shared_ptr<RtpPacketization
 	case Codec::VP9:
 		return make_shared<VP9RtpPacketizer>(config);
 	case Codec::AV1:
-		return make_shared<AV1RtpPacketizer>(AV1RtpPacketizer::Packetization::TemporalUnit,
-		                                     config);
+		return make_shared<AV1RtpPacketizer>(AV1RtpPacketizer::Packetization::TemporalUnit, config);
 	case Codec::H264:
 		return make_shared<H264RtpPacketizer>(H264RtpPacketizer::Separator::LongStartSequence,
 		                                      config);
@@ -209,7 +208,7 @@ Packetized packetize(Codec codec, uint16_t firstSeqNumber) {
 		message_vector messages;
 		messages.push_back(
 		    make_message(result.sent.back().begin(), result.sent.back().end(),
-		                 make_shared<FrameInfo>(uint32_t(i) * timestampStep(codec))));
+			             make_shared<FrameInfo>(uint32_t(i) * timestampStep(codec))));
 		packetizer->outgoing(messages, noSend);
 		result.packets.push_back(std::move(messages));
 	}
@@ -598,11 +597,9 @@ string runMalformed(Codec codec, Malform malform) {
 		}
 		const uint32_t ts = message->frameInfo ? message->frameInfo->timestamp : 0;
 		if (isStreamAnomaly(malform))
-			errors << "corrupted frame at timestamp " << ts << " (" << data.size()
-			       << " bytes); ";
+			errors << "corrupted frame at timestamp " << ts << " (" << data.size() << " bytes); ";
 		else if (!damagedTimestamps.count(ts))
-			errors << "corrupted frame at the timestamp " << ts
-			       << " of an intact frame; ";
+			errors << "corrupted frame at the timestamp " << ts << " of an intact frame; ";
 	}
 
 	for (int i = 0; i < FrameCount; ++i)
@@ -617,9 +614,9 @@ string runMalformed(Codec codec, Malform malform) {
 }
 
 message_ptr makeRtpPacket(uint16_t seq, uint32_t ts, const binary &payload) {
-	binary packet = {byte(0x80), byte(0x80 | PayloadType), byte(seq >> 8), byte(seq & 0xFF),
-	                 byte(ts >> 24), byte(ts >> 16), byte(ts >> 8), byte(ts),
-	                 byte(Ssrc >> 24), byte(Ssrc >> 16), byte(Ssrc >> 8), byte(Ssrc)};
+	binary packet = {byte(0x80),       byte(0x80 | PayloadType), byte(seq >> 8),  byte(seq & 0xFF),
+	                 byte(ts >> 24),   byte(ts >> 16),           byte(ts >> 8),   byte(ts),
+	                 byte(Ssrc >> 24), byte(Ssrc >> 16),         byte(Ssrc >> 8), byte(Ssrc)};
 	packet.insert(packet.end(), payload.begin(), payload.end());
 	return make_message(packet.begin(), packet.end());
 }
@@ -659,13 +656,14 @@ string checkH265NalUnitTypes() {
 		const binary nalUnit = {byte(type << 1), byte(0x01), byte(1), byte(2), byte(3)};
 		message_vector stream;
 		stream.push_back(makeRtpPacket(1000, 3000, nalUnit));
-		stream.push_back(makeRtpPacket(1001, 6000, nalUnit)); // the first frame waits for a newer one
+		stream.push_back(
+		    makeRtpPacket(1001, 6000, nalUnit)); // the first frame waits for a newer one
 		auto received = depacketize(Codec::H265, stream, errors);
 
 		binary expected = {byte(0), byte(0), byte(0), byte(1)};
 		expected.insert(expected.end(), nalUnit.begin(), nalUnit.end());
-		const bool passed = !received.empty() &&
-		                    binary(received[0]->begin(), received[0]->end()) == expected;
+		const bool passed =
+		    !received.empty() && binary(received[0]->begin(), received[0]->end()) == expected;
 		if (passed != (type <= 47))
 			errors << "NAL unit type " << int(type) << (passed ? " passed" : " dropped") << "; ";
 	}

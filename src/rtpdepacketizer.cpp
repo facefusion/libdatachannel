@@ -207,8 +207,8 @@ void VideoRtpDepacketizer::process(message_vector &result) {
 	}
 }
 
-VideoRtpDepacketizer::message_buffer
-VideoRtpDepacketizer::take(message_buffer::iterator first, message_buffer::iterator last) {
+VideoRtpDepacketizer::message_buffer VideoRtpDepacketizer::take(message_buffer::iterator first,
+                                                                message_buffer::iterator last) {
 	// Move the nodes out of the window instead of copying them
 	message_buffer frame;
 	while (first != last)
