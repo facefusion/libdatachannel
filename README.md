@@ -5,6 +5,10 @@
 `next` is the 0.25.0 release, plus the upstream changes made since then, plus our PRs. Each of our PRs has its own
 branch, based on `master`, that holds only the diff from `master` to that PR. The PR branch is merged into `next`.
 
+Our PRs are cut by file: no source file is changed by two PRs, so they can be submitted together and merged upstream
+in any order without updates. Each PR registers its tests in its own place in `test/main.cpp` and `CMakeLists.txt`,
+and every pair of PR branches is checked with `git merge-tree` before submitting.
+
 Release: [`v0.25.0`](https://github.com/paullouisageneau/libdatachannel/releases/tag/v0.25.0) (2026-11-29)
 
 Base: `paullouisageneau/libdatachannel` `master` at `976f5757`
@@ -28,16 +32,16 @@ State: `planned` → `prepared` (branch ready, merged into `next`) → `submitte
 | # | PR | Branch | State | Risk | LOC |
 |---|---|---|---|---|---|
 | [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | `fix/ordered-flush` | merged | low | +177 −0 |
-| 1 | Video depacketizers under loss and reordering | `pr/01-depacketizer-loss` | planned | high | — |
-| 2 | Depacketizers recover from malformed packets | `pr/02-depacketizer-malformed` | planned | medium | — |
-| 3 | RTCP parsing hardening | `pr/03-rtcp-parsing` | planned | low | — |
-| 4 | C API object lifecycle | `pr/04-capi-lifecycle` | planned | high | — |
-| 5 | Header-extension and packetizer writers | `pr/05-packetizer-writers` | planned | low | — |
-| 6 | DataChannel backpressure and lifecycle | `pr/06-datachannel-lifecycle` | planned | high | — |
-| 7 | WebSocket and TCP server hardening | `pr/07-websocket-hardening` | planned | medium | — |
-| 8 | Callback reentrancy use-after-free | `pr/08-callback-reentrancy` | planned | high | — |
-| 9 | RTCP feedback correctness | `pr/09-rtcp-feedback` | planned | medium | — |
-| 10 | Configuration and SDP parsing | `pr/10-config-sdp-parsing` | planned | low | — |
+| 1 | Depacketizers | `pr/01-depacketizers` | planned | high | — |
+| 2 | RTP/RTCP packet parsing | `pr/02-rtp-parsing` | planned | low | — |
+| 3 | RTCP feedback handlers | `pr/03-rtcp-feedback` | planned | medium | — |
+| 4 | Packetizers and extension writers | `pr/04-packetizers` | planned | low | — |
+| 5 | C API | `pr/05-capi` | planned | high | — |
+| 6 | DataChannel and SCTP | `pr/06-datachannel-sctp` | planned | high | — |
+| 7 | WebSocket and TCP | `pr/07-websocket-tcp` | planned | medium | — |
+| 8 | Callbacks and threading | `pr/08-callbacks-threading` | planned | high | — |
+| 9 | Signaling, configuration and SDP | `pr/09-signaling-sdp` | planned | medium | — |
+| 10 | Transports | `pr/10-transports` | planned | medium | — |
 
 Risk: how likely the change is to break existing users. **High** means it changes threading, object lifetime or
 what reaches the application, for example dropping incomplete frames or deleting tracks with their peer connection.
