@@ -32,7 +32,7 @@ State: `planned` → `prepared` (branch ready, merged into `next`) → `submitte
 | # | PR | Branch | State | Risk | LOC |
 |---|---|---|---|---|---|
 | [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | `fix/ordered-flush` | merged | low | +177 −0 |
-| 1 | Depacketizers | `pr/01-depacketizers` | prepared | high | +901 −34 |
+| 1 | [Depacketizers](prs/01-depacketizers.md) | `pr/01-depacketizers` | prepared | high | +901 −34 |
 | 2 | RTP/RTCP packet parsing | `pr/02-rtp-parsing` | planned | low | — |
 | 3 | RTCP feedback handlers | `pr/03-rtcp-feedback` | planned | medium | — |
 | 4 | Packetizers and extension writers | `pr/04-packetizers` | planned | low | — |
@@ -46,6 +46,9 @@ State: `planned` → `prepared` (branch ready, merged into `next`) → `submitte
 Risk: how likely the change is to break existing users. **High** means it changes threading, object lifetime or
 what reaches the application, for example dropping incomplete frames or deleting tracks with their peer connection.
 **Low** means it only rejects input that is invalid today.
+
+Each PR is documented in `prs/NN-<topic>.md`: the PR message, a deep dive into the change, and the testing
+structure.
 
 LOC: `git diff --shortstat master...<branch>` for our PRs, filled in when the PR is prepared; for third-party
 changes, the merge commit against its first parent.
