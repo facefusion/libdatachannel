@@ -64,6 +64,7 @@ enum class Pattern {
 	WrapLoss,     // drop the packet with sequence number 65535
 	Jitter,       // delay packets by up to two positions across the whole stream
 	CrossFrame,   // swap the last packet of a frame with the first packet of the next one
+	LateStart,    // the first packet of the stream arrives after the marker of its frame
 };
 
 const vector<pair<Pattern, const char *>> Patterns = {
@@ -81,6 +82,7 @@ const vector<pair<Pattern, const char *>> Patterns = {
     {Pattern::WrapLoss, "loss at 65535"},
     {Pattern::Jitter, "jitter"},
     {Pattern::CrossFrame, "reorder across frames"},
+    {Pattern::LateStart, "late stream start"},
 };
 
 const SSRC Ssrc = 4242;
@@ -262,6 +264,7 @@ string runLoss(Codec codec, Pattern pattern) {
 		case Pattern::None:
 		case Pattern::Jitter:
 		case Pattern::CrossFrame:
+		case Pattern::LateStart:
 			break;
 		case Pattern::Random:
 			if (i >= 5 && i < FrameCount - 5)
@@ -334,6 +337,11 @@ string runLoss(Codec codec, Pattern pattern) {
 				stream.push_back(packet);
 			held.clear();
 		}
+	}
+
+	if (pattern == Pattern::LateStart && frames[0].size() >= 2) {
+		// Nothing was delivered yet, so only waiting can tell the first frame is incomplete
+		rotate(stream.begin(), stream.begin() + 1, stream.begin() + frames[0].size());
 	}
 
 	if (pattern == Pattern::CrossFrame) {
@@ -629,14 +637,15 @@ string checkAv1PaddedLeb128() {
 
 	message_vector stream;
 	stream.push_back(makeRtpPacket(1000, 3000, payload));
+	stream.push_back(makeRtpPacket(1001, 6000, payload)); // the first frame waits for a newer one
 
 	ostringstream errors;
 	auto received = depacketize(Codec::AV1, stream, errors);
 
 	binary expected = {byte(0x32), byte(0x04)};
 	expected.insert(expected.end(), obuPayload.begin(), obuPayload.end());
-	if (received.size() != 1)
-		errors << "padded LEB128: " << received.size() << " frames delivered; ";
+	if (received.size() != 2)
+		errors << "padded LEB128: " << received.size() << " of 2 frames delivered; ";
 	else if (binary(received[0]->begin(), received[0]->end()) != expected)
 		errors << "padded LEB128: frame corrupted; ";
 
@@ -650,11 +659,12 @@ string checkH265NalUnitTypes() {
 		const binary nalUnit = {byte(type << 1), byte(0x01), byte(1), byte(2), byte(3)};
 		message_vector stream;
 		stream.push_back(makeRtpPacket(1000, 3000, nalUnit));
+		stream.push_back(makeRtpPacket(1001, 6000, nalUnit)); // the first frame waits for a newer one
 		auto received = depacketize(Codec::H265, stream, errors);
 
 		binary expected = {byte(0), byte(0), byte(0), byte(1)};
 		expected.insert(expected.end(), nalUnit.begin(), nalUnit.end());
-		const bool passed = received.size() == 1 &&
+		const bool passed = !received.empty() &&
 		                    binary(received[0]->begin(), received[0]->end()) == expected;
 		if (passed != (type <= 47))
 			errors << "NAL unit type " << int(type) << (passed ? " passed" : " dropped") << "; ";
