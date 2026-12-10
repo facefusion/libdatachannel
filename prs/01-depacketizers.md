@@ -176,6 +176,54 @@ frames with a leading gap to the codec, and the codec decides with what the payl
   rejected.
 - **H264, H265:** an FU without the start bit at the start of the frame is rejected.
 
+### End-to-end results
+
+Measured with the python-integration harness:
+- **Setup:** two libdatachannel peers per build, connected through a UDP relay that impairs RTP only. VP8/VP9/AV1
+  are encoded live with libvpx/libaom, H264/H265 are pre-encoded with x264/x265, and Opus is encoded with libopus.
+  All video runs at 960x540, 30 fps and 2 Mbit/s.
+- **Runs:** 300 frames per run and 2 seeds per cell, 126 runs per build, plus a latency pass of 150 runs.
+- **Builds:** `master` `d3ac6c23` and this PR `73a67933`.
+- **Fairness:** packet fate depends only on the seed and the RTP sequence number, so both builds see exactly the same
+  packets dropped and delayed.
+- **"Intact":** a frame delivered by `Track::onFrame` that is byte-identical to what was sent.
+
+![Under 5% reorder, PR 1 delivers 100% of video frames intact](01-depacketizers/1-intact-reorder5.png)
+
+![Intact frames under 20 ± 10 ms jitter](01-depacketizers/2-intact-jitter20.png)
+
+![Corrupted frames delivered, per codec and condition](01-depacketizers/3-corrupted-frames.png)
+
+![Freeze time with PLI on](01-depacketizers/4-freeze-time-pli.png)
+
+![PLI count per 10 s](01-depacketizers/5-pli-count.png)
+
+![Latency from Track::send to Track::onFrame](01-depacketizers/6-latency.png)
+
+![AV1 frames per second under 20 ± 10 ms jitter](01-depacketizers/7-fps-timeline-av1-jitter.png)
+
+![Live side-by-side: H264 under 20 ± 10 ms jitter](01-depacketizers/8-live-h264-jitter20.png)
+
+In short:
+
+| | `master` | This PR |
+|---|---|---|
+| Intact video frames, 5% reorder | 69–82% | 100% |
+| Intact video frames, 20 ± 10 ms jitter | 7–19% | 88–96% |
+| Corrupted frames delivered (AV1, H264, H265) | 8–226% of frames sent | 0 (3 single frames over all runs, see below) |
+| Freeze time with PLI, 5% reorder / light jitter / heavy jitter | 4.2 / 4.2 / 2.8 s | 0.0 / 0.0 / 0.7 s |
+| PLI per 10 s, 5% reorder / light jitter / heavy jitter | 26 / 25 / 22 | 0 / 0 / 9 |
+| Freeze time and PLI under loss | equal | equal |
+| Latency p50 / p95, clean link | 0.2 / 0.5 ms | 0.2 / 0.5 ms |
+| Latency p50 / p95, 5% reorder | 0.2 / 2.4 ms | 0.3 / 7.3 ms (waits for late packets; `master` delivered those frames broken, so its intact-only numbers exclude them) |
+| Latency p50 / p95, 20 ± 10 ms jitter | 30.6 / 39.9 ms | 33.0 / 43.5 ms |
+| First frame of a stream | — | held 6–13 ms (live-encoded VP8/VP9/AV1), 29 ms (one frame interval, paced H264/H265) |
+| CPU time of the libdatachannel threads per 10 s run (H264/H265) | 89–138 ms | 88–124 ms (no measurable difference) |
+
+Live recordings of the side-by-side (`master` left, this PR right, identical packet schedule) are attached to the
+pull request: AV1 under 5% reorder, AV1 and H264 under 20 ± 10 ms jitter, and AV1 under 2% loss with PLI off and
+then on.
+
 ### Known limitation
 
 If the lost leading packets carried complete NAL units (H264/H265) or complete OBUs (AV1), for example an AUD, an
@@ -188,6 +236,18 @@ of the current frame, or a whole lost frame of one packet (a small P-frame or a 
 bitrates and with SVC). RTP does not tell the two apart, because the timestamps of lost packets are unknown.
 Dropping the frame in both cases would also drop a decodable frame after every whole-frame loss. End to end, the
 python-integration test saw this in 1 frame of 300 under H264 loss, and the only part missing was the AUD.
+
+### Window depth
+
+The window gives up on a frame as soon as one newer frame is complete. A frame delayed by more than one frame
+interval is therefore dropped, even though it would arrive intact. Under 20 ± 10 ms jitter at 30 fps, that was 5–12%
+of frames end to end. It included the first keyframe of the stream in 2 of 3 VP8/VP9 runs, where a single-packet
+frame 0 left the relay 25 ms after frame 1 and arrived after frames 1 and 2. In one H265 run, the same depth let
+frame 0 out without its AUD. A delayed VPS or SPS would have made the first IDR undecodable.
+
+A deeper window trades latency on real loss for robustness to jitter. Waiting for a complete frame at least ~50 ms
+newer by RTP timestamp, instead of one frame newer, would cover these cases independent of the frame rate, at the
+cost of up to ~50 ms instead of one frame interval on loss. Nothing changes on a clean link.
 
 ### Performance
 
@@ -202,8 +262,9 @@ packet):
 | 300 packets, jitter | 0.35 µs | 0.65 µs |
 
 The window costs about 0.1 µs per packet in order, and up to 0.3 µs under jitter with large frames, where every
-late packet checks the frames in the window. A first version re-scanned the front frame on every packet, which took 3.1 µs per packet on keyframes. That is
-fixed by checking frames only when a packet can complete one.
+late packet checks the frames in the window. A first version re-scanned the front frame on every packet, which took
+3.1 µs per packet on keyframes. That is fixed by checking frames only when a packet can complete one. End to end,
+the difference is not measurable (see above).
 
 ### Smaller fixes
 
@@ -328,8 +389,9 @@ The python-integration harness runs two libdatachannel peers through a UDP relay
 VP8/VP9/AV1 encoders and pre-encoded H264/H265, with and without PLI on a gap. Reports are in the python-integration
 `.reports/pr-01-depacketizers/`, `.reports/next/` and `.reports/master/`.
 
-First numbers, on the first design: under jitter, `master` delivered 307 AV1 frames, all malformed, and the first
-design delivered 46 of 300. That finding led to the reorder window. Numbers for this build are pending.
+Results are in [End-to-end results](#end-to-end-results). On the first design (flush on timestamp change), under
+jitter, `master` delivered 307 AV1 frames, all malformed, and the first design delivered 46 of 300 intact. That
+finding led to the reorder window.
 
 ### Run
 
