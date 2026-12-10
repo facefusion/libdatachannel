@@ -42,12 +42,12 @@ below, grouped by topic. Each PR fixes only the issues listed for it, with tests
 |---|---|---|---|---|---|---|---|
 | [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | | | `fix/ordered-flush` | merged | low | +177 −0 |
 | 1 | [Depacketizers](prs/01-depacketizers.md) | integration 5, 6, 7; unit 2, 3, 3a, 21, 51, 52; mutation M7 | `src/*rtpdepacketizer.cpp`, `include/rtc/rtpdepacketizer.hpp` | `pr/01-depacketizers` | prepared | medium | +799 −32 |
-| 2 | [Jitter buffer](prs/02-jitter-buffer.md) | frames lost to reordering | new files only | `pr/02-jitter-buffer` | proposal | low | — |
-| 3 | Receive queue | unit 4: the receive queue blocks the pushing thread once it holds 1024 messages, and `close()` never stops the queue | `src/impl/datachannel.cpp`, `src/impl/websocket.cpp` | `pr/03-receive-queue` | planned | medium | — |
-| 4 | C API | integration 1: the media interceptor crashes on the first packet; integration 2: `rtcCleanup()` deadlocks when objects are still alive; integration 3: use-after-free at process exit with live peer connections | `src/capi.cpp` | `pr/04-capi` | planned | high | — |
-| 5 | WebSocket | mutation M1: the 64-bit frame length is never validated; mutation M2: any `accept()` error other than EAGAIN stops the server; unit 5: the handshake buffer has no size limit and is re-parsed on every chunk | `src/impl/wstransport.cpp`, `src/impl/http.cpp`, `src/impl/tcpserver.cpp`, `src/impl/websocketserver.cpp` | `pr/05-websocket` | planned | medium | — |
-| 6 | DTLS | integration 8: the OpenSSL DTLS transport loses track of its scheduled receives | `src/impl/dtlstransport.cpp` | `pr/06-dtls` | planned | medium | — |
-| 7 | RTP/RTCP parsing | unit 1: `RtcpSdes::getChunk(i)` walks all earlier chunks | `src/rtp.cpp` | `pr/07-rtp-parsing` | planned | low | — |
+| 2 | Receive queue | unit 4: the receive queue blocks the pushing thread once it holds 1024 messages, and `close()` never stops the queue | `src/impl/datachannel.cpp`, `src/impl/websocket.cpp` | `pr/02-receive-queue` | planned | medium | — |
+| 3 | C API | integration 1: the media interceptor crashes on the first packet; integration 2: `rtcCleanup()` deadlocks when objects are still alive; integration 3: use-after-free at process exit with live peer connections | `src/capi.cpp` | `pr/03-capi` | planned | high | — |
+| 4 | WebSocket | mutation M1: the 64-bit frame length is never validated; mutation M2: any `accept()` error other than EAGAIN stops the server; unit 5: the handshake buffer has no size limit and is re-parsed on every chunk | `src/impl/wstransport.cpp`, `src/impl/http.cpp`, `src/impl/tcpserver.cpp`, `src/impl/websocketserver.cpp` | `pr/04-websocket` | planned | medium | — |
+| 5 | DTLS | integration 8: the OpenSSL DTLS transport loses track of its scheduled receives | `src/impl/dtlstransport.cpp` | `pr/05-dtls` | planned | medium | — |
+| 6 | RTP/RTCP parsing | unit 1: `RtcpSdes::getChunk(i)` walks all earlier chunks | `src/rtp.cpp` | `pr/06-rtp-parsing` | planned | low | — |
+| 7 | [Jitter buffer](prs/07-jitter-buffer.md) | frames lost to reordering | new files only | `pr/07-jitter-buffer` | proposal | low | — |
 
 Issue numbers refer to the QA reports on `qa/revamp-test-suite`: `BUGS-VIA-INTEGRATION.md`, `BUGS-VIA-UNIT-TESTS.md`
 and `BUGS-VIA-MUTATION.md`.

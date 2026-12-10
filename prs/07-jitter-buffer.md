@@ -1,8 +1,8 @@
-# PR 2: Jitter buffer (proposal)
+# PR 7: Jitter buffer (proposal)
 
 | | |
 |---|---|
-| Branch | `pr/02-jitter-buffer` (not created yet) |
+| Branch | `pr/07-jitter-buffer` (not created yet) |
 | Base | `master` |
 | State | proposal: no code yet, waiting for the maintainer's direction |
 | Risk | low as opt-in: nothing changes unless the application adds it |

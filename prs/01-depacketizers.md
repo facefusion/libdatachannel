@@ -12,7 +12,7 @@
 | Fixes | integration #5 #6 #7, unit #2 #3 #3a #21 #51 #52, mutation M7 |
 
 Scope follows the maintainer's feedback: fix the corrupted frames under packet loss first, AV1 in particular. Reordering
-and jitter are handled by an opt-in media handler in [PR 2](02-jitter-buffer.md), not in the depacketizer.
+and jitter are handled by an opt-in media handler in [PR 7](07-jitter-buffer.md), not in the depacketizer.
 
 ## 1. PR message
 
@@ -126,7 +126,7 @@ frames with a leading gap to the codec, and the codec decides with what the payl
 - **Reordering across frames:** when the first packet of frame n+1 overtakes the last packet of frame n, both frames
   are flushed incomplete. On `master` they were delivered broken (AV1, H264, H265) or dropped (VP8, VP9); with this
   PR, both are dropped for every codec. Recovering them needs packets to be held back, which is what the opt-in jitter
-  buffer in [PR 2](02-jitter-buffer.md) does.
+  buffer in [PR 7](07-jitter-buffer.md) does.
 
 ### Smaller fixes
 
