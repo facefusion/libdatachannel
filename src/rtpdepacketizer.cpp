@@ -148,8 +148,13 @@ void VideoRtpDepacketizer::incoming(message_vector &messages,
 			}
 		}
 
+		// A packet appended in order without the marker bit cannot complete a frame, so frames are
+		// only checked on a marker, a reordered packet, or when the window is full
+		bool inOrder = mBuffer.empty() ||
+		               int16_t(header->seqNumber() - rtpHeader(*mBuffer.rbegin())->seqNumber()) > 0;
 		mBuffer.insert(std::move(message));
-		process(result);
+		if (header->marker() || !inOrder || mBuffer.size() > MaxBufferedPackets)
+			process(result);
 	};
 
 	messages.swap(result);
@@ -166,8 +171,8 @@ void VideoRtpDepacketizer::process(message_vector &result) {
 		bool continuous = mNextSeqNumber && rtpHeader(*first)->seqNumber() == *mNextSeqNumber;
 		if (continuous && isComplete(first, last)) {
 			mNextSeqNumber = uint16_t(rtpHeader(*std::prev(last))->seqNumber() + 1);
-			emit(first, last, result);
-			mBuffer.erase(first, last);
+			auto frame = take(first, last);
+			emit(frame, result);
 			continue;
 		}
 
@@ -183,28 +188,36 @@ void VideoRtpDepacketizer::process(message_vector &result) {
 			next = last; // too many packets held: give up on the first frame
 		}
 
+		mNextSeqNumber = next != mBuffer.end()
+		                     ? rtpHeader(*next)->seqNumber()
+		                     : uint16_t(rtpHeader(*std::prev(next))->seqNumber() + 1);
+
 		// Give up on the frames before the newer one: complete ones may still have lost their
 		// first packets, which the depacketizer detects, incomplete ones are dropped
 		while (first != next) {
 			last = frameEnd(first, next);
-			if (isComplete(first, last))
-				emit(first, last, result);
+			auto frame = take(first, last);
+			if (isComplete(frame.begin(), frame.end()))
+				emit(frame, result);
 			else
 				PLOG_VERBOSE << "Dropping incomplete video frame";
 
 			first = last;
 		}
-
-		mNextSeqNumber = next != mBuffer.end()
-		                     ? rtpHeader(*next)->seqNumber()
-		                     : uint16_t(rtpHeader(*mBuffer.rbegin())->seqNumber() + 1);
-		mBuffer.erase(mBuffer.begin(), next);
 	}
 }
 
-void VideoRtpDepacketizer::emit(message_buffer::iterator first, message_buffer::iterator last,
-                                message_vector &result) {
-	message_buffer frame(first, last);
+VideoRtpDepacketizer::message_buffer
+VideoRtpDepacketizer::take(message_buffer::iterator first, message_buffer::iterator last) {
+	// Move the nodes out of the window instead of copying them
+	message_buffer frame;
+	while (first != last)
+		frame.insert(frame.end(), mBuffer.extract(first++));
+
+	return frame;
+}
+
+void VideoRtpDepacketizer::emit(message_buffer &frame, message_vector &result) {
 	try {
 		if (auto message = reassemble(frame))
 			result.push_back(std::move(message));
