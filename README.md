@@ -35,20 +35,26 @@ State: `proposal` (design open, waiting for the maintainer) → `planned` → `p
 
 ### Our PRs
 
-| # | PR | Branch | State | Risk | LOC |
-|---|---|---|---|---|---|
-| [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | `fix/ordered-flush` | merged | low | +177 −0 |
-| 1 | [Depacketizers](prs/01-depacketizers.md) | `pr/01-depacketizers` | prepared | medium | +799 −32 |
-| 2 | [Jitter buffer](prs/02-jitter-buffer.md) (opt-in, waiting for the maintainer) | `pr/02-jitter-buffer` | proposal | low | — |
-| 3 | RTP/RTCP packet parsing | `pr/03-rtp-parsing` | planned | low | — |
-| 4 | RTCP feedback handlers | `pr/04-rtcp-feedback` | planned | medium | — |
-| 5 | Packetizers and extension writers | `pr/05-packetizers` | planned | low | — |
-| 6 | C API | `pr/06-capi` | planned | high | — |
-| 7 | DataChannel and SCTP | `pr/07-datachannel-sctp` | planned | high | — |
-| 8 | WebSocket and TCP | `pr/08-websocket-tcp` | planned | medium | — |
-| 9 | Callbacks and threading | `pr/09-callbacks-threading` | planned | high | — |
-| 10 | Signaling, configuration and SDP | `pr/10-signaling-sdp` | planned | medium | — |
-| 11 | Transports | `pr/11-transports` | planned | medium | — |
+The maintainer set the priorities on 2026-12-10: first the corrupted frames under packet loss (PR 1), then the issues
+below, grouped by topic. Each PR fixes only the issues listed for it, with tests that fail without the fix.
+
+| # | PR | Fixes | Owns | Branch | State | Risk | LOC |
+|---|---|---|---|---|---|---|---|
+| [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | | | `fix/ordered-flush` | merged | low | +177 −0 |
+| 1 | [Depacketizers](prs/01-depacketizers.md) | integration 5, 6, 7; unit 2, 3, 3a, 21, 51, 52; mutation M7 | `src/*rtpdepacketizer.cpp`, `include/rtc/rtpdepacketizer.hpp` | `pr/01-depacketizers` | prepared | medium | +799 −32 |
+| 2 | [Jitter buffer](prs/02-jitter-buffer.md) | frames lost to reordering | new files only | `pr/02-jitter-buffer` | proposal | low | — |
+| 3 | Receive queue | unit 4: the receive queue blocks the pushing thread once it holds 1024 messages, and `close()` never stops the queue | `src/impl/datachannel.cpp`, `src/impl/websocket.cpp` | `pr/03-receive-queue` | planned | medium | — |
+| 4 | C API | integration 1: the media interceptor crashes on the first packet; integration 2: `rtcCleanup()` deadlocks when objects are still alive; integration 3: use-after-free at process exit with live peer connections | `src/capi.cpp` | `pr/04-capi` | planned | high | — |
+| 5 | WebSocket | mutation M1: the 64-bit frame length is never validated; mutation M2: any `accept()` error other than EAGAIN stops the server; unit 5: the handshake buffer has no size limit and is re-parsed on every chunk | `src/impl/wstransport.cpp`, `src/impl/http.cpp`, `src/impl/tcpserver.cpp`, `src/impl/websocketserver.cpp` | `pr/05-websocket` | planned | medium | — |
+| 6 | DTLS | integration 8: the OpenSSL DTLS transport loses track of its scheduled receives | `src/impl/dtlstransport.cpp` | `pr/06-dtls` | planned | medium | — |
+| 7 | RTP/RTCP parsing | unit 1: `RtcpSdes::getChunk(i)` walks all earlier chunks | `src/rtp.cpp` | `pr/07-rtp-parsing` | planned | low | — |
+
+Issue numbers refer to the QA reports on `qa/revamp-test-suite`: `BUGS-VIA-INTEGRATION.md`, `BUGS-VIA-UNIT-TESTS.md`
+and `BUGS-VIA-MUTATION.md`.
+
+Backlog, not requested by the maintainer and not scheduled: RTCP feedback handlers, packetizers and extension
+writers, DataChannel and SCTP, callbacks and threading, signaling, configuration and SDP, the remaining transport
+issues.
 
 Risk: how likely the change is to break existing users. **High** means it changes threading, object lifetime or
 what reaches the application, for example dropping incomplete frames or deleting tracks with their peer connection.
