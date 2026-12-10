@@ -6,7 +6,7 @@
 | Base | `master` at `976f5757` |
 | State | prepared |
 | Risk | high: what reaches the application changes (incomplete frames are dropped, frames can wait for late packets) |
-| Size | +926 −34 in 10 files: library +186 −34, tests +740 |
+| Size | +924 −34 in 10 files |
 | Owns | `include/rtc/rtpdepacketizer.hpp`, `src/rtpdepacketizer.cpp`, `src/{av1,h264,h265,vp8,vp9}rtpdepacketizer.cpp`, `test/depacketizer.cpp` |
 | Shares | `test/main.cpp`, `CMakeLists.txt` (test registration only, slot after the frame order tests) |
 | Fixes | integration #5 #6 #7, unit #2 #3 #3a #21 #51 #52, mutation M7 |
@@ -14,80 +14,50 @@
 ## 1. PR message
 
 > Draft. `CONTRIBUTING.md` requires the description to be in the contributor's own words and to disclose the use
-> of AI tools: rewrite it as needed and fill in the disclosure before posting.
+> of AI tools: adjust it and fill in the disclosure before posting. Attach `h264-jitter20-master-vs-pr1.mp4` and the
+> graphs 1, 3 and 6 by dragging them into the description.
 
 **Title:** Make video depacketizers robust to loss, reordering and malformed packets
 
 **Body:**
 
-The video depacketizers deliver broken frames to the application as soon as the network is less than perfect.
+The video depacketizers deliver broken frames as soon as the network is less than perfect:
 
-- AV1 never checks sequence numbers. When a packet is lost, the OBU fragments on both sides of the gap are joined
-  into one corrupt OBU and delivered as a complete temporal unit.
-- H264 and H265 deliver truncated frames after a lost FU, empty frames when the first FU is lost, and split a frame
-  in two when the marker packet arrives early.
-- `VideoRtpDepacketizer` flushes its buffer whenever the timestamp changes. One packet reordered across a frame
-  boundary therefore costs two frames, for every codec including VP8 and VP9. Jitter alone, without any loss, is
-  enough to trigger this.
-- An exception from `reassemble()` leaves the buffer in place, so a single malformed packet (for example H264 NAL
-  type 0) stops the stream until the track is recreated.
+- AV1 never checks sequence numbers, so a lost packet joins OBU fragments into a corrupt temporal unit.
+- H264 and H265 deliver truncated or empty frames after a lost FU.
+- `VideoRtpDepacketizer` flushes on every timestamp change, so one packet reordered across a frame boundary costs two
+  frames, for every codec including VP8 and VP9. Jitter alone is enough.
+- One malformed packet (e.g. H264 NAL type 0) makes `reassemble()` throw, the buffer is never cleared, and the
+  stream stops for good.
 
-This PR changes `VideoRtpDepacketizer` to keep packets in a small reorder window across frames:
+This PR keeps packets in a small reorder window across frames. A complete frame that follows the previous one is
+delivered at once. A frame with a gap waits until a newer frame is complete, then is dropped instead of delivered
+broken. A throwing `reassemble()` drops the frame and the stream continues. The codec depacketizers reject frames
+whose first fragment was lost. Also fixed: wrap-aware sequence comparisons, RTP padding in audio, H265 NAL type 47,
+and AV1 LEB128 values longer than 4 bytes.
 
-- A frame is delivered as soon as it is complete (contiguous sequence numbers ending with the marker bit) and
-  directly follows the previous frame. On a clean link, nothing waits. The first frame of a stream waits for the
-  next one, since its leading packets may still be in flight.
-- A frame with a gap waits for the missing packets until a newer frame is complete. Then it is dropped, instead of
-  being delivered broken.
-- Late packets of frames already handled are discarded. A large jump back in sequence numbers restarts
-  depacketization. The window is bounded to 4096 packets.
-- An exception from `reassemble()` drops the frame and the stream continues.
+**Tests:** `test/depacketizer.cpp` runs every codec through its packetizer and depacketizer under 15 loss and
+reordering patterns and 16 kinds of malformed packets. On `master`, 9 of the 12 new tests fail; with this PR, all
+pass, also under ASan and UBSan.
 
-The codec depacketizers detect what the base class cannot see, a frame whose first packets were lost:
+End to end, with two peers over a UDP relay impairing RTP:
 
-- AV1 rejects a temporal unit starting with a continuation fragment or ending with an unfinished one.
-- H264 and H265 reject a frame starting with a non-start FU and never deliver an empty frame.
-- Sequence number comparisons in the H264, H265, VP8 and VP9 depacketizers are now wrap-aware.
+| | `master` | This PR |
+|---|---|---|
+| Intact video frames, 5% reorder | 69–82% | 100% |
+| Intact video frames, 20 ± 10 ms jitter | 7–19% | 88–96% |
+| Corrupted frames delivered (AV1, H264, H265) | 8–226% of frames sent | 0 |
+| Latency p50 / p95, clean link | 0.2 / 0.5 ms | 0.2 / 0.5 ms |
 
-Also fixed:
+**Behaviour changes:**
 
-- The audio depacketizer passed RTP padding to the decoder; it is now stripped.
-- H265 dropped NAL unit type 47, which RFC 7798 allows.
-- AV1 read LEB128 values with at most 4 bytes; AV1 allows 8, including padded encodings.
-
-**Tests**
-
-`test/depacketizer.cpp` runs every codec (VP8, VP9, AV1, H264, H265, Opus) through its packetizer and depacketizer
-under 15 loss and reordering patterns and 16 kinds of malformed packets. Run against `master`'s unpatched source,
-9 of its 12 tests fail. With this PR, all pass.
-
-| Test | `master` | This PR | What fails without the fix |
-|---|---|---|---|
-| VP8 under packet loss | fail | pass | jitter and reorder across frames lose intact frames |
-| VP9 under packet loss | fail | pass | jitter and reorder across frames lose intact frames |
-| AV1 under packet loss | fail | pass | corrupted frames on any loss and on an early marker; intact frames lost on jitter and reorder |
-| H264 under packet loss | fail | pass | truncated, empty and duplicated frames; intact frames lost on jitter and reorder |
-| H265 under packet loss | fail | pass | truncated, empty and duplicated frames; intact frames lost on jitter and reorder |
-| AV1 with malformed packets | fail | pass | padded LEB128 sizes rejected |
-| H264 with malformed packets | fail | pass | one packet with NAL type 0 throws and stops the stream for good |
-| H265 with malformed packets | fail | pass | NAL unit type 47 dropped |
-| Opus with malformed packets | fail | pass | RTP padding passed to the decoder |
-| Opus under packet loss | pass | pass | (regression guard) |
-| VP8 with malformed packets | pass | pass | (regression guard) |
-| VP9 with malformed packets | pass | pass | (regression guard) |
-
-Every fix in this PR has at least one check that fails without it. The three tests that pass on `master` cover
-depacketizers that were not broken, so a fix in one codec cannot silently break another.
-
-The behaviour changes to be aware of:
-
-- An application now receives fewer frames on a lossy link, but never a broken one.
-- A frame with a gap can be held for about one frame interval while late packets may still arrive, and the first
-  frame of a stream waits for the next one.
-- A decoder that used to fail on a broken frame, and so froze the picture, now gets no frame at all and decodes the
-  following inter frames against a missing reference. In an end-to-end AV1 test at 2% loss, this showed as visible
-  artifacts in 37 of 600 frames, where `master` froze instead. Freeze time was the same. Applications should request
-  a keyframe (PLI) or hold the picture after a gap, as they already need to when whole frames are lost.
+- On a lossy link the application receives fewer frames, but no broken ones. A decoder that used to fail on a broken
+  frame now skips it, so applications should request a keyframe after a gap.
+- A frame with a gap, and the first frame of a stream, wait about one frame interval for late packets.
+- The window waits for one newer complete frame. A frame delayed by more than that is dropped: 5–12% of frames
+  under 20 ± 10 ms jitter. A window based on RTP time (e.g. 50 ms) would keep those at the cost of a little more
+  latency on loss; happy to change it if you prefer.
+- `VideoRtpDepacketizer` gains private members, so its layout changes.
 
 AI disclosure: _to be filled in by the contributor_
 

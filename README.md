@@ -38,7 +38,7 @@ State: `planned` → `prepared` (branch ready, merged into `next`) → `submitte
 | # | PR | Branch | State | Risk | LOC |
 |---|---|---|---|---|---|
 | [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | `fix/ordered-flush` | merged | low | +177 −0 |
-| 1 | [Depacketizers](prs/01-depacketizers.md) | `pr/01-depacketizers` | prepared | high | +926 −34 |
+| 1 | [Depacketizers](prs/01-depacketizers.md) | `pr/01-depacketizers` | prepared | high | +924 −34 |
 | 2 | RTP/RTCP packet parsing | `pr/02-rtp-parsing` | planned | low | — |
 | 3 | RTCP feedback handlers | `pr/03-rtcp-feedback` | planned | medium | — |
 | 4 | Packetizers and extension writers | `pr/04-packetizers` | planned | low | — |
