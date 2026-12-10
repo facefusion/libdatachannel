@@ -38,16 +38,17 @@ State: `planned` → `prepared` (branch ready, merged into `next`) → `submitte
 | # | PR | Branch | State | Risk | LOC |
 |---|---|---|---|---|---|
 | [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | `fix/ordered-flush` | merged | low | +177 −0 |
-| 1 | [Depacketizers](prs/01-depacketizers.md) | `pr/01-depacketizers` | prepared | high | +924 −34 |
-| 2 | RTP/RTCP packet parsing | `pr/02-rtp-parsing` | planned | low | — |
-| 3 | RTCP feedback handlers | `pr/03-rtcp-feedback` | planned | medium | — |
-| 4 | Packetizers and extension writers | `pr/04-packetizers` | planned | low | — |
-| 5 | C API | `pr/05-capi` | planned | high | — |
-| 6 | DataChannel and SCTP | `pr/06-datachannel-sctp` | planned | high | — |
-| 7 | WebSocket and TCP | `pr/07-websocket-tcp` | planned | medium | — |
-| 8 | Callbacks and threading | `pr/08-callbacks-threading` | planned | high | — |
-| 9 | Signaling, configuration and SDP | `pr/09-signaling-sdp` | planned | medium | — |
-| 10 | Transports | `pr/10-transports` | planned | medium | — |
+| 1 | [Depacketizers](prs/01-depacketizers.md) | `pr/01-depacketizers` | prepared | medium | +799 −32 |
+| 2 | [Jitter buffer](prs/02-jitter-buffer.md) (opt-in media handler, not merged for now) | `pr/02-jitter-buffer` | planned | low | — |
+| 3 | RTP/RTCP packet parsing | `pr/03-rtp-parsing` | planned | low | — |
+| 4 | RTCP feedback handlers | `pr/04-rtcp-feedback` | planned | medium | — |
+| 5 | Packetizers and extension writers | `pr/05-packetizers` | planned | low | — |
+| 6 | C API | `pr/06-capi` | planned | high | — |
+| 7 | DataChannel and SCTP | `pr/07-datachannel-sctp` | planned | high | — |
+| 8 | WebSocket and TCP | `pr/08-websocket-tcp` | planned | medium | — |
+| 9 | Callbacks and threading | `pr/09-callbacks-threading` | planned | high | — |
+| 10 | Signaling, configuration and SDP | `pr/10-signaling-sdp` | planned | medium | — |
+| 11 | Transports | `pr/11-transports` | planned | medium | — |
 
 Risk: how likely the change is to break existing users. **High** means it changes threading, object lifetime or
 what reaches the application, for example dropping incomplete frames or deleting tracks with their peer connection.
