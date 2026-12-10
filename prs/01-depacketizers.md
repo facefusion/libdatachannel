@@ -227,7 +227,7 @@ class layout changes. Applications that subclass it or allocate it inline need a
 
 | File | Purpose |
 |---|---|
-| `test/depacketizer.cpp` | all tests of this PR |
+| [`test/depacketizer.cpp`](../test/depacketizer.cpp) | all tests of this PR, in one file |
 | `test/main.cpp` | 12 test registrations, after `DataChannel message delivery order` |
 | `CMakeLists.txt` | `test/depacketizer.cpp` added to `TESTS_SOURCES` under `NOT NO_MEDIA` |
 
@@ -249,7 +249,11 @@ makeFrame(codec, i)  ->  packetizer  ->  pattern (drop / reorder / duplicate / d
   - Opus: 120 bytes.
 - Targets: patterns damage frames 5, 10, …, 40, so every damaged frame has clean frames around it.
 
-### Loss and reordering matrix (`test_depacketizer_loss_<codec>`)
+### Loss and reordering matrix
+
+In [`test/depacketizer.cpp`](../test/depacketizer.cpp): [`test_depacketizer_loss()`](../test/depacketizer.cpp#L401),
+run once per codec by `test_depacketizer_loss_vp8()` … `test_depacketizer_loss_opus()`
+([lines 704–709](../test/depacketizer.cpp#L704-L709)).
 
 15 patterns × 6 codecs:
 
@@ -278,7 +282,11 @@ Checks:
 
 A depacketizer may drop a damaged frame, but never deliver a broken one or lose an intact one.
 
-### Malformed packet matrix (`test_depacketizer_malformed_<codec>`)
+### Malformed packet matrix
+
+In [`test/depacketizer.cpp`](../test/depacketizer.cpp): [`test_depacketizer_malformed()`](../test/depacketizer.cpp#L675),
+run once per codec by `test_depacketizer_malformed_vp8()` … `test_depacketizer_malformed_opus()`
+([lines 710–715](../test/depacketizer.cpp#L710-L715)).
 
 16 kinds × 6 codecs, applied to one packet (the middle one) of each target frame, or to the stream:
 
