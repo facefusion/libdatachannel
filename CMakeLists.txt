@@ -607,6 +607,10 @@ if(NOT NO_TESTS)
 		target_compile_definitions(datachannel-tests PRIVATE RTC_STORY_JUICE_SERVER=1)
 	endif()
 
+	# Certificates and keys used by the RFC story tests
+	target_compile_definitions(datachannel-tests PRIVATE
+		RTC_STORY_FIXTURES_DIR="${CMAKE_CURRENT_SOURCE_DIR}/test/rfc/fixtures")
+
 	# Benchmark
 	if(CMAKE_SYSTEM_NAME STREQUAL "WindowsStore")
 		# Add resource files needed for UWP apps.

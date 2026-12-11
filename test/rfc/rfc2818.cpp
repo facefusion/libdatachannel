@@ -8,7 +8,7 @@
 
 // RFC 2818: HTTP Over TLS (secure WebSocket, wss://)
 
-#include "certs.hpp"
+#include "fixtures.hpp"
 #include "story.hpp"
 
 #if RTC_ENABLE_WEBSOCKET
@@ -26,8 +26,8 @@ public:
 		WebSocketServer::Configuration config;
 		config.port = 0;
 		config.enableTls = true;
-		config.certificatePemFile = writeTempFile("2818-cert.pem", certs::LOCALHOST_CERT);
-		config.keyPemFile = writeTempFile("2818-key.pem", certs::LOCALHOST_KEY);
+		config.certificatePemFile = fixtures::localhost().certFile;
+		config.keyPemFile = fixtures::localhost().keyFile;
 		mServer = make_unique<WebSocketServer>(std::move(config));
 		mServer->onClient([this](shared_ptr<WebSocket> ws) {
 			lock_guard lock(mMutex);
@@ -67,7 +67,7 @@ bool connect(const string &url, WebSocket::Configuration config) {
 
 WebSocket::Configuration trusting() {
 	WebSocket::Configuration config;
-	config.caCertificatePemFile = writeTempFile("2818-ca.pem", certs::LOCALHOST_CERT);
+	config.caCertificatePemFile = fixtures::localhost().certFile;
 	return config;
 }
 

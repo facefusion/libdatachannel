@@ -8,7 +8,7 @@
 
 // RFC 8827: WebRTC Security Architecture (DTLS with ECDSA or RSA keys)
 
-#include "certs.hpp"
+#include "fixtures.hpp"
 #include "story.hpp"
 
 using namespace rtc;
@@ -168,19 +168,19 @@ TestResult test_rfc8827_wrong_fingerprint() {
 TestResult test_rfc8827_certificate_from_pem() {
 	return run("RFC 8827", "A peer configured with a PEM certificate advertises its fingerprint", [](Story &s) {
 		Peers peers;
-		peers.config1.certificatePemFile = writeTempFile("8827-cert.pem", certs::LOCALHOST_CERT);
-		peers.config1.keyPemFile = writeTempFile("8827-key.pem", certs::LOCALHOST_KEY);
-		peers.config2.certificatePemFile = writeTempFile("8827-rsacert.pem", certs::RSA_CERT);
-		peers.config2.keyPemFile = writeTempFile("8827-rsakey.pem", certs::RSA_KEY);
+		peers.config1.certificatePemFile = fixtures::localhost().certFile;
+		peers.config1.keyPemFile = fixtures::localhost().keyFile;
+		peers.config2.certificatePemFile = fixtures::rsa().certFile;
+		peers.config2.keyPemFile = fixtures::rsa().keyFile;
 		peers.create();
 		s.given("peer 1 with an ECDSA PEM certificate and peer 2 with an RSA PEM certificate");
 		s.expect(openChannel(peers), "6.5", "the peers connect");
 		s.then("each description carries the SHA-256 fingerprint of the configured certificate");
 		auto offer = peers.descriptions(1).front();
 		auto answer = peers.descriptions(2).front();
-		s.expect(upper(offer).find(certs::LOCALHOST_FINGERPRINT) != string::npos, "6.5",
+		s.expect(upper(offer).find(fixtures::localhost().fingerprint()) != string::npos, "6.5",
 		         "the offer fingerprint is the ECDSA certificate's fingerprint");
-		s.expect(upper(answer).find(certs::RSA_FINGERPRINT) != string::npos, "6.5",
+		s.expect(upper(answer).find(fixtures::rsa().fingerprint()) != string::npos, "6.5",
 		         "the answer fingerprint is the RSA certificate's fingerprint");
 	});
 }
