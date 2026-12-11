@@ -252,6 +252,10 @@ if(NOT NO_MEDIA)
     list(APPEND TESTS_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/test/frame_order.cpp)
 endif()
 
+# RFC story tests, one file per RFC listed as supported in README.md
+file(GLOB TESTS_RFC_SOURCES CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/test/rfc/*.cpp)
+list(APPEND TESTS_SOURCES ${TESTS_RFC_SOURCES})
+
 set(TESTS_HEADERS 
 	${CMAKE_CURRENT_SOURCE_DIR}/test/test.hpp
 )
@@ -596,6 +600,12 @@ if(NOT NO_TESTS)
 
 	target_include_directories(datachannel-tests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src)
 	target_link_libraries(datachannel-tests datachannel Threads::Threads)
+
+	# The RFC story tests run a local STUN/TURN server from libjuice
+	if(NOT USE_NICE AND TARGET LibJuice::LibJuiceStatic)
+		target_link_libraries(datachannel-tests LibJuice::LibJuiceStatic)
+		target_compile_definitions(datachannel-tests PRIVATE RTC_STORY_JUICE_SERVER=1)
+	endif()
 
 	# Benchmark
 	if(CMAKE_SYSTEM_NAME STREQUAL "WindowsStore")

@@ -56,6 +56,7 @@ TestResult test_websocketserver();
 TestResult test_websocketserver_tls_concurrent_send_recv();
 TestResult test_capi_websocketserver();
 size_t benchmark(chrono::milliseconds duration);
+vector<Test> rfc_stories();
 
 void test_benchmark() {
 	size_t goodput = benchmark(10s);
@@ -143,13 +144,28 @@ static const vector<Test> tests = {
 int main(int argc, char **argv) {
 	rtc::SetThreadPoolSize(4);
 
+	// RFC story tests run before the cleanup tests
+	vector<Test> all;
+	for (const auto &test : tests) {
+		if (test.name == "Cleanup")
+			for (const auto &story : rfc_stories())
+				all.push_back(story);
+		all.push_back(test);
+	}
+
+	// Optional filter: only run the tests whose name contains the first argument
+	string filter = argc > 1 ? argv[1] : "";
+
 	int success_tests = 0;
 	int failed_tests = 0;
 	steady_clock::time_point startTime, endTime;
 
 	startTime = steady_clock::now();
 
-	for (auto test : tests) {
+	for (auto test : all) {
+		if (!filter.empty() && test.name.find(filter) == string::npos && test.name != "Cleanup" &&
+		    test.name != "C API cleanup")
+			continue;
 		auto res = test.run();
 		if (res.success) {
 			success_tests++;
