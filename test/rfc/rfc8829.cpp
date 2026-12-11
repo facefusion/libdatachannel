@@ -8,7 +8,10 @@
 
 // RFC 8829: JavaScript Session Establishment Protocol (JSEP)
 
-#include "media.hpp"
+#include "helpers/iceserver.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/sdp.hpp"
+#include "helpers/track.hpp"
 
 using namespace rtc;
 using namespace std;
@@ -138,6 +141,34 @@ TestResult test_rfc8829_initial_offer_lines() {
 		         "the timing line is t=0 0");
 		s.expect(findAttribute(session, "ice-options").value_or("").find("trickle") != string::npos,
 		         "5.2.1", "a=ice-options:trickle is at session level");
+	});
+}
+
+TestResult test_rfc8829_relay_policy() {
+	return run("RFC 8829", "Under the relay policy only relayed candidates are used", [](Story &s) {
+		knownGap(s, "the relay policy only filters the candidates that are signaled; the ICE agent still gathers host and server reflexive candidates and sometimes selects a server reflexive local candidate, so traffic bypasses the relay (src/impl/peerconnection.cpp processLocalCandidate, src/impl/icetransport.cpp)");
+		requireIceServer();
+#if RTC_STORY_JUICE_SERVER
+		IceServerProcess server(make_pair(string("alice"), string("wonderland")));
+		Peers peers;
+		for (auto *c : {&peers.config1, &peers.config2}) {
+			c->iceServers.push_back(server.turn("alice", "wonderland"));
+			c->iceTransportPolicy = TransportPolicy::Relay;
+		}
+		peers.create();
+		s.given("two peers with a TURN server and the relay ICE transport policy");
+		s.when("they connect");
+		auto dc = peers.pc1->createDataChannel("relay");
+		s.expect(peers.waitConnected(15s), "4.1.1", "the peers connect");
+		s.then("the selected local candidate is a relayed one");
+		Candidate local, remote;
+		s.expect(waitFor([&] { return peers.pc1->getSelectedCandidatePair(&local, &remote); }, 5s), "4.1.1",
+		         "a candidate pair is selected");
+		local.resolve();
+		cout << "    selected local candidate: " << string(local) << endl;
+		s.expect(local.type() == Candidate::Type::Relayed, "4.1.1",
+		         "with the relay policy, only candidates from TURN servers are used");
+#endif
 	});
 }
 

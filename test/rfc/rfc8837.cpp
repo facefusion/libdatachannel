@@ -8,7 +8,11 @@
 
 // RFC 8837: Differentiated Services Code Point (DSCP) Packet Markings for WebRTC QoS
 
-#include "media.hpp"
+#include "helpers/encoding.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/rtp.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 #if RTC_ENABLE_MEDIA && STORY_HAVE_SOCKETS
 

@@ -8,7 +8,10 @@
 
 // RFC 6455: The WebSocket Protocol
 
-#include "story.hpp"
+#include "helpers/encoding.hpp"
+#include "helpers/sdp.hpp"
+#include "helpers/websocket.hpp"
+#include "helpers/wire.hpp"
 
 #if RTC_ENABLE_WEBSOCKET && STORY_HAVE_SOCKETS
 

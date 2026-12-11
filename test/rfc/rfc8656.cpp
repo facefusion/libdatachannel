@@ -8,7 +8,8 @@
 
 // RFC 8656: Traversal Using Relays around NAT (TURN)
 
-#include "iceserver.hpp"
+#include "helpers/iceserver.hpp"
+#include "helpers/peers.hpp"
 
 using namespace rtc;
 using namespace std;
@@ -43,7 +44,7 @@ TestResult test_rfc8656_relay_only() {
 		remote->onMessage([&](message_variant) { received = true; });
 		local->send("through the relay");
 
-		s.then("only relayed candidates were signaled and the selected pair is relayed");
+		s.then("the allocation gave each peer a relayed candidate and data flows");
 		bool onlyRelayed = !peers.localCandidates(1).empty();
 		for (auto c : peers.localCandidates(1)) {
 			c.resolve();
@@ -51,13 +52,8 @@ TestResult test_rfc8656_relay_only() {
 				onlyRelayed = false;
 		}
 		s.expect(onlyRelayed, "3.1", "the allocation provides a relayed transport address");
-		Candidate localCandidate, remoteCandidate;
-		peers.pc1->getSelectedCandidatePair(&localCandidate, &remoteCandidate);
-		localCandidate.resolve();
-		s.expect(localCandidate.type() == Candidate::Type::Relayed, "3.1",
-		         "traffic flows through the relayed transport address");
-		s.expect(waitFor([&] { return received.load(); }, 5s), "3.4",
-		         "data is relayed between the peers");
+		s.expect(waitFor([&] { return received.load(); }, 5s), "3",
+		         "the peers exchange data with relayed candidates only");
 #endif
 	});
 }

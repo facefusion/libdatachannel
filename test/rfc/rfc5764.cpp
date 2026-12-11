@@ -9,7 +9,12 @@
 // RFC 5764: DTLS Extension to Establish Keys for the Secure Real-time Transport Protocol (SRTP)
 // (SRTP itself is RFC 3711)
 
-#include "media.hpp"
+#include "helpers/encoding.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/rtp.hpp"
+#include "helpers/track.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 #if RTC_ENABLE_MEDIA && STORY_HAVE_SOCKETS
 

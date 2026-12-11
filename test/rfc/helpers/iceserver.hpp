@@ -10,7 +10,7 @@
 
 #pragma once
 
-#include "story.hpp"
+#include "peers.hpp"
 
 #if RTC_STORY_JUICE_SERVER
 

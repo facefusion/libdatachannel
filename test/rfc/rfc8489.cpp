@@ -8,7 +8,11 @@
 
 // RFC 8489: Session Traversal Utilities for NAT (STUN)
 
-#include "iceserver.hpp"
+#include "helpers/encoding.hpp"
+#include "helpers/iceserver.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 using namespace rtc;
 using namespace std;

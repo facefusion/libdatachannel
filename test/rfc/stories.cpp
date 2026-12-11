@@ -75,6 +75,7 @@ TestResult test_rfc8829_signaling_states();
 TestResult test_rfc8829_rollback();
 TestResult test_rfc8829_answer_without_offer();
 TestResult test_rfc8829_initial_offer_lines();
+TestResult test_rfc8829_relay_policy();
 #if RTC_ENABLE_MEDIA
 TestResult test_rfc8829_answer_mirrors_offer();
 TestResult test_rfc8829_direction();
@@ -200,6 +201,7 @@ std::vector<Test> rfc_stories() {
 	    Test("RFC 8829 story: A local offer can be rolled back", test_rfc8829_rollback),
 	    Test("RFC 8829 story: An answer is refused when no offer is pending", test_rfc8829_answer_without_offer),
 	    Test("RFC 8829 story: The initial offer has the mandatory session lines", test_rfc8829_initial_offer_lines),
+	    Test("RFC 8829 story: Under the relay policy only relayed candidates are used", test_rfc8829_relay_policy),
 #if RTC_ENABLE_MEDIA
 	    Test("RFC 8829 story: The answer has the same m= sections in the same order as the offer", test_rfc8829_answer_mirrors_offer),
 	    Test("RFC 8829 story: The answer direction complements the offered direction", test_rfc8829_direction),

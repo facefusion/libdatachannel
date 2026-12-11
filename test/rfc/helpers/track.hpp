@@ -10,7 +10,8 @@
 
 #pragma once
 
-#include "story.hpp"
+#include "peers.hpp"
+#include "rtp.hpp"
 
 #if RTC_ENABLE_MEDIA
 

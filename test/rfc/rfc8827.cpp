@@ -8,8 +8,12 @@
 
 // RFC 8827: WebRTC Security Architecture (DTLS with ECDSA or RSA keys)
 
-#include "fixtures.hpp"
-#include "story.hpp"
+#include "helpers/encoding.hpp"
+#include "helpers/fixtures.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/sdp.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 using namespace rtc;
 using namespace std;

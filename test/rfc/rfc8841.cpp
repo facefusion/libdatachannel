@@ -9,7 +9,8 @@
 // RFC 8841: Session Description Protocol (SDP) Offer/Answer Procedures for
 // Stream Control Transmission Protocol (SCTP) over DTLS Transport
 
-#include "story.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/sdp.hpp"
 
 #include <regex>
 

@@ -8,7 +8,11 @@
 
 // RFC 8261: Datagram Transport Layer Security (DTLS) Encapsulation of SCTP Packets
 
-#include "story.hpp"
+#include "helpers/encoding.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/rtp.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 #if STORY_HAVE_SOCKETS
 

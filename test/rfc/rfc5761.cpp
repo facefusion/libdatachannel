@@ -8,7 +8,11 @@
 
 // RFC 5761: Multiplexing RTP Data and Control Packets on a Single Port
 
-#include "media.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/sdp.hpp"
+#include "helpers/track.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 #if RTC_ENABLE_MEDIA
 

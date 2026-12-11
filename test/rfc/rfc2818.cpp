@@ -8,8 +8,7 @@
 
 // RFC 2818: HTTP Over TLS (secure WebSocket, wss://)
 
-#include "fixtures.hpp"
-#include "story.hpp"
+#include "helpers/fixtures.hpp"
 
 #if RTC_ENABLE_WEBSOCKET
 

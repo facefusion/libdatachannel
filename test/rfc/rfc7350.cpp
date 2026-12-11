@@ -9,7 +9,7 @@
 // RFC 7350: Datagram Transport Layer Security (DTLS) as Transport for
 // Session Traversal Utilities for NAT (STUN)
 
-#include "story.hpp"
+#include "helpers/story.hpp"
 
 using namespace rtc;
 using namespace std;

@@ -8,7 +8,13 @@
 
 // RFC 4588: RTP Retransmission Payload Format
 
-#include "media.hpp"
+#include "helpers/encoding.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/rtp.hpp"
+#include "helpers/sdp.hpp"
+#include "helpers/track.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 #if RTC_ENABLE_MEDIA
 

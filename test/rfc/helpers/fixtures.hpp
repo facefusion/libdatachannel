@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "story.hpp"
+#include "encoding.hpp"
 
 #ifndef RTC_STORY_FIXTURES_DIR
 #define RTC_STORY_FIXTURES_DIR "test/rfc/fixtures"

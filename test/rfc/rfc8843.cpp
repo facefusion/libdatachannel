@@ -8,7 +8,10 @@
 
 // RFC 8843: Negotiating Media Multiplexing Using the Session Description Protocol (BUNDLE)
 
-#include "media.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/rtp.hpp"
+#include "helpers/sdp.hpp"
+#include "helpers/track.hpp"
 
 #if RTC_ENABLE_MEDIA
 

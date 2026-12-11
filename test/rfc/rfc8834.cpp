@@ -9,7 +9,9 @@
 // RFC 8834: Media Transport and Use of RTP in WebRTC
 // (RTCP as specified by RFC 3550, feedback as specified by RFC 4585)
 
-#include "media.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/rtp.hpp"
+#include "helpers/track.hpp"
 
 #if RTC_ENABLE_MEDIA
 

@@ -8,7 +8,10 @@
 
 // RFC 8445: Interactive Connectivity Establishment (ICE)
 
-#include "iceserver.hpp"
+#include "helpers/iceserver.hpp"
+#include "helpers/peers.hpp"
+#include "helpers/wire.hpp"
+#include "helpers/wiretap.hpp"
 
 #include <map>
 #include <set>
