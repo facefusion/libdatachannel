@@ -11,12 +11,12 @@
 #pragma once
 
 #include "encoding.hpp"
-#include "story.hpp"
+#include "harness.hpp"
 
 namespace story {
 
 inline rtc::binary makeRtp(uint8_t payloadType, uint16_t seq, uint32_t timestamp, rtc::SSRC ssrc,
-                           const vector<uint8_t> &payload, bool marker = false) {
+                           const vector<uint8_t> &payload) {
 	rtc::binary packet(sizeof(rtc::RtpHeader) + payload.size());
 	auto *rtp = reinterpret_cast<rtc::RtpHeader *>(packet.data());
 	rtp->preparePacket();
@@ -24,7 +24,6 @@ inline rtc::binary makeRtp(uint8_t payloadType, uint16_t seq, uint32_t timestamp
 	rtp->setSeqNumber(seq);
 	rtp->setTimestamp(timestamp);
 	rtp->setSsrc(ssrc);
-	rtp->setMarker(marker);
 	std::memcpy(packet.data() + sizeof(rtc::RtpHeader), payload.data(), payload.size());
 	return packet;
 }
@@ -36,9 +35,7 @@ inline vector<uint8_t> bytesOf(const rtc::binary &b) {
 }
 
 inline bool contains(const vector<uint8_t> &haystack, const vector<uint8_t> &needle) {
-	return !needle.empty() &&
-	       std::search(haystack.begin(), haystack.end(), needle.begin(), needle.end()) !=
-	           haystack.end();
+	return !needle.empty() && std::search(haystack.begin(), haystack.end(), needle.begin(), needle.end()) != haystack.end();
 }
 
 // Requests retransmission of every gap in the sequence numbers, as a receiving application would
@@ -55,12 +52,11 @@ public:
 			if (mOnly && rtp->ssrc() != *mOnly)
 				continue;
 			uint16_t seq = rtp->seqNumber();
-			if (!mStarted) {
-				mStarted = true;
+			if (!mMax) {
 				mMax = seq;
 				continue;
 			}
-			uint16_t delta = seq - mMax;
+			uint16_t delta = seq - *mMax;
 			if (delta == 0 || delta >= 0x8000)
 				continue;
 			for (uint16_t d = 1; d < delta; ++d) {
@@ -69,7 +65,7 @@ public:
 				nack->preparePacket(rtp->ssrc(), 1);
 				unsigned int fciCount = 0;
 				uint16_t fciPid = 0;
-				nack->addMissingPacket(&fciCount, &fciPid, uint16_t(mMax + d));
+				nack->addMissingPacket(&fciCount, &fciPid, uint16_t(*mMax + d));
 				send(message);
 			}
 			mMax = seq;
@@ -78,8 +74,7 @@ public:
 
 private:
 	std::optional<rtc::SSRC> mOnly;
-	bool mStarted = false;
-	uint16_t mMax = 0;
+	std::optional<uint16_t> mMax;
 };
 
 } // namespace story

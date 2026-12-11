@@ -10,7 +10,7 @@
 
 #pragma once
 
-#include "story.hpp"
+#include "harness.hpp"
 
 namespace story {
 
@@ -28,13 +28,20 @@ public:
 	// When false, candidates are not trickled: the complete description is sent once gathering
 	// is complete (RFC 8838 "half trickle" / classic ICE)
 	bool trickle = true;
-	bool log = true;
 
 	std::unique_ptr<rtc::PeerConnection> pc1, pc2;
 
 	Peers() = default;
 	Peers(const Peers &) = delete;
-	~Peers() { close(); }
+
+	~Peers() {
+		for (auto *pc : {pc1.get(), pc2.get()})
+			if (pc)
+				pc->close();
+		for (auto *pc : {pc1.get(), pc2.get()})
+			if (pc)
+				waitFor([pc] { return pc->state() == rtc::PeerConnection::State::Closed; }, 2s);
+	}
 
 	void create() {
 		pc1 = std::make_unique<rtc::PeerConnection>(config1);
@@ -43,136 +50,107 @@ public:
 		wire(2, *pc2, *pc1);
 	}
 
-	void close() {
-		if (pc1)
-			pc1->close();
-		if (pc2)
-			pc2->close();
-		if (pc1)
-			waitFor([this] { return pc1->state() == rtc::PeerConnection::State::Closed; }, 2s);
-		if (pc2)
-			waitFor([this] { return pc2->state() == rtc::PeerConnection::State::Closed; }, 2s);
-		pc1.reset();
-		pc2.reset();
-	}
-
 	bool connected() const {
 		return pc1 && pc2 && pc1->state() == rtc::PeerConnection::State::Connected &&
 		       pc2->state() == rtc::PeerConnection::State::Connected;
 	}
 
-	bool waitConnected(std::chrono::milliseconds timeout = std::chrono::milliseconds(10000)) {
+	bool waitConnected(std::chrono::milliseconds timeout = 10s) {
 		return waitFor([this] { return connected(); }, timeout);
 	}
+
+	// What peer 1 or 2 sent and went through, and the errors raised by the other peer
+	vector<string> descriptions(int peer) { return read(peer, &Log::descriptions); }
+	vector<rtc::Candidate> localCandidates(int peer) { return read(peer, &Log::candidates); }
+	vector<rtc::PeerConnection::SignalingState> signalingStates(int peer) { return read(peer, &Log::states); }
 
 	vector<string> errors() {
 		std::lock_guard lock(mMutex);
 		return mErrors;
 	}
 
-	vector<rtc::Candidate> localCandidates(int peer) {
-		std::lock_guard lock(mMutex);
-		return peer == 1 ? mCandidates1 : mCandidates2;
-	}
-
-	vector<string> descriptions(int peer) {
-		std::lock_guard lock(mMutex);
-		return peer == 1 ? mDescriptions1 : mDescriptions2;
-	}
-
-	vector<rtc::PeerConnection::SignalingState> signalingStates(int peer) {
-		std::lock_guard lock(mMutex);
-		return peer == 1 ? mSignaling1 : mSignaling2;
-	}
-
-	// Applies mapCandidate to the candidates embedded in a description
-	void mapDescriptionCandidates(int from, rtc::Description &desc) {
-		if (!mapCandidate)
-			return;
-		auto candidates = desc.extractCandidates();
-		bool ended = desc.ended();
-		for (auto &c : candidates)
-			if (auto mapped = mapCandidate(from, c))
-				desc.addCandidate(*mapped);
-		if (ended)
-			desc.endCandidates();
-	}
-
 private:
+	struct Log {
+		vector<string> descriptions;
+		vector<rtc::Candidate> candidates;
+		vector<rtc::PeerConnection::SignalingState> states;
+	};
+
+	template <class T> T read(int peer, T Log::*field) {
+		std::lock_guard lock(mMutex);
+		return mLogs[peer - 1].*field;
+	}
+
+	void error(const string &what) {
+		std::lock_guard lock(mMutex);
+		mErrors.push_back(what);
+	}
+
+	std::optional<rtc::Candidate> map(int from, rtc::Candidate c) {
+		return mapCandidate ? mapCandidate(from, std::move(c)) : std::make_optional(std::move(c));
+	}
+
 	void deliver(int from, rtc::Description desc, rtc::PeerConnection &remote) {
 		if (desc.type() == rtc::Description::Type::Offer && mangleOffer)
 			mangleOffer(desc);
 		if (desc.type() == rtc::Description::Type::Answer && mangleAnswer)
 			mangleAnswer(desc);
-		mapDescriptionCandidates(from, desc);
-		string sdp = string(desc);
-		string type = desc.typeString();
-		if (rewriteSdp)
-			sdp = rewriteSdp(sdp);
-		if (log)
-			std::cout << "    Description " << from << " (" << type << "):\n" << sdp;
+		bool ended = desc.ended();
+		for (auto &c : desc.extractCandidates())
+			if (auto mapped = map(from, c))
+				desc.addCandidate(*mapped);
+		if (ended)
+			desc.endCandidates();
+		string sdp = rewriteSdp ? rewriteSdp(string(desc)) : string(desc);
+		std::cout << "    Description " << from << " (" << desc.typeString() << "):\n" << sdp;
 		{
 			std::lock_guard lock(mMutex);
-			(from == 1 ? mDescriptions1 : mDescriptions2).push_back(sdp);
+			mLogs[from - 1].descriptions.push_back(sdp);
 		}
 		try {
-			remote.setRemoteDescription(rtc::Description(sdp, type));
+			remote.setRemoteDescription(rtc::Description(sdp, desc.typeString()));
 		} catch (const std::exception &e) {
-			std::lock_guard lock(mMutex);
-			mErrors.push_back(string("setRemoteDescription: ") + e.what());
+			error(string("setRemoteDescription: ") + e.what());
 		}
 	}
 
 	void wire(int id, rtc::PeerConnection &local, rtc::PeerConnection &remote) {
 		local.onLocalDescription([this, id, &local, &remote](rtc::Description desc) {
-			if (!trickle) {
-				// Wait for gathering to complete and send the complete description
-				std::thread([this, id, &local, &remote, type = desc.type()]() {
-					waitFor([&] {
-						return local.gatheringState() ==
-						       rtc::PeerConnection::GatheringState::Complete;
-					});
-					if (auto full = local.localDescription()) {
-						full->hintType(type);
-						deliver(id, *full, remote);
-					}
-				}).detach();
-				return;
-			}
-			deliver(id, std::move(desc), remote);
+			if (trickle)
+				return deliver(id, std::move(desc), remote);
+			// Wait for gathering to complete and send the complete description
+			std::thread([this, id, &local, &remote, type = desc.type()]() {
+				waitFor([&] { return local.gatheringState() == rtc::PeerConnection::GatheringState::Complete; });
+				if (auto full = local.localDescription()) {
+					full->hintType(type);
+					deliver(id, *full, remote);
+				}
+			}).detach();
 		});
 		local.onLocalCandidate([this, id, &remote](rtc::Candidate candidate) {
 			{
 				std::lock_guard lock(mMutex);
-				(id == 1 ? mCandidates1 : mCandidates2).push_back(candidate);
+				mLogs[id - 1].candidates.push_back(candidate);
 			}
-			if (!trickle)
-				return;
-			std::optional<rtc::Candidate> mapped = candidate;
-			if (mapCandidate)
-				mapped = mapCandidate(id, candidate);
+			auto mapped = trickle ? map(id, std::move(candidate)) : std::nullopt;
 			if (!mapped)
 				return;
-			if (log)
-				std::cout << "    Candidate " << id << ": " << string(*mapped) << std::endl;
+			std::cout << "    Candidate " << id << ": " << string(*mapped) << std::endl;
 			try {
 				remote.addRemoteCandidate(*mapped);
 			} catch (const std::exception &e) {
-				std::lock_guard lock(mMutex);
-				mErrors.push_back(string("addRemoteCandidate: ") + e.what());
+				error(string("addRemoteCandidate: ") + e.what());
 			}
 		});
 		local.onSignalingStateChange([this, id](rtc::PeerConnection::SignalingState state) {
 			std::lock_guard lock(mMutex);
-			(id == 1 ? mSignaling1 : mSignaling2).push_back(state);
+			mLogs[id - 1].states.push_back(state);
 		});
 	}
 
 	std::mutex mMutex;
+	Log mLogs[2];
 	vector<string> mErrors;
-	vector<rtc::Candidate> mCandidates1, mCandidates2;
-	vector<string> mDescriptions1, mDescriptions2;
-	vector<rtc::PeerConnection::SignalingState> mSignaling1, mSignaling2;
 };
 
 } // namespace story

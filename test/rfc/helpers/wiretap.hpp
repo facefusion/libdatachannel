@@ -19,15 +19,11 @@
 
 #if STORY_HAVE_SOCKETS
 #include <arpa/inet.h>
-#include <fcntl.h>
 #include <netinet/in.h>
 #include <netinet/ip.h>
 #include <poll.h>
 #include <sys/socket.h>
 #include <unistd.h>
-#endif
-
-#if STORY_HAVE_SOCKETS
 
 namespace story {
 
@@ -102,6 +98,15 @@ public:
 		return out;
 	}
 
+	// The last ClientHello (msgType 1) or ServerHello (msgType 2) seen on the wire
+	std::optional<Hello> hello(uint8_t msgType) {
+		std::optional<Hello> found;
+		for (const auto &d : datagrams(Kind::Dtls))
+			if (auto h = findHello(d.data, msgType))
+				found = h;
+		return found;
+	}
+
 	void clear() {
 		std::lock_guard lock(mMutex);
 		mLog.clear();
@@ -117,7 +122,6 @@ private:
 		sockaddr_in addr{};
 		addr.sin_family = AF_INET;
 		addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-		addr.sin_port = 0;
 		if (::bind(s, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) < 0)
 			throw std::runtime_error("WireTap: bind failed");
 		return s;

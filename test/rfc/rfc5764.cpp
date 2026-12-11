@@ -26,27 +26,6 @@ namespace {
 
 const uint16_t USE_SRTP = 14;
 
-optional<Hello> lastHello(WireTap &tap, uint8_t msgType) {
-	optional<Hello> hello;
-	for (const auto &d : tap.datagrams(Kind::Dtls))
-		for (const auto &hs : parseDtlsHandshakes(d.data))
-			if (hs.msgType == msgType && !hs.body.empty())
-				if (auto h = parseHello(msgType, hs.body))
-					hello = h;
-	return hello;
-}
-
-// Protection profiles listed in a use_srtp extension
-vector<uint16_t> srtpProfiles(const vector<uint8_t> &ext) {
-	vector<uint16_t> profiles;
-	if (ext.size() < 2)
-		return profiles;
-	size_t len = be16(ext.data());
-	for (size_t i = 2; i + 1 < 2 + len && i + 1 < ext.size(); i += 2)
-		profiles.push_back(be16(&ext[i]));
-	return profiles;
-}
-
 } // namespace
 
 TestResult test_rfc5764_use_srtp_negotiation() {
@@ -60,19 +39,19 @@ TestResult test_rfc5764_use_srtp_negotiation() {
 		s.expect(media.start(), "4.1", "the track opens");
 
 		s.then("the ClientHello offers SRTP protection profiles in a use_srtp extension");
-		auto client = lastHello(tap, 1);
+		auto client = tap.hello(1);
 		s.expect(client.has_value(), "4.1.1", "a ClientHello is seen on the wire");
 		auto *clientExt = client->extension(USE_SRTP);
 		s.expect(clientExt != nullptr, "4.1.1", "the ClientHello carries the use_srtp extension");
-		auto offered = srtpProfiles(*clientExt);
+		auto offered = client->list(USE_SRTP);
 		s.expect(!offered.empty(), "4.1.1", "at least one protection profile is offered");
 
 		s.and_("the ServerHello selects exactly one of the offered profiles");
-		auto server = lastHello(tap, 2);
+		auto server = tap.hello(2);
 		s.expect(server.has_value(), "4.1.1", "a ServerHello is seen on the wire");
 		auto *serverExt = server->extension(USE_SRTP);
 		s.expect(serverExt != nullptr, "4.1.1", "the ServerHello carries the use_srtp extension");
-		auto selected = srtpProfiles(*serverExt);
+		auto selected = server->list(USE_SRTP);
 		s.expect(selected.size() == 1, "4.1.1", "the server selects a single profile");
 		s.expect(find(offered.begin(), offered.end(), selected[0]) != offered.end(), "4.1.1",
 		         "the selected profile is one the client offered");
@@ -199,9 +178,8 @@ TestResult test_rfc5764_srtcp() {
 		auto rtcpOnWire = tap.datagrams(Kind::Rtcp);
 		s.expect(!rtcpOnWire.empty(), "5.1.2", "SRTCP packets are seen on the wire");
 		// The position of the E flag depends on the negotiated protection profile
-		auto server = lastHello(tap, 2);
-		auto *ext = server ? server->extension(USE_SRTP) : nullptr;
-		auto profiles = ext ? srtpProfiles(*ext) : vector<uint16_t>{};
+		auto server = tap.hello(2);
+		auto profiles = server ? server->list(USE_SRTP) : vector<uint16_t>{};
 		s.expect(profiles.size() == 1, "4.1.1", "a protection profile was negotiated");
 		size_t trailer;
 		switch (profiles[0]) {

@@ -14,7 +14,7 @@
 
 #pragma once
 
-#include "encoding.hpp"
+#include "harness.hpp"
 
 #ifndef RTC_STORY_FIXTURES_DIR
 #define RTC_STORY_FIXTURES_DIR "test/rfc/fixtures"
@@ -22,41 +22,20 @@
 
 namespace story::fixtures {
 
-inline string path(const string &name) { return string(RTC_STORY_FIXTURES_DIR) + "/" + name; }
-
-inline string read(const string &file) {
-	std::ifstream in(file, std::ios::binary);
-	if (!in)
-		throw std::runtime_error("Missing test fixture " + file);
-	return string(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
-}
-
-// SHA-256 fingerprint of a PEM certificate, as uppercase hex separated by colons (RFC 8122)
-inline string fingerprint(const string &pem) {
-	const string begin = "-----BEGIN CERTIFICATE-----", end = "-----END CERTIFICATE-----";
-	auto from = pem.find(begin), to = pem.find(end);
-	if (from == string::npos || to == string::npos)
-		throw std::runtime_error("Invalid PEM certificate");
-	auto der = unbase64(pem.substr(from + begin.size(), to - from - begin.size()));
-	static const char *hex = "0123456789ABCDEF";
-	string out;
-	for (uint8_t b : sha256(der)) {
-		if (!out.empty())
-			out += ':';
-		out += hex[b >> 4];
-		out += hex[b & 0xF];
-	}
-	return out;
-}
-
 struct Certificate {
 	string certFile;
 	string keyFile;
-	string fingerprint() const { return fixtures::fingerprint(read(certFile)); }
+	string fingerprint; // SHA-256, as printed by openssl x509 -noout -fingerprint -sha256
 };
 
-inline Certificate localhost() { return {path("localhost.cert.pem"), path("localhost.key.pem")}; }
+inline Certificate localhost() {
+	return {RTC_STORY_FIXTURES_DIR "/localhost.cert.pem", RTC_STORY_FIXTURES_DIR "/localhost.key.pem",
+	        "8F:95:3B:2E:B3:8A:E2:F2:6A:E3:3A:88:4C:FC:C7:38:64:7B:07:4D:3B:70:3C:DF:ED:BA:7D:DA:27:FD:88:D0"};
+}
 
-inline Certificate rsa() { return {path("rsa.cert.pem"), path("rsa.key.pem")}; }
+inline Certificate rsa() {
+	return {RTC_STORY_FIXTURES_DIR "/rsa.cert.pem", RTC_STORY_FIXTURES_DIR "/rsa.key.pem",
+	        "3F:B7:1E:F2:C5:B6:01:DB:31:98:F0:14:F5:F2:57:AB:CF:3B:93:0D:B4:E1:96:BC:80:3C:42:A5:58:63:8A:CD"};
+}
 
 } // namespace story::fixtures

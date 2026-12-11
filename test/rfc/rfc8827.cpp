@@ -43,16 +43,6 @@ string upper(string s) {
 }
 
 #if STORY_HAVE_SOCKETS
-optional<Hello> lastHello(WireTap &tap, uint8_t msgType) {
-	optional<Hello> hello;
-	for (const auto &d : tap.datagrams(Kind::Dtls))
-		for (const auto &hs : parseDtlsHandshakes(d.data))
-			if (hs.msgType == msgType && !hs.body.empty())
-				if (auto h = parseHello(msgType, hs.body))
-					hello = h;
-	return hello;
-}
-
 bool isForwardSecret(uint16_t suite) {
 	static const vector<uint16_t> ecdhe = {0xC009, 0xC00A, 0xC013, 0xC014, 0xC023, 0xC024, 0xC027,
 	                                       0xC028, 0xC02B, 0xC02C, 0xC02F, 0xC030, 0xCCA8, 0xCCA9,
@@ -81,29 +71,19 @@ TestResult test_rfc8827_dtls_parameters() {
 		s.expect(openChannel(peers), "6.5", "a data channel opens");
 
 		s.then("the ClientHello offers DTLS 1.2 and the mandatory algorithms");
-		auto client = lastHello(tap, 1);
+		auto client = tap.hello(1);
 		s.expect(client.has_value(), "6.5", "a ClientHello is seen on the wire");
 		s.expect(client->version == 0xFEFD, "6.5", "the client offers DTLS 1.2");
 		auto &suites = client->cipherSuites;
 		s.expect(find(suites.begin(), suites.end(), 0xC02B) != suites.end(), "6.5",
 		         "TLS_ECDHE_ECDSA_WITH_AES_128_GCM_SHA256 is offered");
-		auto *groups = client->extension(10);
-		bool p256 = false;
-		if (groups && groups->size() >= 2)
-			for (size_t i = 2; i + 1 < groups->size(); i += 2)
-				if (be16(&(*groups)[i]) == 0x0017)
-					p256 = true;
-		s.expect(p256, "6.5", "the P-256 curve is offered");
-		auto *srtp = client->extension(14);
-		bool aes128 = false;
-		if (srtp && srtp->size() >= 2)
-			for (size_t i = 2; i + 1 < srtp->size() && i < 2u + be16(srtp->data()); i += 2)
-				if (be16(&(*srtp)[i]) == 0x0001)
-					aes128 = true;
-		s.expect(aes128, "6.5", "the SRTP_AES128_CM_HMAC_SHA1_80 protection profile is offered");
+		auto groups = client->list(10);
+		s.expect(find(groups.begin(), groups.end(), 0x0017) != groups.end(), "6.5", "the P-256 curve is offered");
+		auto profiles = client->list(14);
+		s.expect(find(profiles.begin(), profiles.end(), 0x0001) != profiles.end(), "6.5", "the SRTP_AES128_CM_HMAC_SHA1_80 protection profile is offered");
 
 		s.and_("the ServerHello selects a forward secret, AEAD cipher suite with DTLS 1.2");
-		auto server = lastHello(tap, 2);
+		auto server = tap.hello(2);
 		s.expect(server.has_value(), "6.5", "a ServerHello is seen on the wire");
 		s.expect(server->version == 0xFEFD, "6.5", "DTLS 1.2 is negotiated");
 		s.expect(isForwardSecret(server->cipherSuites[0]), "6.5",
@@ -182,9 +162,9 @@ TestResult test_rfc8827_certificate_from_pem() {
 		s.then("each description carries the SHA-256 fingerprint of the configured certificate");
 		auto offer = peers.descriptions(1).front();
 		auto answer = peers.descriptions(2).front();
-		s.expect(upper(offer).find(fixtures::localhost().fingerprint()) != string::npos, "6.5",
+		s.expect(upper(offer).find(fixtures::localhost().fingerprint) != string::npos, "6.5",
 		         "the offer fingerprint is the ECDSA certificate's fingerprint");
-		s.expect(upper(answer).find(fixtures::rsa().fingerprint()) != string::npos, "6.5",
+		s.expect(upper(answer).find(fixtures::rsa().fingerprint) != string::npos, "6.5",
 		         "the answer fingerprint is the RSA certificate's fingerprint");
 	});
 }

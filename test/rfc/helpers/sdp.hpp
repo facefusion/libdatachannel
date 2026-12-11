@@ -10,7 +10,7 @@
 
 #pragma once
 
-#include "story.hpp"
+#include "harness.hpp"
 
 namespace story {
 

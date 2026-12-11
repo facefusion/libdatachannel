@@ -11,19 +11,14 @@
 #pragma once
 
 #include "encoding.hpp"
-#include "story.hpp"
+#include "harness.hpp"
 
 #if STORY_HAVE_SOCKETS
 #include <arpa/inet.h>
-#include <fcntl.h>
 #include <netinet/in.h>
-#include <netinet/ip.h>
 #include <poll.h>
 #include <sys/socket.h>
 #include <unistd.h>
-#endif
-
-#if STORY_HAVE_SOCKETS
 
 namespace story {
 
@@ -104,7 +99,6 @@ public:
 	}
 
 	vector<uint8_t> &buffer() { return mBuffer; }
-	bool closed() const { return mClosed; }
 
 private:
 	int mSocket = -1;
@@ -121,7 +115,6 @@ public:
 		sockaddr_in addr{};
 		addr.sin_family = AF_INET;
 		addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-		addr.sin_port = 0;
 		if (::bind(mSocket, reinterpret_cast<sockaddr *>(&addr), sizeof(addr)) < 0 ||
 		    ::listen(mSocket, 4) < 0)
 			throw std::runtime_error("TcpServer: bind/listen failed");

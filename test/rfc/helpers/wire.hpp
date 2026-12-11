@@ -12,7 +12,7 @@
 #pragma once
 
 #include "encoding.hpp"
-#include "story.hpp"
+#include "harness.hpp"
 
 namespace story {
 
@@ -26,46 +26,9 @@ inline Kind classify(const vector<uint8_t> &d) {
 		return Kind::Stun;
 	if (b >= 20 && b <= 63)
 		return Kind::Dtls;
-	if (b >= 128 && b <= 191) {
-		if (d.size() >= 2 && d[1] >= 192 && d[1] <= 223)
-			return Kind::Rtcp;
-		return Kind::Rtp;
-	}
+	if (b >= 128 && b <= 191)
+		return d.size() >= 2 && d[1] >= 192 && d[1] <= 223 ? Kind::Rtcp : Kind::Rtp;
 	return Kind::Other;
-}
-
-struct DtlsHandshake {
-	uint8_t recordContentType;
-	uint16_t recordVersion;
-	uint8_t msgType;
-	vector<uint8_t> body; // only when the message is not fragmented
-};
-
-// Extracts the unencrypted DTLS handshake messages (epoch 0) from a datagram
-inline vector<DtlsHandshake> parseDtlsHandshakes(const vector<uint8_t> &d) {
-	vector<DtlsHandshake> out;
-	size_t pos = 0;
-	while (pos + 13 <= d.size()) {
-		uint8_t type = d[pos];
-		uint16_t version = be16(&d[pos + 1]);
-		uint16_t epoch = be16(&d[pos + 3]);
-		uint16_t length = be16(&d[pos + 11]);
-		size_t body = pos + 13;
-		if (body + length > d.size())
-			break;
-		if (type == 22 && epoch == 0 && length >= 12) {
-			const uint8_t *h = &d[body];
-			uint32_t msgLength = be24(h + 1);
-			uint32_t fragOffset = be24(h + 6);
-			uint32_t fragLength = be24(h + 9);
-			DtlsHandshake hs{type, version, h[0], {}};
-			if (fragOffset == 0 && fragLength == msgLength && 12 + fragLength <= length)
-				hs.body.assign(h + 12, h + 12 + fragLength);
-			out.push_back(std::move(hs));
-		}
-		pos = body + length;
-	}
-	return out;
 }
 
 struct Hello {
@@ -78,6 +41,15 @@ struct Hello {
 			if (t == type)
 				return &data;
 		return nullptr;
+	}
+
+	// Values of an extension that holds a list of 16-bit values (use_srtp, supported_groups)
+	vector<uint16_t> list(uint16_t type) const {
+		vector<uint16_t> values;
+		auto *e = extension(type);
+		for (size_t i = 2; e && e->size() >= 2 && i + 1 < e->size() && i < 2u + be16(e->data()); i += 2)
+			values.push_back(be16(&(*e)[i]));
+		return values;
 	}
 };
 
@@ -134,6 +106,23 @@ inline std::optional<Hello> parseHello(uint8_t msgType, const vector<uint8_t> &b
 	} catch (const std::out_of_range &) {
 		return std::nullopt;
 	}
+}
+
+// Finds an unfragmented ClientHello (msgType 1) or ServerHello (msgType 2) in the cleartext
+// handshake records (epoch 0) of a datagram
+inline std::optional<Hello> findHello(const vector<uint8_t> &d, uint8_t msgType) {
+	for (size_t pos = 0; pos + 13 <= d.size();) {
+		size_t body = pos + 13, length = be16(&d[pos + 11]);
+		if (body + length > d.size())
+			break;
+		const uint8_t *h = &d[body];
+		bool handshake = d[pos] == 22 && be16(&d[pos + 3]) == 0 && length >= 12;
+		if (handshake && h[0] == msgType && be24(h + 6) == 0 && be24(h + 9) == be24(h + 1) &&
+		    12 + be24(h + 9) <= length)
+			return parseHello(msgType, vector<uint8_t>(h + 12, h + 12 + be24(h + 9)));
+		pos = body + length;
+	}
+	return std::nullopt;
 }
 
 // STUN message (RFC 8489 section 5)

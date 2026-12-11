@@ -22,10 +22,7 @@ class Inbox {
 public:
 	void push(rtc::binary b) {
 		std::lock_guard lock(mMutex);
-		if (rtc::IsRtcp(b))
-			mRtcp.push_back(std::move(b));
-		else
-			mRtp.push_back(std::move(b));
+		(rtc::IsRtcp(b) ? mRtcp : mRtp).push_back(std::move(b));
 	}
 
 	vector<rtc::binary> rtp() {
@@ -41,18 +38,14 @@ public:
 	// Individual RTCP packets of the given type, split out of compound packets
 	vector<rtc::binary> rtcpPackets(uint8_t payloadType) {
 		vector<rtc::binary> out;
-		for (const auto &compound : rtcp()) {
-			size_t pos = 0;
-			while (pos + 4 <= compound.size()) {
+		for (const auto &compound : rtcp())
+			for (size_t pos = 0, len; pos + 4 <= compound.size(); pos += len) {
 				auto *h = reinterpret_cast<const rtc::RtcpHeader *>(compound.data() + pos);
-				size_t len = h->lengthInBytes();
-				if (len < 4 || pos + len > compound.size())
+				if ((len = h->lengthInBytes()) < 4 || pos + len > compound.size())
 					break;
 				if (h->payloadType() == payloadType)
 					out.emplace_back(compound.begin() + pos, compound.begin() + pos + len);
-				pos += len;
 			}
-		}
 		return out;
 	}
 
@@ -98,8 +91,7 @@ public:
 	// Registers the receiving side; call before negotiation starts
 	void listen() {
 		mPeers.pc2->onTrack([this](std::shared_ptr<rtc::Track> track) {
-			track->onMessage([this](rtc::binary b) { receiverInbox.push(std::move(b)); },
-			                 nullptr);
+			track->onMessage([this](rtc::binary b) { receiverInbox.push(std::move(b)); }, nullptr);
 			if (mSetup.receiverHandler)
 				track->setMediaHandler(mSetup.receiverHandler());
 			std::atomic_store(&receiver, track);
@@ -113,13 +105,11 @@ public:
 		return sender;
 	}
 
-	bool open(std::chrono::milliseconds timeout = std::chrono::milliseconds(10000)) {
-		return waitFor(
-		    [this] {
-			    auto r = std::atomic_load(&receiver);
-			    return r && r->isOpen() && sender && sender->isOpen();
-		    },
-		    timeout);
+	bool open(std::chrono::milliseconds timeout = 10s) {
+		return waitFor([this] {
+			auto r = std::atomic_load(&receiver);
+			return r && r->isOpen() && sender && sender->isOpen();
+		}, timeout);
 	}
 
 	// Convenience: listen, add the sender, negotiate and wait for the tracks to open
@@ -133,9 +123,7 @@ public:
 	}
 
 	bool sendRtp(uint16_t seq, const vector<uint8_t> &payload, uint32_t timestamp = 0) {
-		auto packet = makeRtp(mSetup.payloadType, seq, timestamp ? timestamp : seq * 3000u,
-		                      mSetup.ssrc, payload);
-		return sender->send(packet);
+		return sender->send(makeRtp(mSetup.payloadType, seq, timestamp ? timestamp : seq * 3000u, mSetup.ssrc, payload));
 	}
 
 	const MediaSetup &setup() const { return mSetup; }
