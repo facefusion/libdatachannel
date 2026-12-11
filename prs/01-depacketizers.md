@@ -4,12 +4,12 @@
 |---|---|
 | Branch | `pr/01-depacketizers` |
 | Base | `master` at `976f5757` |
-| State | prepared |
+| State | submitted as [#1691](https://github.com/paullouisageneau/libdatachannel/pull/1691), reviewed |
 | Risk | medium: incomplete and malformed frames are dropped instead of delivered |
-| Size | +799 −32 in 10 files: library +100 −32, tests +699 |
-| Owns | `include/rtc/rtpdepacketizer.hpp`, `src/rtpdepacketizer.cpp`, `src/{av1,h264,h265,vp8,vp9}rtpdepacketizer.cpp`, `test/depacketizer.cpp` |
+| Size | +773 −21 in 8 files: library +74 −21, tests +699 |
+| Owns | `include/rtc/rtpdepacketizer.hpp`, `src/rtpdepacketizer.cpp`, `src/{av1,h264,h265}rtpdepacketizer.cpp`, `test/depacketizer.cpp` |
 | Shares | `test/main.cpp`, `CMakeLists.txt` (test registration only, slot after the frame order tests) |
-| Fixes | integration #5 #6 #7, unit #2 #3 #3a #21 #51 #52, mutation M7 |
+| Fixes | integration #5 #6 #7, unit #2 #3 #3a #21 (via the completeness check) #51 #52, mutation M7 |
 
 Scope follows the maintainer's feedback: fix the corrupted frames under packet loss first, AV1 in particular. Reordering
 and jitter are handled by an opt-in media handler in [PR 7](07-jitter-buffer.md), not in the depacketizer.
@@ -33,8 +33,8 @@ The video depacketizers deliver broken frames as soon as a packet is lost:
 
 With this PR, `VideoRtpDepacketizer` only passes a frame to `reassemble()` when its sequence numbers are contiguous and
 its last packet carries the marker bit, and an exception from `reassemble()` drops the frame instead of stopping the
-stream. The codecs reject frames whose first packets were lost, which the base class cannot see. Also fixed:
-wrap-aware sequence comparisons, RTP padding in audio, H265 NAL type 47, and AV1 LEB128 values longer than 4 bytes.
+stream. AV1, H264 and H265 reject frames whose first packets were lost, which the base class cannot see. Also fixed:
+RTP padding in audio, H265 NAL type 47, and AV1 LEB128 values longer than 4 bytes.
 
 **Tests:** `test/depacketizer.cpp` runs every codec through its packetizer and depacketizer under 12 loss patterns and
 16 kinds of malformed packets. Each delivered frame must be byte-identical to the one sent, and no undamaged frame may
@@ -113,9 +113,9 @@ frames with a leading gap to the codec, and the codec decides with what the payl
 
 - **VP8:** the S bit and partition index of the first packet (unchanged).
 - **VP9:** the B bit (unchanged).
-- **AV1:** the Z bit. A temporal unit starting with a continuation, or ending with an unfinished fragment, is
-  rejected.
-- **H264, H265:** an FU without the start bit at the start of the frame is rejected.
+- **AV1:** the Z bit. A temporal unit starting with a continuation is rejected.
+- **H264, H265:** an FU without the start bit at the start of the frame is rejected. A non-start FU later in the
+  frame cannot follow a gap any more, so it is skipped as before.
 
 ### Known limitations
 
@@ -132,11 +132,23 @@ frames with a leading gap to the codec, and the codec decides with what the payl
 
 | Fix | Where | Before | After |
 |---|---|---|---|
-| Wrap-aware comparison | `h264`, `h265`, `vp8`, `vp9rtpdepacketizer.cpp` | `seq < nextSeqNumber`: after a loss at 65535, the packet with sequence number 0 is skipped | `int16_t(seq - nextSeqNumber)` |
 | Audio padding | `RtpDepacketizer::incoming()` | padding bytes passed to the decoder | stripped; packets with invalid padding dropped |
 | H265 NAL type 47 | `h265rtpdepacketizer.cpp` | `< 47` | `<= 47` (RFC 7798: 0 to 47 may be passed to the decoder) |
-| AV1 LEB128 | `av1rtpdepacketizer.cpp` | at most 4 bytes, 32-bit | up to 8 bytes, 64-bit; bounds checked without overflow |
-| Empty frames | `h264`, `h265rtpdepacketizer.cpp` | a frame with no NAL unit delivered as 0 bytes | not delivered |
+| AV1 LEB128 | `av1rtpdepacketizer.cpp` | at most 4 bytes, 32-bit | up to 8 bytes, 64-bit |
+
+The codecs' own sequence handling (VP8, VP9, H264, H265) is unchanged. Its comparison is not wrap-aware (unit #21),
+but it only ever sees contiguous frames now, so a loss at 65535 is caught by the completeness check instead. The
+`loss at 65535` pattern covers this.
+
+Every library change has a test that fails without it: each one was reverted on its own and the suite re-run.
+
+### Review changes
+
+After the maintainer's review: the `rtpHeader()` helper was inlined, the completeness comment now says leading losses
+"should be" detected by the codec (complete NAL units such as SPS/PPS cannot be), and H264/H265 reject a non-start FU
+only when it opens the frame, as suggested. Code that the completeness check already covers was removed: the
+wrap-aware comparisons in VP8/VP9/H264/H265, AV1's trailing-fragment check, and the empty-frame checks in
+H264/H265.
 
 ### ABI
 
@@ -149,7 +161,8 @@ Measured with the python-integration harness:
   are encoded live with libvpx/libaom, H264/H265 are pre-encoded with x264/x265, and Opus is encoded with libopus.
   All video runs at 960x540, 30 fps and 2 Mbit/s.
 - **Runs:** 300 frames per run and 2 seeds per cell, 126 runs per build, plus a latency pass over 5 conditions.
-- **Builds:** `master` `d3ac6c23` and this PR `46ebcbb4`.
+- **Builds:** `master` `d3ac6c23` and this PR `46ebcbb4`, before the review. The reviewed build `81642bfe` was
+  re-run on the same seeds with the same results (see below).
 - **Fairness:** packet fate depends only on the seed and the RTP sequence number, so both builds see exactly the same
   packets dropped and delayed.
 
@@ -184,6 +197,11 @@ In short:
 
 The corrupted frames become dropped frames: intact frames stay the same. Under reorder and jitter, corrupted frames
 also go to 0 (AV1 at 5% reorder: 78.5 → 0 per 300), with the same intact count as `master`.
+
+After the review changes (`81642bfe`, run 2), every H264/H265 and AV1 cell is identical to the earlier PR build,
+corrupted frames stay at 0 (H264/H265: the same 5 AUD frames), intact frames are within −3.5 to +3.0 per 300 of
+`master`, and latency and CPU are again equal or lower than `master`. Live side by side: AV1 under 2% loss 82 → 0
+corrupted frames, H264 under 5% burst loss 91 → 0, H265 under 2% loss 100 → 0.
 
 The 5 corrupted frames left over the whole matrix are all H264/H265 keyframes missing only their leading AUD packet
 (see [Known limitations](#known-limitations)). The AUD is optional, so they still decode.
