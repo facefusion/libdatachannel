@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Branch | `pr/02-receive-queue` |
-| Base | `master` at `d4c176b2` |
+| Base | `master` at `a782fe7d` |
 | State | prepared |
 | Requested | by the maintainer on 2026-12-10 ("General") |
 | Risk | low: only changes what happens when a channel is closed while its receive queue is full |

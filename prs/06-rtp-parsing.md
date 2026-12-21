@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Branch | `pr/06-rtp-parsing` |
-| Base | `master` at `d4c176b2` |
+| Base | `master` at `a782fe7d` |
 | State | prepared |
 | Requested | by the maintainer on 2026-12-10 ("RTP/RTCP parsing") |
 | Risk | low: only rejects SDES packets whose chunks do not match their source count, and report blocks that do not fit |

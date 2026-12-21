@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Branch | `pr/05-dtls` |
-| Base | `master` at `d4c176b2` |
+| Base | `master` at `a782fe7d` |
 | State | prepared |
 | Requested | by the maintainer on 2026-12-10 ("DTLS") |
 | Risk | low: only changes how the retransmission timer schedules receives; when to retransmit is still decided by the TLS library |

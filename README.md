@@ -13,7 +13,7 @@ and every pair of PR branches is checked with `git merge-tree` before submitting
 
 Release: [`v0.25.0`](https://github.com/paullouisageneau/libdatachannel/releases/tag/v0.25.0) (2026-11-29)
 
-Base: `paullouisageneau/libdatachannel` `master` at `d4c176b2`
+Base: `paullouisageneau/libdatachannel` `master` at `a782fe7d`
 
 State: `proposal` (design open, waiting for the maintainer) → `planned` → `prepared` (branch ready, merged into `next`) → `submitted` (upstream PR open) → `merged`
 (upstream).
@@ -31,6 +31,7 @@ State: `proposal` (design open, waiting for the maintainer) → `planned` → `p
 | [#1646](https://github.com/paullouisageneau/libdatachannel/pull/1646) | Let libnice resolve STUN and TURN hostnames asynchronously | KasperBasalte | merged | medium | +47 −12 |
 | [#1688](https://github.com/paullouisageneau/libdatachannel/pull/1688) | Fix move on peek in WebSocket and Track | paullouisageneau | merged | low | +10 −12 |
 | [#1702](https://github.com/paullouisageneau/libdatachannel/pull/1702) | Remove redundant sequence checks in depacketizers (follow-up to #1691) | paullouisageneau | merged | low | +13 −90 |
+| [#1695](https://github.com/paullouisageneau/libdatachannel/pull/1695) | Synchronize stored callback assignment | sushrut007 | merged | low | +13 −3 |
 
 ---
 

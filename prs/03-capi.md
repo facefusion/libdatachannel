@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Branch | `pr/03-capi` |
-| Base | `master` at `d4c176b2` |
+| Base | `master` at `a782fe7d` |
 | State | prepared |
 | Requested | by the maintainer on 2026-12-10 ("C API") |
 | Risk | medium: changes how C API objects are destroyed by `rtcCleanup()` and at process exit |

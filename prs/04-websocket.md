@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | Branch | `pr/04-websocket` |
-| Base | `master` at `d4c176b2` |
+| Base | `master` at `a782fe7d` |
 | State | prepared |
 | Requested | by the maintainer on 2026-12-10 ("WebSocket") |
 | Risk | medium: rejects frames and handshakes that are accepted today, and changes how the server reacts to `accept()` errors |
