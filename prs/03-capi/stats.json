@@ -1,0 +1,2899 @@
+{
+ "runs": 5,
+ "builds": {
+  "master": "libdatachannel-0.25.0-pr-03-master.so",
+  "pr": "libdatachannel-0.25.0-pr-03-pr.so",
+  "m1-no-interceptor-swap": "libdatachannel-0.25.0-pr-03-m1-no-interceptor-swap.so",
+  "m2-cleanup-under-lock": "libdatachannel-0.25.0-pr-03-m2-cleanup-under-lock.so",
+  "m3-user-pointers-cleared-first": "libdatachannel-0.25.0-pr-03-m3-user-pointers-cleared-first.so",
+  "m4-static-maps": "libdatachannel-0.25.0-pr-03-m4-static-maps.so",
+  "m5-no-replacement-metadata": "libdatachannel-0.25.0-pr-03-m5-no-replacement-metadata.so",
+  "asan:master": "libdatachannel-0.25.0-pr-03-asan-master.so",
+  "asan:pr": "libdatachannel-0.25.0-pr-03-asan-pr.so",
+  "asan:m4-static-maps": "libdatachannel-0.25.0-pr-03-asan-m4-static-maps.so"
+ },
+ "stats": {
+  "master/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "master/interceptor_2": [
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "master/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "master/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "master/churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 16.2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "master/messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 449.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 424.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 409.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 405.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 434.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/interceptor_2": [
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 61.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 60.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.3,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 405.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 400.4,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 374.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 388.6,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 422.2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-no-interceptor-swap/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-no-interceptor-swap/interceptor_2": [
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-no-interceptor-swap/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.004,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-no-interceptor-swap/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-no-interceptor-swap/churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 16.4,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.6,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-no-interceptor-swap/messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 417.6,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 385.5,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 360.4,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 353.2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 449.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-cleanup-under-lock/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-cleanup-under-lock/interceptor_2": [
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-cleanup-under-lock/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-cleanup-under-lock/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-cleanup-under-lock/churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 16.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-cleanup-under-lock/messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 411.6,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 425.4,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 412.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 363.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 436.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m3-user-pointers-cleared-first/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m3-user-pointers-cleared-first/interceptor_2": [
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m3-user-pointers-cleared-first/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m3-user-pointers-cleared-first/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m3-user-pointers-cleared-first/churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.3,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.6,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m3-user-pointers-cleared-first/messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 400.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 435.3,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 432.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 466.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 449.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m4-static-maps/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m4-static-maps/interceptor_2": [
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 300,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m4-static-maps/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.004,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.004,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m4-static-maps/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": -11,
+    "signal": "SIGSEGV",
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m4-static-maps/churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.6,
+    "pair_ms_p95": 61.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m4-static-maps/messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 423.5,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 349.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 422.0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 429.4,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 346.4,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m5-no-replacement-metadata/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m5-no-replacement-metadata/interceptor_2": [
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 200,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 200,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 200,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 200,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_2",
+    "tracks": 2,
+    "expected": 300,
+    "correct": 200,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m5-no-replacement-metadata/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.005,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m5-no-replacement-metadata/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m5-no-replacement-metadata/churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 60.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 60.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m5-no-replacement-metadata/messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 410.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 408.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 415.7,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 405.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 410.5,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "asan:master/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==163541==ERROR: AddressSanitizer: heap-use-after-free on address 0x7a1bd09fb0e8 at pc 0x796bca8ba16f bp 0x7ffc0e132460 sp 0x7ffc0e132450"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==163597==ERROR: AddressSanitizer: heap-use-after-free on address 0x7a0b6e1fb0e8 at pc 0x795b680ba16f bp 0x7ffff56670c0 sp 0x7ffff56670b0"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==163642==ERROR: AddressSanitizer: heap-use-after-free on address 0x7702dcdfb0e8 at pc 0x7652d6cba16f bp 0x7ffece53e0a0 sp 0x7ffece53e090"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==163697==ERROR: AddressSanitizer: heap-use-after-free on address 0x7a3fd8bfb0e8 at pc 0x798fd2aba16f bp 0x7ffe1686c7b0 sp 0x7ffe1686c7a0"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==163737==ERROR: AddressSanitizer: heap-use-after-free on address 0x7865711fb0e8 at pc 0x77b56b0ba16f bp 0x7ffd49382b30 sp 0x7ffd49382b20"
+   }
+  ],
+  "asan:master/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": false,
+    "seconds": 20.0,
+    "state_closed_with_pointer": 0,
+    "closed_callbacks": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "asan:master/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 0,
+    "wrong": 100,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "asan:pr/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "asan:pr/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.016,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.018,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.016,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.017,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.017,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "asan:pr/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "asan:m4-static-maps/exit": [
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==200179==ERROR: AddressSanitizer: heap-use-after-free on address 0x70c5559fb248 at pc 0x70154f8ea4eb bp 0x7ffde3ded8d0 sp 0x7ffde3ded8c0"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==200222==ERROR: AddressSanitizer: heap-use-after-free on address 0x70d63b3fb248 at pc 0x7026352ea4eb bp 0x7ffe83b269d0 sp 0x7ffe83b269c0"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==200262==ERROR: AddressSanitizer: heap-use-after-free on address 0x7c6d0abfb248 at pc 0x7bbd04aea4eb bp 0x7ffe7421b540 sp 0x7ffe7421b530"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==200303==ERROR: AddressSanitizer: heap-use-after-free on address 0x735b73ffb248 at pc 0x72ab6deea4eb bp 0x7ffd722dd390 sp 0x7ffd722dd380"
+   },
+   {
+    "type": "result",
+    "scenario": "exit",
+    "objects_alive": true,
+    "exit_status": 1,
+    "signal": null,
+    "finished": true,
+    "sanitizer": "==200349==ERROR: AddressSanitizer: heap-use-after-free on address 0x6f83f33fb248 at pc 0x6ed3ed2ea4eb bp 0x7ffd33436c70 sp 0x7ffd33436c60"
+   }
+  ],
+  "asan:m4-static-maps/cleanup": [
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.016,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.015,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.017,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.016,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "cleanup",
+    "returned": true,
+    "seconds": 0.014,
+    "state_closed_with_pointer": 2,
+    "closed_callbacks": 2,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "asan:m4-static-maps/interceptor_1": [
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "interceptor_1",
+    "tracks": 1,
+    "expected": 150,
+    "correct": 150,
+    "wrong": 0,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ]
+ }
+}
