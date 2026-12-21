@@ -1,0 +1,1814 @@
+{
+ "master": {
+  "connect": [
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.027
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.068,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.027
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.071,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.017,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.068,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.068,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   }
+  ],
+  "messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     10716,
+     20205
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 223.8,
+    "cpu_ms_per_mib": 117.16
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10755,
+     20232
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 244.5,
+    "cpu_ms_per_mib": 112.87
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10544,
+     20059
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 250.5,
+    "cpu_ms_per_mib": 105.93
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10602,
+     20084
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 235.4,
+    "cpu_ms_per_mib": 111.82
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10831,
+     20306
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 247.9,
+    "cpu_ms_per_mib": 110.45
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10524,
+     20036
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 239.1,
+    "cpu_ms_per_mib": 110.11
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10835,
+     20297
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 245.1,
+    "cpu_ms_per_mib": 108.96
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     10700,
+     20182
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 259.9,
+    "cpu_ms_per_mib": 104.47
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10481,
+     20020
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 258.7,
+    "cpu_ms_per_mib": 104.35
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10720,
+     20184
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 267.0,
+    "cpu_ms_per_mib": 102.72
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10864,
+     20350
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 251.0,
+    "cpu_ms_per_mib": 108.17
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10848,
+     20316
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 259.2,
+    "cpu_ms_per_mib": 105.44
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10638,
+     20141
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 265.1,
+    "cpu_ms_per_mib": 102.67
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10744,
+     20185
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 246.1,
+    "cpu_ms_per_mib": 108.01
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10615,
+     20107
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 242.4,
+    "cpu_ms_per_mib": 111.79
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10572,
+     20087
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 262.9,
+    "cpu_ms_per_mib": 105.24
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10621,
+     20087
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 248.1,
+    "cpu_ms_per_mib": 108.71
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10464,
+     20023
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 216.3,
+    "cpu_ms_per_mib": 110.9
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10549,
+     20064
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 247.2,
+    "cpu_ms_per_mib": 108.62
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10727,
+     20200
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 244.4,
+    "cpu_ms_per_mib": 110.88
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10554,
+     20064
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 260.8,
+    "cpu_ms_per_mib": 103.98
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10806,
+     20292
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 242.8,
+    "cpu_ms_per_mib": 111.13
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10763,
+     20237
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 232.9,
+    "cpu_ms_per_mib": 113.67
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     10620,
+     20097
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 240.2,
+    "cpu_ms_per_mib": 111.64
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10694,
+     20171
+    ],
+    "cpu_seconds_handshake": 0.023,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 250.3,
+    "cpu_ms_per_mib": 108.93
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10676,
+     20084
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 246.9,
+    "cpu_ms_per_mib": 107.4
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10756,
+     20251
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 259.1,
+    "cpu_ms_per_mib": 105.43
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10729,
+     20221
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 254.6,
+    "cpu_ms_per_mib": 107.02
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10698,
+     20204
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 201.8,
+    "cpu_ms_per_mib": 125.85
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10770,
+     20246
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 240.3,
+    "cpu_ms_per_mib": 112.2
+   }
+  ]
+ },
+ "pr": {
+  "connect": [
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.071,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.027
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.067,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.023
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.023
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.025
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.071,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.026
+   },
+   {
+    "type": "result",
+    "scenario": "connect",
+    "opened": true,
+    "seconds": 0.017,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     8,
+     8
+    ],
+    "cpu_seconds_handshake": 0.024
+   }
+  ],
+  "messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10712,
+     20176
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 217.6,
+    "cpu_ms_per_mib": 117.33
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     10738,
+     20202
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 249.1,
+    "cpu_ms_per_mib": 104.21
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10549,
+     20074
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 250.1,
+    "cpu_ms_per_mib": 106.96
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10744,
+     20224
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 212.5,
+    "cpu_ms_per_mib": 120.02
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     10919,
+     20354
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 236.0,
+    "cpu_ms_per_mib": 110.91
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10776,
+     20202
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 233.3,
+    "cpu_ms_per_mib": 112.35
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10597,
+     20131
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 220.2,
+    "cpu_ms_per_mib": 99.97
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10685,
+     20175
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 226.2,
+    "cpu_ms_per_mib": 112.93
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10822,
+     20307
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 271.1,
+    "cpu_ms_per_mib": 98.1
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10600,
+     20035
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 249.4,
+    "cpu_ms_per_mib": 102.96
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10779,
+     20210
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 256.4,
+    "cpu_ms_per_mib": 104.12
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.017,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10577,
+     20069
+    ],
+    "cpu_seconds_handshake": 0.023,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 265.1,
+    "cpu_ms_per_mib": 100.12
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10668,
+     20167
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 236.4,
+    "cpu_ms_per_mib": 108.76
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10586,
+     20078
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 242.5,
+    "cpu_ms_per_mib": 106.93
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10756,
+     20229
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 268.2,
+    "cpu_ms_per_mib": 99.43
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10626,
+     20152
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 270.5,
+    "cpu_ms_per_mib": 97.84
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10721,
+     20198
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 251.1,
+    "cpu_ms_per_mib": 105.92
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10750,
+     20218
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 250.1,
+    "cpu_ms_per_mib": 106.74
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.069,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     11050,
+     20502
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 246.3,
+    "cpu_ms_per_mib": 106.87
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10792,
+     20251
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 233.2,
+    "cpu_ms_per_mib": 113.73
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10731,
+     20210
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 241.3,
+    "cpu_ms_per_mib": 107.2
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.07,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10521,
+     20047
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 273.1,
+    "cpu_ms_per_mib": 97.27
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.068,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10719,
+     20201
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 264.6,
+    "cpu_ms_per_mib": 101.37
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10778,
+     20256
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 245.9,
+    "cpu_ms_per_mib": 106.57
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     10576,
+     20092
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 240.6,
+    "cpu_ms_per_mib": 109.52
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.017,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10607,
+     20108
+    ],
+    "cpu_seconds_handshake": 0.023,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 244.4,
+    "cpu_ms_per_mib": 106.37
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 4,
+    "dropped": 0,
+    "dtls_packets": [
+     10474,
+     20020
+    ],
+    "cpu_seconds_handshake": 0.025,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 266.0,
+    "cpu_ms_per_mib": 100.18
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.018,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10766,
+     20236
+    ],
+    "cpu_seconds_handshake": 0.024,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 254.0,
+    "cpu_ms_per_mib": 102.42
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.02,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10645,
+     20137
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 233.2,
+    "cpu_ms_per_mib": 110.48
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "opened": true,
+    "seconds": 0.019,
+    "timer_armed": 3,
+    "dropped": 0,
+    "dtls_packets": [
+     10721,
+     20130
+    ],
+    "cpu_seconds_handshake": 0.026,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 238.8,
+    "cpu_ms_per_mib": 99.26
+   }
+  ]
+ }
+}

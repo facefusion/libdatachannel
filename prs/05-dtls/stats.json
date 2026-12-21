@@ -1,0 +1,1926 @@
+{
+ "runs": 5,
+ "builds": {
+  "master": "libdatachannel-0.25.0-pr-05-master.so",
+  "pr": "libdatachannel-0.25.0-pr-05-pr.so",
+  "m1-timer-calls-dorecv": "libdatachannel-0.25.0-pr-05-m1-timer-calls-dorecv.so",
+  "m2-no-generation": "libdatachannel-0.25.0-pr-05-m2-no-generation.so",
+  "gnutls-master": "libdatachannel-0.25.0-pr-05-gnutls-master.so",
+  "gnutls-pr": "libdatachannel-0.25.0-pr-05-gnutls-pr.so",
+  "gnutls-m3-no-minimum": "libdatachannel-0.25.0-pr-05-gnutls-m3-no-minimum.so"
+ },
+ "stats": {
+  "master/lossy_handshake": [
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.211,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.034,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.217,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.211,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.032,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.234,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.032,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.215,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.038,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "master/silent_peer": [
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.1,
+    "retransmissions_at": [
+     1.1,
+     3.1,
+     7.1,
+     15.1,
+     31.1
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.08,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.1,
+    "retransmissions_at": [
+     1.1,
+     3.1,
+     7.1,
+     15.1,
+     31.1
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "master/flood_after_loss": [
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.264,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10777,
+     20258
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 228.9,
+    "cpu_ms_per_mib": 120.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.21,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10698,
+     20181
+    ],
+    "cpu_seconds_handshake": 0.039,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 255.3,
+    "cpu_ms_per_mib": 110.06,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.209,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10485,
+     20035
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 251.6,
+    "cpu_ms_per_mib": 109.37,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.215,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10734,
+     20216
+    ],
+    "cpu_seconds_handshake": 0.038,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 234.1,
+    "cpu_ms_per_mib": 116.47,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.262,
+    "timer_armed": 16,
+    "dropped": 8,
+    "dtls_packets": [
+     10687,
+     20193
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 236.5,
+    "cpu_ms_per_mib": 115.27,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/lossy_handshake": [
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.212,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.039,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.267,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.042,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.209,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.034,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.208,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.214,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/silent_peer": [
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.1,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "pr/flood_after_loss": [
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.264,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10683,
+     20203
+    ],
+    "cpu_seconds_handshake": 0.041,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 262.0,
+    "cpu_ms_per_mib": 102.85,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.213,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10796,
+     20333
+    ],
+    "cpu_seconds_handshake": 0.04,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 224.4,
+    "cpu_ms_per_mib": 116.03,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.261,
+    "timer_armed": 9,
+    "dropped": 8,
+    "dtls_packets": [
+     10817,
+     20274
+    ],
+    "cpu_seconds_handshake": 0.034,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 221.2,
+    "cpu_ms_per_mib": 118.79,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.208,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10998,
+     20384
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 208.3,
+    "cpu_ms_per_mib": 114.17,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.209,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10607,
+     20126
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 234.2,
+    "cpu_ms_per_mib": 113.69,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-timer-calls-dorecv/lossy_handshake": [
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.268,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.208,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.035,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.21,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.041,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.209,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.21,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-timer-calls-dorecv/silent_peer": [
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.08,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.08,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m1-timer-calls-dorecv/flood_after_loss": [
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.21,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10508,
+     20043
+    ],
+    "cpu_seconds_handshake": 0.035,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 239.9,
+    "cpu_ms_per_mib": 113.65,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.211,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10921,
+     20407
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 257.0,
+    "cpu_ms_per_mib": 108.41,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.215,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10718,
+     20171
+    ],
+    "cpu_seconds_handshake": 0.036,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 247.3,
+    "cpu_ms_per_mib": 110.76,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.218,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10688,
+     20126
+    ],
+    "cpu_seconds_handshake": 0.038,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 245.3,
+    "cpu_ms_per_mib": 111.22,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.21,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10693,
+     20198
+    ],
+    "cpu_seconds_handshake": 0.04,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 260.1,
+    "cpu_ms_per_mib": 105.93,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-no-generation/lossy_handshake": [
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.209,
+    "timer_armed": 12,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.212,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.038,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.218,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.043,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.262,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.04,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.212,
+    "timer_armed": 14,
+    "dropped": 8,
+    "dtls_packets": [
+     10,
+     17
+    ],
+    "cpu_seconds_handshake": 0.041,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-no-generation/silent_peer": [
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.08,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.1,
+    "retransmissions_at": [
+     1.1,
+     3.1,
+     7.1,
+     15.1,
+     31.1
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.08,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 31.0,
+    "retransmissions_at": [
+     1.0,
+     3.0,
+     7.0,
+     15.0,
+     31.0
+    ],
+    "timer_armed": 5,
+    "cpu_seconds": 0.09,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "m2-no-generation/flood_after_loss": [
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.217,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10483,
+     20030
+    ],
+    "cpu_seconds_handshake": 0.04,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 279.7,
+    "cpu_ms_per_mib": 96.67,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.218,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10946,
+     20445
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 290.4,
+    "cpu_ms_per_mib": 93.8,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.213,
+    "timer_armed": 11,
+    "dropped": 8,
+    "dtls_packets": [
+     10547,
+     20075
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 247.8,
+    "cpu_ms_per_mib": 108.56,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.214,
+    "timer_armed": 13,
+    "dropped": 8,
+    "dtls_packets": [
+     10544,
+     20076
+    ],
+    "cpu_seconds_handshake": 0.038,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 207.2,
+    "cpu_ms_per_mib": 121.9,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.265,
+    "timer_armed": 14,
+    "dropped": 8,
+    "dtls_packets": [
+     10450,
+     20035
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 178.0,
+    "cpu_ms_per_mib": 137.75,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-master/lossy_handshake": [
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.066,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 2.492,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.065,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 2.442,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.016,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 2.324,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.015,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 2.392,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.065,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 2.502,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-master/silent_peer": [
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 68.07,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 67.16,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 69.54,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 68.78,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 67.04,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-master/flood_after_loss": [
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.016,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10462,
+     20019
+    ],
+    "cpu_seconds_handshake": 2.322,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 205.7,
+    "cpu_ms_per_mib": 127.41,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.015,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10713,
+     20224
+    ],
+    "cpu_seconds_handshake": 2.337,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 156.8,
+    "cpu_ms_per_mib": 130.3,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.067,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10693,
+     20199
+    ],
+    "cpu_seconds_handshake": 2.422,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 192.0,
+    "cpu_ms_per_mib": 133.02,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.018,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10650,
+     20162
+    ],
+    "cpu_seconds_handshake": 2.208,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 190.4,
+    "cpu_ms_per_mib": 134.28,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.016,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10827,
+     20282
+    ],
+    "cpu_seconds_handshake": 2.325,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 241.0,
+    "cpu_ms_per_mib": 108.11,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-pr/lossy_handshake": [
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.016,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 0.041,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.014,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 0.037,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.016,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 0.04,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.017,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 0.042,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.013,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 0.043,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-pr/silent_peer": [
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 0.3,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 0.31,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 0.3,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 0.31,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 0.29,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-pr/flood_after_loss": [
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.015,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10690,
+     20194
+    ],
+    "cpu_seconds_handshake": 0.046,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 232.9,
+    "cpu_ms_per_mib": 105.85,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.015,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10755,
+     20226
+    ],
+    "cpu_seconds_handshake": 0.044,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 287.3,
+    "cpu_ms_per_mib": 89.76,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.014,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10434,
+     20021
+    ],
+    "cpu_seconds_handshake": 0.04,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 254.3,
+    "cpu_ms_per_mib": 99.3,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.021,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10993,
+     20391
+    ],
+    "cpu_seconds_handshake": 0.043,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 204.8,
+    "cpu_ms_per_mib": 110.81,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.019,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10824,
+     20262
+    ],
+    "cpu_seconds_handshake": 0.04,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 140.2,
+    "cpu_ms_per_mib": 85.06,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-m3-no-minimum/lossy_handshake": [
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.013,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 1.864,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 3.02,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 1.76,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.022,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 1.812,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 4.018,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     18,
+     18
+    ],
+    "cpu_seconds_handshake": 1.877,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "lossy_handshake",
+    "opened": true,
+    "seconds": 6.068,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     25,
+     22
+    ],
+    "cpu_seconds_handshake": 2.32,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-m3-no-minimum/silent_peer": [
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 67.99,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 68.01,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 67.05,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.0,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 69.44,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "silent_peer",
+    "failed_after": 30.1,
+    "retransmissions_at": [],
+    "timer_armed": 0,
+    "cpu_seconds": 67.97,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ],
+  "gnutls-m3-no-minimum/flood_after_loss": [
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.014,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10652,
+     20141
+    ],
+    "cpu_seconds_handshake": 2.002,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 195.3,
+    "cpu_ms_per_mib": 125.47,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.069,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10475,
+     20020
+    ],
+    "cpu_seconds_handshake": 2.523,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 199.4,
+    "cpu_ms_per_mib": 122.11,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.013,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10459,
+     20019
+    ],
+    "cpu_seconds_handshake": 2.357,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 181.6,
+    "cpu_ms_per_mib": 130.91,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 3.017,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10714,
+     20151
+    ],
+    "cpu_seconds_handshake": 2.424,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 199.6,
+    "cpu_ms_per_mib": 122.26,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   },
+   {
+    "type": "result",
+    "scenario": "flood_after_loss",
+    "opened": true,
+    "seconds": 4.014,
+    "timer_armed": 0,
+    "dropped": 8,
+    "dtls_packets": [
+     10605,
+     20097
+    ],
+    "cpu_seconds_handshake": 2.438,
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 187.5,
+    "cpu_ms_per_mib": 101.68,
+    "exit_status": 0,
+    "signal": null,
+    "finished": true,
+    "sanitizer": null
+   }
+  ]
+ }
+}
