@@ -4,7 +4,7 @@
 |---|---|
 | Branch | `pr/01-depacketizers` |
 | Base | `master` at `976f5757` |
-| State | submitted as [#1691](https://github.com/paullouisageneau/libdatachannel/pull/1691), reviewed |
+| State | merged as [#1691](https://github.com/paullouisageneau/libdatachannel/pull/1691) (`4c8e03a5`), followed by the maintainer's clean-up [#1702](https://github.com/paullouisageneau/libdatachannel/pull/1702) |
 | Risk | medium: incomplete and malformed frames are dropped instead of delivered |
 | Size | +773 −21 in 8 files: library +74 −21, tests +699 |
 | Owns | `include/rtc/rtpdepacketizer.hpp`, `src/rtpdepacketizer.cpp`, `src/{av1,h264,h265}rtpdepacketizer.cpp`, `test/depacketizer.cpp` |
@@ -136,7 +136,8 @@ frames with a leading gap to the codec, and the codec decides with what the payl
 | H265 NAL type 47 | `h265rtpdepacketizer.cpp` | `< 47` | `<= 47` (RFC 7798: 0 to 47 may be passed to the decoder) |
 | AV1 LEB128 | `av1rtpdepacketizer.cpp` | at most 4 bytes, 32-bit | up to 8 bytes, 64-bit |
 
-The codecs' own sequence handling (VP8, VP9, H264, H265) is unchanged. Its comparison is not wrap-aware (unit #21),
+After the merge, the maintainer removed these redundant checks upstream in #1702 (+13 −90). At the time of this PR,
+the codecs' own sequence handling (VP8, VP9, H264, H265) was unchanged. Its comparison is not wrap-aware (unit #21),
 but it only ever sees contiguous frames now, so a loss at 65535 is caught by the completeness check instead. The
 `loss at 65535` pattern covers this.
 
