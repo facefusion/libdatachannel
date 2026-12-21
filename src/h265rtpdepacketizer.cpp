@@ -41,24 +41,10 @@ message_ptr H265RtpDepacketizer::reassemble(message_buffer &buffer) {
 	auto firstRtpHeader = reinterpret_cast<const RtpHeader *>(first->data());
 	uint8_t payloadType = firstRtpHeader->payloadType();
 	uint32_t timestamp = firstRtpHeader->timestamp();
-	uint16_t nextSeqNumber = firstRtpHeader->seqNumber();
 
 	binary frame;
-	bool continuousFragments = false;
 	for (const auto &packet : buffer) {
 		auto rtpHeader = reinterpret_cast<const rtc::RtpHeader *>(packet->data());
-		int16_t seqDiff = int16_t(rtpHeader->seqNumber() - nextSeqNumber);
-		if (seqDiff < 0) {
-			// Skip
-			continue;
-		}
-		if (seqDiff > 0) {
-			// Missing packet(s)
-			continuousFragments = false;
-		}
-
-		nextSeqNumber = rtpHeader->seqNumber() + 1;
-
 		auto rtpHeaderSize = rtpHeader->getSize() + rtpHeader->getExtensionHeaderSize(packet->size());
 		auto paddingSize = 0;
 		if (rtpHeader->padding())
@@ -91,30 +77,14 @@ message_ptr H265RtpDepacketizer::reassemble(message_buffer &buffer) {
 				nalUnitHeader.setUnitType(nalUnitFragmentHeader.unitType());
 				frame.emplace_back(byte(nalUnitHeader._first));
 				frame.emplace_back(byte(nalUnitHeader._second));
-				continuousFragments = true;
-			}
-
-			// The start of the fragmented NAL unit was lost: the frame is incomplete
-			if (!continuousFragments)
+			} else if (frame.empty()) {
+				// The start of the frame is missing
 				return nullptr;
-
-			// RFC 7798: If an FU is lost, the receiver SHOULD discard all following fragmentation
-			// units in transmission order corresponding to the same fragmented NAL unit
-			if (continuousFragments) {
-				frame.insert(frame.end(), packet->begin() + rtpHeaderSize + 3,
-				             packet->end() - paddingSize);
 			}
 
-			// RFC 7798: When set to 1, the E bit indicates the end of a fragmented NAL unit, i.e.,
-			// the last byte of the payload is also the last byte of the fragmented NAL unit.  When
-			// the FU payload is not the last fragment of a fragmented NAL unit, the E bit MUST be
-			// set to 0.
-			if (nalUnitFragmentHeader.isEnd())
-				continuousFragments = false;
-
+			frame.insert(frame.end(), packet->begin() + rtpHeaderSize + 3,
+			             packet->end() - paddingSize);
 		} else {
-			continuousFragments = false;
-
 			if (nalUnitHeader.unitType() == naluTypeAP) {
 				auto offset = rtpHeaderSize + 2;
 
@@ -147,9 +117,6 @@ message_ptr H265RtpDepacketizer::reassemble(message_buffer &buffer) {
 			}
 		}
 	}
-
-	if (frame.empty())
-		return nullptr;
 
 	return make_message(std::move(frame), createFrameInfo(timestamp, payloadType));
 }
