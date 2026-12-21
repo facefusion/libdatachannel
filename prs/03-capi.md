@@ -4,7 +4,7 @@
 |---|---|
 | Branch | `pr/03-capi` |
 | Base | `master` at `a782fe7d` |
-| State | prepared |
+| State | submitted as [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) |
 | Requested | by the maintainer on 2026-12-10 ("C API") |
 | Risk | medium: changes how C API objects are destroyed by `rtcCleanup()` and at process exit |
 | Size | +350 −24 in 4 files: library +53 −24, tests +297 |

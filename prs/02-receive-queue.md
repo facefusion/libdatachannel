@@ -4,7 +4,7 @@
 |---|---|
 | Branch | `pr/02-receive-queue` |
 | Base | `master` at `a782fe7d` |
-| State | prepared |
+| State | submitted as [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) |
 | Requested | by the maintainer on 2026-12-10 ("General") |
 | Risk | low: only changes what happens when a channel is closed while its receive queue is full |
 | Size | +229 −0 in 5 files: library +7, tests +222 |

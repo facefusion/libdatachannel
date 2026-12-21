@@ -4,7 +4,7 @@
 |---|---|
 | Branch | `pr/06-rtp-parsing` |
 | Base | `master` at `a782fe7d` |
-| State | prepared |
+| State | submitted as [#1714](https://github.com/paullouisageneau/libdatachannel/pull/1714) |
 | Requested | by the maintainer on 2026-12-10 ("RTP/RTCP parsing") |
 | Risk | low: only rejects SDES packets whose chunks do not match their source count, and report blocks that do not fit |
 | Size | +294 −27 in 4 files: library +18 −27, tests +276 |

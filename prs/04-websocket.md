@@ -4,7 +4,7 @@
 |---|---|
 | Branch | `pr/04-websocket` |
 | Base | `master` at `a782fe7d` |
-| State | prepared |
+| State | submitted as [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) |
 | Requested | by the maintainer on 2026-12-10 ("WebSocket") |
 | Risk | medium: rejects frames and handshakes that are accepted today, and changes how the server reacts to `accept()` errors |
 | Size | +376 −6 in 6 files: library +74 −6, tests +302 |

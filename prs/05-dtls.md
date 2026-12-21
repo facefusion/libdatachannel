@@ -4,7 +4,7 @@
 |---|---|
 | Branch | `pr/05-dtls` |
 | Base | `master` at `a782fe7d` |
-| State | prepared |
+| State | submitted as [#1713](https://github.com/paullouisageneau/libdatachannel/pull/1713) |
 | Requested | by the maintainer on 2026-12-10 ("DTLS") |
 | Risk | low: only changes how the retransmission timer schedules receives; when to retransmit is still decided by the TLS library |
 | Size | +347 −15 in 5 files: library +20 −15, tests +327 |
