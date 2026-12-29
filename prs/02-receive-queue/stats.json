@@ -1,0 +1,4617 @@
+{
+ "runs": 5,
+ "builds": {
+  "master": "/home/henry/PycharmProjects/libdatachannel/dist/libdatachannel-0.25.0-pr-02-master.so",
+  "pr": "/home/henry/PycharmProjects/libdatachannel/dist/libdatachannel-0.25.0-pr-02-pr.so",
+  "m1-no-datachannel-stop": "/home/henry/PycharmProjects/libdatachannel/dist/libdatachannel-0.25.0-pr-02-m1-no-datachannel-stop.so",
+  "m2-no-websocket-stop": "/home/henry/PycharmProjects/libdatachannel/dist/libdatachannel-0.25.0-pr-02-m2-no-websocket-stop.so",
+  "m3-datachannel-stop-last": "/home/henry/PycharmProjects/libdatachannel/dist/libdatachannel-0.25.0-pr-02-m3-datachannel-stop-last.so"
+ },
+ "stats": {
+  "master/dc_close_full": [
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.177,
+     "latency_p95_ms": 0.248,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 3487.451,
+     "latency_p95_ms": 6658.661,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.16,
+     "latency_p95_ms": 0.255,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 3487.026,
+     "latency_p95_ms": 6662.988,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.157,
+     "latency_p95_ms": 0.215,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 3492.418,
+     "latency_p95_ms": 6663.755,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.16,
+     "latency_p95_ms": 0.229,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 3486.847,
+     "latency_p95_ms": 6662.779,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.167,
+     "latency_p95_ms": 0.3,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 3494.711,
+     "latency_p95_ms": 6665.12,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "master/ws_close_full": [
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.111,
+     "latency_p95_ms": 0.148,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3476.922,
+     "latency_p95_ms": 6655.549,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.103,
+     "latency_p95_ms": 0.131,
+     "count": 78
+    },
+    "after_close": {
+     "latency_p50_ms": 3475.889,
+     "latency_p95_ms": 6653.602,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.1,
+     "latency_p95_ms": 0.138,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3480.411,
+     "latency_p95_ms": 6658.092,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.098,
+     "latency_p95_ms": 0.121,
+     "count": 78
+    },
+    "after_close": {
+     "latency_p50_ms": 3476.82,
+     "latency_p95_ms": 6655.827,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.098,
+     "latency_p95_ms": 0.203,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3475.837,
+     "latency_p95_ms": 6654.811,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "master/dc_cycles": [
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   }
+  ],
+  "master/dc_bulk": [
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.292,
+    "mbit_s": 560.9,
+    "latency_p50_ms": 6.873,
+    "latency_p95_ms": 27.476,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.311,
+    "mbit_s": 526.6,
+    "latency_p50_ms": 12.023,
+    "latency_p95_ms": 27.56,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.323,
+    "mbit_s": 506.9,
+    "latency_p50_ms": 0.685,
+    "latency_p95_ms": 5.158,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.329,
+    "mbit_s": 497.5,
+    "latency_p50_ms": 2.081,
+    "latency_p95_ms": 18.884,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.35,
+    "mbit_s": 467.9,
+    "latency_p50_ms": 3.404,
+    "latency_p95_ms": 26.209,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "master/ws_bulk": [
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.167,
+    "mbit_s": 982.5,
+    "latency_p50_ms": 28.201,
+    "latency_p95_ms": 38.432,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.177,
+    "mbit_s": 923.6,
+    "latency_p50_ms": 31.521,
+    "latency_p95_ms": 53.301,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.161,
+    "mbit_s": 1018.4,
+    "latency_p50_ms": 31.084,
+    "latency_p95_ms": 39.291,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.153,
+    "mbit_s": 1067.6,
+    "latency_p50_ms": 31.289,
+    "latency_p95_ms": 38.006,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.148,
+    "mbit_s": 1104.5,
+    "latency_p50_ms": 28.33,
+    "latency_p95_ms": 34.456,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "master/dc_latency": [
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.134,
+    "latency_p95_ms": 0.22,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.135,
+    "latency_p95_ms": 0.232,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.137,
+    "latency_p95_ms": 0.23,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.152,
+    "latency_p95_ms": 0.244,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.137,
+    "latency_p95_ms": 0.209,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "pr/dc_close_full": [
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.3,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.163,
+     "latency_p95_ms": 0.24,
+     "count": 312
+    },
+    "after_close": {
+     "latency_p50_ms": 0.15,
+     "latency_p95_ms": 0.217,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.4,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.6,
+    "live_after_close": 1400,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.149,
+     "latency_p95_ms": 0.197,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 0.157,
+     "latency_p95_ms": 0.221,
+     "count": 812
+    },
+    "max_gap_after_close_ms": 20.1,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.3,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.17,
+     "latency_p95_ms": 0.926,
+     "count": 312
+    },
+    "after_close": {
+     "latency_p50_ms": 0.156,
+     "latency_p95_ms": 0.213,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.1,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.4,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.155,
+     "latency_p95_ms": 0.206,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 0.161,
+     "latency_p95_ms": 0.248,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 21.8,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.2,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.163,
+     "latency_p95_ms": 0.224,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 0.151,
+     "latency_p95_ms": 0.249,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.8,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "pr/ws_close_full": [
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 1.1,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.141,
+     "latency_p95_ms": 0.175,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.118,
+     "latency_p95_ms": 0.19,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.7,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.102,
+     "latency_p95_ms": 0.18,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.109,
+     "latency_p95_ms": 0.159,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.1,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.8,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.115,
+     "latency_p95_ms": 0.144,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.13,
+     "latency_p95_ms": 0.17,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.1,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.8,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.133,
+     "latency_p95_ms": 0.204,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.134,
+     "latency_p95_ms": 0.165,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.3,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.7,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.131,
+     "latency_p95_ms": 0.161,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.109,
+     "latency_p95_ms": 0.14,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "pr/dc_cycles": [
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 4.0
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.2
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.2
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "pr/dc_bulk": [
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.318,
+    "mbit_s": 515.0,
+    "latency_p50_ms": 3.867,
+    "latency_p95_ms": 14.511,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.292,
+    "mbit_s": 560.5,
+    "latency_p50_ms": 2.06,
+    "latency_p95_ms": 6.781,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.319,
+    "mbit_s": 512.9,
+    "latency_p50_ms": 2.627,
+    "latency_p95_ms": 29.084,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.281,
+    "mbit_s": 582.8,
+    "latency_p50_ms": 10.022,
+    "latency_p95_ms": 27.367,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.324,
+    "mbit_s": 505.7,
+    "latency_p50_ms": 24.842,
+    "latency_p95_ms": 43.763,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "pr/ws_bulk": [
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.16,
+    "mbit_s": 1021.3,
+    "latency_p50_ms": 30.03,
+    "latency_p95_ms": 35.818,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.162,
+    "mbit_s": 1011.4,
+    "latency_p50_ms": 30.886,
+    "latency_p95_ms": 37.243,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.151,
+    "mbit_s": 1084.4,
+    "latency_p50_ms": 29.971,
+    "latency_p95_ms": 34.866,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.151,
+    "mbit_s": 1084.8,
+    "latency_p50_ms": 26.928,
+    "latency_p95_ms": 36.121,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.182,
+    "mbit_s": 901.8,
+    "latency_p50_ms": 30.874,
+    "latency_p95_ms": 48.626,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "pr/dc_latency": [
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.132,
+    "latency_p95_ms": 0.253,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.146,
+    "latency_p95_ms": 0.232,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.173,
+    "latency_p95_ms": 0.268,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.159,
+    "latency_p95_ms": 0.268,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.145,
+    "latency_p95_ms": 0.217,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m1-no-datachannel-stop/dc_close_full": [
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.16,
+     "latency_p95_ms": 0.222,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 3492.392,
+     "latency_p95_ms": 6663.737,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.177,
+     "latency_p95_ms": 0.353,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 3480.057,
+     "latency_p95_ms": 6653.947,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.162,
+     "latency_p95_ms": 0.23,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 3492.3,
+     "latency_p95_ms": 6663.861,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.171,
+     "latency_p95_ms": 0.239,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 3492.256,
+     "latency_p95_ms": 6665.064,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1025,
+    "baseline": {
+     "latency_p50_ms": 0.173,
+     "latency_p95_ms": 0.24,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 3492.938,
+     "latency_p95_ms": 6664.513,
+     "count": 1412
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m1-no-datachannel-stop/ws_close_full": [
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.7,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.139,
+     "latency_p95_ms": 0.188,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.097,
+     "latency_p95_ms": 0.154,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.1,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.8,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.11,
+     "latency_p95_ms": 0.15,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.149,
+     "latency_p95_ms": 0.176,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.1,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.9,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.125,
+     "latency_p95_ms": 0.159,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.147,
+     "latency_p95_ms": 0.179,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.7,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.131,
+     "latency_p95_ms": 0.182,
+     "count": 78
+    },
+    "after_close": {
+     "latency_p50_ms": 0.112,
+     "latency_p95_ms": 0.154,
+     "count": 202
+    },
+    "max_gap_after_close_ms": 23.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.8,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.128,
+     "latency_p95_ms": 0.17,
+     "count": 78
+    },
+    "after_close": {
+     "latency_p50_ms": 0.128,
+     "latency_p95_ms": 0.161,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m1-no-datachannel-stop/dc_cycles": [
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 0,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": false,
+      "close_returned": true,
+      "recovery_ms": null
+     }
+    ],
+    "teardown_returned": false,
+    "teardown_s": 10.0
+   }
+  ],
+  "m1-no-datachannel-stop/dc_bulk": [
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.417,
+    "mbit_s": 393.1,
+    "latency_p50_ms": 20.606,
+    "latency_p95_ms": 50.456,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.356,
+    "mbit_s": 460.2,
+    "latency_p50_ms": 13.101,
+    "latency_p95_ms": 27.759,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.463,
+    "mbit_s": 354.2,
+    "latency_p50_ms": 37.939,
+    "latency_p95_ms": 60.175,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.001
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.427,
+    "mbit_s": 383.3,
+    "latency_p50_ms": 22.479,
+    "latency_p95_ms": 39.077,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.397,
+    "mbit_s": 412.2,
+    "latency_p50_ms": 8.417,
+    "latency_p95_ms": 30.741,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m1-no-datachannel-stop/ws_bulk": [
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.254,
+    "mbit_s": 646.1,
+    "latency_p50_ms": 45.653,
+    "latency_p95_ms": 73.509,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.202,
+    "mbit_s": 810.5,
+    "latency_p50_ms": 33.759,
+    "latency_p95_ms": 37.847,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.247,
+    "mbit_s": 664.0,
+    "latency_p50_ms": 48.969,
+    "latency_p95_ms": 59.886,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.217,
+    "mbit_s": 754.0,
+    "latency_p50_ms": 36.312,
+    "latency_p95_ms": 52.161,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.229,
+    "mbit_s": 715.3,
+    "latency_p50_ms": 37.701,
+    "latency_p95_ms": 51.392,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.001
+   }
+  ],
+  "m1-no-datachannel-stop/dc_latency": [
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.231,
+    "latency_p95_ms": 0.799,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.208,
+    "latency_p95_ms": 0.3,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.259,
+    "latency_p95_ms": 1.307,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.004
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.269,
+    "latency_p95_ms": 1.288,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.002
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.224,
+    "latency_p95_ms": 0.938,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m2-no-websocket-stop/dc_close_full": [
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 4.9,
+    "live_after_close": 1400,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.183,
+     "latency_p95_ms": 1.073,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 0.173,
+     "latency_p95_ms": 0.237,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 21.9,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.3,
+    "live_after_close": 1403,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.181,
+     "latency_p95_ms": 0.245,
+     "count": 312
+    },
+    "after_close": {
+     "latency_p50_ms": 0.189,
+     "latency_p95_ms": 0.268,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.8,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.7,
+    "live_after_close": 1400,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.165,
+     "latency_p95_ms": 0.23,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 0.177,
+     "latency_p95_ms": 0.242,
+     "count": 812
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.5,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.174,
+     "latency_p95_ms": 0.3,
+     "count": 308
+    },
+    "after_close": {
+     "latency_p50_ms": 0.18,
+     "latency_p95_ms": 0.275,
+     "count": 811
+    },
+    "max_gap_after_close_ms": 25.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.4,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.202,
+     "latency_p95_ms": 0.294,
+     "count": 312
+    },
+    "after_close": {
+     "latency_p50_ms": 0.183,
+     "latency_p95_ms": 0.263,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.3,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m2-no-websocket-stop/ws_close_full": [
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.148,
+     "latency_p95_ms": 0.197,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3479.04,
+     "latency_p95_ms": 6658.086,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.096,
+     "latency_p95_ms": 0.125,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3477.9,
+     "latency_p95_ms": 6655.394,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.128,
+     "latency_p95_ms": 0.144,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3478.231,
+     "latency_p95_ms": 6655.361,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.124,
+     "latency_p95_ms": 0.146,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3476.497,
+     "latency_p95_ms": 6655.442,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": false,
+    "recovery_ms": null,
+    "live_after_close": 0,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 3000,
+    "baseline": {
+     "latency_p50_ms": 0.114,
+     "latency_p95_ms": 0.167,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 3479.883,
+     "latency_p95_ms": 6656.206,
+     "count": 353
+    },
+    "max_gap_after_close_ms": 5000.0,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m2-no-websocket-stop/dc_cycles": [
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 2.2
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 5.9
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 8.4
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.001
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.2
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.9
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 2.1
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.2
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.2
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.8
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.6
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 1.2
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.2
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 1.2
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 1.1
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 2.8
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 1.3
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 1.2
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.2
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m2-no-websocket-stop/dc_bulk": [
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.339,
+    "mbit_s": 483.3,
+    "latency_p50_ms": 1.713,
+    "latency_p95_ms": 11.694,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.318,
+    "mbit_s": 514.8,
+    "latency_p50_ms": 5.015,
+    "latency_p95_ms": 40.354,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.332,
+    "mbit_s": 493.4,
+    "latency_p50_ms": 1.693,
+    "latency_p95_ms": 24.529,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.334,
+    "mbit_s": 490.1,
+    "latency_p50_ms": 8.673,
+    "latency_p95_ms": 40.646,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.413,
+    "mbit_s": 396.6,
+    "latency_p50_ms": 30.343,
+    "latency_p95_ms": 49.55,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.003
+   }
+  ],
+  "m2-no-websocket-stop/ws_bulk": [
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.238,
+    "mbit_s": 689.3,
+    "latency_p50_ms": 42.847,
+    "latency_p95_ms": 49.756,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.153,
+    "mbit_s": 1071.2,
+    "latency_p50_ms": 30.422,
+    "latency_p95_ms": 37.214,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.194,
+    "mbit_s": 843.6,
+    "latency_p50_ms": 35.654,
+    "latency_p95_ms": 66.355,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.171,
+    "mbit_s": 956.0,
+    "latency_p50_ms": 31.065,
+    "latency_p95_ms": 36.33,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.197,
+    "mbit_s": 830.6,
+    "latency_p50_ms": 39.73,
+    "latency_p95_ms": 50.154,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m2-no-websocket-stop/dc_latency": [
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.166,
+    "latency_p95_ms": 0.307,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.209,
+    "latency_p95_ms": 0.291,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.196,
+    "latency_p95_ms": 0.28,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.233,
+    "latency_p95_ms": 0.342,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.229,
+    "latency_p95_ms": 0.338,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m3-datachannel-stop-last/dc_close_full": [
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.3,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.197,
+     "latency_p95_ms": 0.306,
+     "count": 312
+    },
+    "after_close": {
+     "latency_p50_ms": 0.201,
+     "latency_p95_ms": 0.285,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.5,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.5,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.2,
+     "latency_p95_ms": 0.279,
+     "count": 312
+    },
+    "after_close": {
+     "latency_p50_ms": 0.194,
+     "latency_p95_ms": 0.294,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 1.2,
+    "live_after_close": 1400,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.198,
+     "latency_p95_ms": 0.288,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 0.201,
+     "latency_p95_ms": 0.297,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.6,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 0.4,
+    "live_after_close": 1404,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.197,
+     "latency_p95_ms": 0.28,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 0.194,
+     "latency_p95_ms": 0.284,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.1,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_close_full",
+    "recovered": true,
+    "recovery_ms": 1.1,
+    "live_after_close": 1400,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.196,
+     "latency_p95_ms": 0.302,
+     "count": 320
+    },
+    "after_close": {
+     "latency_p50_ms": 0.189,
+     "latency_p95_ms": 0.267,
+     "count": 808
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m3-datachannel-stop-last/ws_close_full": [
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.8,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.148,
+     "latency_p95_ms": 0.201,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.134,
+     "latency_p95_ms": 0.213,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.3,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.9,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.145,
+     "latency_p95_ms": 0.217,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.133,
+     "latency_p95_ms": 0.191,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.9,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.146,
+     "latency_p95_ms": 0.202,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.155,
+     "latency_p95_ms": 0.221,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.9,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.135,
+     "latency_p95_ms": 0.191,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.148,
+     "latency_p95_ms": 0.208,
+     "count": 203
+    },
+    "max_gap_after_close_ms": 22.5,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_close_full",
+    "recovered": true,
+    "recovery_ms": 0.9,
+    "live_after_close": 350,
+    "filled": true,
+    "stalled_while_full": true,
+    "close_returned": true,
+    "close_s": 0.0,
+    "queued_readable_after_close": 1024,
+    "baseline": {
+     "latency_p50_ms": 0.15,
+     "latency_p95_ms": 0.197,
+     "count": 77
+    },
+    "after_close": {
+     "latency_p50_ms": 0.144,
+     "latency_p95_ms": 0.212,
+     "count": 202
+    },
+    "max_gap_after_close_ms": 20.2,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m3-datachannel-stop-last/dc_cycles": [
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.6
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.6
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.001
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.6
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.7
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_cycles",
+    "cycles_survived": 20,
+    "cycles_total": 20,
+    "cycles": [
+     {
+      "cycle": 0,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 1,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 2,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 3,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 4,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.6
+     },
+     {
+      "cycle": 5,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 6,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 7,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 8,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 9,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 10,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 11,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 12,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 13,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 14,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     },
+     {
+      "cycle": 15,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 16,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.6
+     },
+     {
+      "cycle": 17,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.3
+     },
+     {
+      "cycle": 18,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.4
+     },
+     {
+      "cycle": 19,
+      "opened": true,
+      "recovered": true,
+      "close_returned": true,
+      "recovery_ms": 0.5
+     }
+    ],
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m3-datachannel-stop-last/dc_bulk": [
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.321,
+    "mbit_s": 510.6,
+    "latency_p50_ms": 12.329,
+    "latency_p95_ms": 40.581,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.357,
+    "mbit_s": 459.6,
+    "latency_p50_ms": 5.887,
+    "latency_p95_ms": 37.18,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.333,
+    "mbit_s": 491.5,
+    "latency_p50_ms": 4.356,
+    "latency_p95_ms": 37.991,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.333,
+    "mbit_s": 492.0,
+    "latency_p50_ms": 11.544,
+    "latency_p95_ms": 43.072,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.334,
+    "mbit_s": 490.7,
+    "latency_p50_ms": 34.73,
+    "latency_p95_ms": 47.912,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m3-datachannel-stop-last/ws_bulk": [
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.167,
+    "mbit_s": 981.6,
+    "latency_p50_ms": 31.112,
+    "latency_p95_ms": 41.983,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.152,
+    "mbit_s": 1074.5,
+    "latency_p50_ms": 28.589,
+    "latency_p95_ms": 36.027,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.156,
+    "mbit_s": 1048.3,
+    "latency_p50_ms": 28.498,
+    "latency_p95_ms": 36.202,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.159,
+    "mbit_s": 1031.6,
+    "latency_p50_ms": 29.942,
+    "latency_p95_ms": 37.577,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "ws_bulk",
+    "received": 20000,
+    "complete": true,
+    "seconds": 0.205,
+    "mbit_s": 800.6,
+    "latency_p50_ms": 31.755,
+    "latency_p95_ms": 63.318,
+    "count": 20000,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ],
+  "m3-datachannel-stop-last/dc_latency": [
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.254,
+    "latency_p95_ms": 0.385,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.252,
+    "latency_p95_ms": 0.398,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.242,
+    "latency_p95_ms": 0.373,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.267,
+    "latency_p95_ms": 1.572,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   },
+   {
+    "type": "result",
+    "scenario": "dc_latency",
+    "latency_p50_ms": 0.261,
+    "latency_p95_ms": 1.106,
+    "count": 950,
+    "teardown_returned": true,
+    "teardown_s": 0.0
+   }
+  ]
+ }
+}

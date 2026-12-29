@@ -1,0 +1,284 @@
+{
+ "master": {
+  "0": [
+   {
+    "do_recv": 4548,
+    "enqueued": 4548,
+    "timers_armed": 4,
+    "timers_acted": 4,
+    "max_waiting": 3,
+    "min_count": -2,
+    "min_count_connected": -2,
+    "seconds": 0.264686,
+    "exit": 0
+   },
+   {
+    "do_recv": 5824,
+    "enqueued": 5824,
+    "timers_armed": 4,
+    "timers_acted": 4,
+    "max_waiting": 3,
+    "min_count": -2,
+    "min_count_connected": -2,
+    "seconds": 0.287524,
+    "exit": 0
+   },
+   {
+    "do_recv": 7252,
+    "enqueued": 7253,
+    "timers_armed": 3,
+    "timers_acted": 3,
+    "max_waiting": 4,
+    "min_count": -2,
+    "min_count_connected": -2,
+    "seconds": 0.313662,
+    "exit": 0
+   }
+  ],
+  "40": [
+   {
+    "do_recv": 15639,
+    "enqueued": 15600,
+    "timers_armed": 60,
+    "timers_acted": 43,
+    "max_waiting": 18,
+    "min_count": -36,
+    "min_count_connected": -36,
+    "seconds": 0.321933,
+    "exit": 0
+   },
+   {
+    "do_recv": 13103,
+    "enqueued": 13058,
+    "timers_armed": 66,
+    "timers_acted": 49,
+    "max_waiting": 23,
+    "min_count": -42,
+    "min_count_connected": -42,
+    "seconds": 0.309703,
+    "exit": 0
+   },
+   {
+    "do_recv": 5502,
+    "enqueued": 5454,
+    "timers_armed": 69,
+    "timers_acted": 52,
+    "max_waiting": 27,
+    "min_count": -45,
+    "min_count_connected": -45,
+    "seconds": 0.227382,
+    "exit": 0
+   }
+  ]
+ },
+ "m1-timer-calls-dorecv": {
+  "0": [
+   {
+    "do_recv": 8545,
+    "enqueued": 8547,
+    "timers_armed": 4,
+    "timers_acted": 2,
+    "max_waiting": 3,
+    "min_count": -1,
+    "min_count_connected": -1,
+    "seconds": 0.31054,
+    "exit": 0
+   },
+   {
+    "do_recv": 4796,
+    "enqueued": 4797,
+    "timers_armed": 4,
+    "timers_acted": 2,
+    "max_waiting": 3,
+    "min_count": -1,
+    "min_count_connected": -1,
+    "seconds": 0.296597,
+    "exit": 0
+   },
+   {
+    "do_recv": 4120,
+    "enqueued": 4122,
+    "timers_armed": 4,
+    "timers_acted": 2,
+    "max_waiting": 3,
+    "min_count": -1,
+    "min_count_connected": -1,
+    "seconds": 0.287163,
+    "exit": 0
+   }
+  ],
+  "40": [
+   {
+    "do_recv": 5528,
+    "enqueued": 5525,
+    "timers_armed": 20,
+    "timers_acted": 7,
+    "max_waiting": 5,
+    "min_count": -4,
+    "min_count_connected": -4,
+    "seconds": 0.287718,
+    "exit": 0
+   },
+   {
+    "do_recv": 4788,
+    "enqueued": 4786,
+    "timers_armed": 18,
+    "timers_acted": 6,
+    "max_waiting": 5,
+    "min_count": -3,
+    "min_count_connected": -3,
+    "seconds": 0.250636,
+    "exit": 0
+   },
+   {
+    "do_recv": 5666,
+    "enqueued": 5663,
+    "timers_armed": 20,
+    "timers_acted": 7,
+    "max_waiting": 5,
+    "min_count": -4,
+    "min_count_connected": -4,
+    "seconds": 0.284652,
+    "exit": 0
+   }
+  ]
+ },
+ "m2-no-generation": {
+  "0": [
+   {
+    "do_recv": 3498,
+    "enqueued": 3500,
+    "timers_armed": 3,
+    "timers_acted": 3,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.306428,
+    "exit": 0
+   },
+   {
+    "do_recv": 3034,
+    "enqueued": 3036,
+    "timers_armed": 3,
+    "timers_acted": 3,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.274755,
+    "exit": 0
+   },
+   {
+    "do_recv": 4380,
+    "enqueued": 4382,
+    "timers_armed": 3,
+    "timers_acted": 3,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.306672,
+    "exit": 0
+   }
+  ],
+  "40": [
+   {
+    "error": "no report",
+    "seconds": null,
+    "exit": 124
+   },
+   {
+    "do_recv": 6272,
+    "enqueued": 6274,
+    "timers_armed": 23,
+    "timers_acted": 18,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.303896,
+    "exit": 0
+   },
+   {
+    "do_recv": 4558,
+    "enqueued": 4560,
+    "timers_armed": 21,
+    "timers_acted": 20,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.321292,
+    "exit": 0
+   }
+  ]
+ },
+ "pr": {
+  "0": [
+   {
+    "do_recv": 4396,
+    "enqueued": 4398,
+    "timers_armed": 4,
+    "timers_acted": 2,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.277603,
+    "exit": 0
+   },
+   {
+    "do_recv": 2663,
+    "enqueued": 2665,
+    "timers_armed": 4,
+    "timers_acted": 2,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.26965,
+    "exit": 0
+   },
+   {
+    "do_recv": 5797,
+    "enqueued": 5799,
+    "timers_armed": 4,
+    "timers_acted": 2,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.305927,
+    "exit": 0
+   }
+  ],
+  "40": [
+   {
+    "do_recv": 6646,
+    "enqueued": 6648,
+    "timers_armed": 12,
+    "timers_acted": 6,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.293872,
+    "exit": 0
+   },
+   {
+    "do_recv": 6608,
+    "enqueued": 6610,
+    "timers_armed": 16,
+    "timers_acted": 6,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.30924,
+    "exit": 0
+   },
+   {
+    "do_recv": 4107,
+    "enqueued": 4109,
+    "timers_armed": 14,
+    "timers_acted": 6,
+    "max_waiting": 2,
+    "min_count": 0,
+    "min_count_connected": 0,
+    "seconds": 0.280884,
+    "exit": 0
+   }
+  ]
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "master": {
+  "churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.6,
+    "pair_ms_p95": 60.9
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.6,
+    "pair_ms_p95": 60.9
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.3
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 60.7
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.6,
+    "pair_ms_p95": 61.0
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 11.4
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.7
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 60.8
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 60.9
+   }
+  ],
+  "messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 407.9
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 438.1
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 463.3
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 455.5
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 432.3
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 441.0
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 403.4
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 392.4
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 445.2
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 433.4
+   }
+  ]
+ },
+ "pr": {
+  "churn": [
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 60.8
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.7
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.7
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.9
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.4,
+    "pair_ms_p95": 61.7
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.2
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 61.0
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8
+   },
+   {
+    "type": "result",
+    "scenario": "churn",
+    "pairs": 30,
+    "pair_ms_p50": 10.5,
+    "pair_ms_p95": 60.8
+   }
+  ],
+  "messages": [
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 422.6
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 438.5
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 391.5
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 405.6
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 414.0
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 377.6
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 421.6
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 440.7
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 432.9
+   },
+   {
+    "type": "result",
+    "scenario": "messages",
+    "received": 20000,
+    "complete": true,
+    "mbit_s": 431.1
+   }
+  ]
+ }
+}
