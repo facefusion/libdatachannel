@@ -4,11 +4,12 @@
 |---|---|
 | Branch | `pr/02-receive-queue` |
 | Base | `master` at `a782fe7d` |
-| State | submitted as [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710), changes requested on 2026-12-29 |
+| State | merged as [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) (`80c3f2c7`) |
+| Changed in review | the DataChannel part was dropped, as [#1709](https://github.com/paullouisageneau/libdatachannel/pull/1709) already fixed it; the WebSocket queue stops in `remoteClose()` instead of `close()`, so messages received until the peer has answered the close are kept; the queue starts again in `open()`, so a WebSocket still receives after being closed and reopened. The rest of this file describes the version before the review |
 | Requested | by the maintainer on 2026-12-10 ("General") |
 | Risk | low: only changes what happens when a channel is closed while its receive queue is full |
-| Size | +229 −0 in 5 files: library +7, tests +222 |
-| Owns | `src/impl/datachannel.cpp`, `src/impl/websocket.cpp`, `test/receivequeue.cpp` |
+| Size | +274 −0 in 5 files: library +11, tests +263 |
+| Owns | `src/impl/queue.hpp`, `src/impl/websocket.cpp`, `test/receivequeue.cpp` |
 | Shares | `test/main.cpp`, `CMakeLists.txt` (test registration only, own slots) |
 | Fixes | unit 4 |
 

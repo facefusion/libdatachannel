@@ -10,7 +10,7 @@ merged upstream: open PRs are never merged here.
 | | |
 |---|---|
 | Release | [`v0.25.0`](https://github.com/paullouisageneau/libdatachannel/releases/tag/v0.25.0) (2026-11-29) |
-| Base | `paullouisageneau/libdatachannel` `master` at `85bd5afd` (2026-12-29) |
+| Base | `paullouisageneau/libdatachannel` `master` at `f7d963a1` (2026-12-29) |
 
 ## Branches
 
@@ -18,16 +18,11 @@ merged upstream: open PRs are never merged here.
 |---|---|---|
 | `master` | mirror of upstream `master` | |
 | `next` | upstream `master`, this file, `prs/`, `cmake/stamp.cmake` | |
-| `pr/02-receive-queue` | [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) | open, changes requested |
-| `pr/03-capi` | [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) | open, changes requested |
-| `pr/04-websocket` | [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) | open, changes requested |
-| `pr/05-dtls` | [#1713](https://github.com/paullouisageneau/libdatachannel/pull/1713) | merged, no longer needed |
-| `pr/06-rtp-parsing` | [#1714](https://github.com/paullouisageneau/libdatachannel/pull/1714) | merged, no longer needed |
+| `pr/04-websocket` | [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) | merged, no longer needed |
 | `qa/revamp-test-suite` | test suite and the QA reports | |
 | `qa/rfc-test-stories` | RFC test stories | |
 
-Each PR branch is based on `master` and holds only the diff from `master` to that PR. The three open ones merge into
-`85bd5afd` and into each other without conflicts.
+The branches of the other merged PRs are deleted. No PR of ours is open.
 
 ## Our PRs
 
@@ -42,20 +37,14 @@ State: `proposal` (design open, waiting for the maintainer) → `planned` → `p
 |---|---|---|---|---|---|---|---|
 | [#1689](https://github.com/paullouisageneau/libdatachannel/pull/1689) | Fix out-of-order frame delivery | | | `fix/ordered-flush` | merged | low | +177 −0 |
 | [#1691](https://github.com/paullouisageneau/libdatachannel/pull/1691) | [Depacketizers](prs/01-depacketizers.md) (PR 1) | integration 5, 6, 7; unit 2, 3, 3a, 21, 51, 52; mutation M7 | `src/*rtpdepacketizer.cpp`, `include/rtc/rtpdepacketizer.hpp` | `pr/01-depacketizers` | merged | medium | +773 −21 |
-| [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) | [Receive queue](prs/02-receive-queue.md) (PR 2) | unit 4: the receive queue blocks the pushing thread once it holds 1024 messages, and `close()` never stops the queue | `src/impl/datachannel.cpp`, `src/impl/websocket.cpp`, `test/receivequeue.cpp` | `pr/02-receive-queue` | changes requested | low | +229 −0 |
-| [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) | [C API](prs/03-capi.md) (PR 3) | integration 1: the media interceptor inverts its callback and crashes with several tracks; integration 2: `rtcCleanup()` deadlocks when objects are still alive; integration 3: use-after-free at process exit with live objects | `src/capi.cpp`, `test/capi_lifetime.cpp` | `pr/03-capi` | changes requested | medium | +350 −24 |
-| [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) | [WebSocket](prs/04-websocket.md) (PR 4) | mutation M1: the 64-bit frame length is never validated; mutation M2: any `accept()` error other than EAGAIN stops the server; unit 5: the handshake buffer has no size limit and is re-parsed on every chunk; unit 16: misaligned length reads | `src/impl/wstransport.cpp`, `src/impl/tcpserver.cpp`, `src/impl/wshandshake.cpp`, `test/websocket_robustness.cpp` | `pr/04-websocket` | changes requested | medium | +376 −6 |
+| [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) | [Receive queue](prs/02-receive-queue.md) (PR 2) | unit 4: the receive queue blocks the pushing thread once it holds 1024 messages, and `close()` never stops the queue | `src/impl/queue.hpp`, `src/impl/websocket.cpp`, `test/receivequeue.cpp` | `pr/02-receive-queue` | merged | low | +274 −0 |
+| [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) | [C API](prs/03-capi.md) (PR 3) | integration 1: the media interceptor inverts its callback and crashes with several tracks; integration 2: `rtcCleanup()` deadlocks when objects are still alive; integration 3: use-after-free at process exit with live objects | `src/capi.cpp`, `test/capi_lifetime.cpp` | `pr/03-capi` | merged | medium | +355 −24 |
+| [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) | [WebSocket](prs/04-websocket.md) (PR 4) | mutation M1: the 64-bit frame length is never validated; mutation M2: any `accept()` error other than EAGAIN stops the server; unit 5: the handshake buffer has no size limit and is re-parsed on every chunk; unit 16: misaligned length reads | `src/impl/wstransport.cpp`, `src/impl/tcpserver.cpp`, `src/impl/wshandshake.cpp`, `src/impl/socket.hpp`, `test/websocket_robustness.cpp` | `pr/04-websocket` | merged | medium | +339 −6 |
 | [#1713](https://github.com/paullouisageneau/libdatachannel/pull/1713) | [DTLS](prs/05-dtls.md) (PR 5) | integration 8: the DTLS transport loses track of its scheduled receives (all three TLS backends); GnuTLS busy loop while waiting for the peer | `src/impl/dtlstransport.cpp`, `src/impl/dtlstransport.hpp`, `test/dtls_loss.cpp` | `pr/05-dtls` | merged | low | +347 −15 |
 | [#1714](https://github.com/paullouisageneau/libdatachannel/pull/1714) | [RTP/RTCP parsing](prs/06-rtp-parsing.md) (PR 6) | unit 1: one SDES packet stalls the receive thread; SR/RR report blocks past the end of the packet | `src/rtp.cpp`, `test/rtcp_parsing.cpp` | `pr/06-rtp-parsing` | merged | low | +294 −27 |
 | 7 | [Jitter buffer](prs/07-jitter-buffer.md) | frames lost to reordering | new files only | `pr/07-jitter-buffer` | proposal | low | — |
 
-### Open review comments (2026-12-29)
-
-| PR | The maintainer asks for |
-|---|---|
-| [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) | The DataChannel part is already fixed by [#1709](https://github.com/paullouisageneau/libdatachannel/pull/1709). In the WebSocket, `mRecvQueue.stop()` should move to `remoteClose()`, so that the last received messages are not dropped before a clean close. |
-| [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) | The tests do not compile on Windows. Otherwise it looks good. |
-| [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) | Use the `SEXXX` defines everywhere in `tcpserver.cpp`, handle the `accept()` errors the same way on every platform, and do not silently skip tests on Windows. |
+All the issues the maintainer asked for are merged. The jitter buffer waits for his direction.
 
 ## PR notes in `prs/`
 
@@ -65,9 +54,9 @@ The directory with the same name holds its graphs, measurements, videos (`live/`
 | Notes | Directory | PR | State |
 |---|---|---|---|
 | [01-depacketizers.md](prs/01-depacketizers.md) | [prs/01-depacketizers/](prs/01-depacketizers) | [#1691](https://github.com/paullouisageneau/libdatachannel/pull/1691) | merged |
-| [02-receive-queue.md](prs/02-receive-queue.md) | [prs/02-receive-queue/](prs/02-receive-queue) | [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) | changes requested |
-| [03-capi.md](prs/03-capi.md) | [prs/03-capi/](prs/03-capi) | [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) | changes requested |
-| [04-websocket.md](prs/04-websocket.md) | [prs/04-websocket/](prs/04-websocket) | [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) | changes requested |
+| [02-receive-queue.md](prs/02-receive-queue.md) | [prs/02-receive-queue/](prs/02-receive-queue) | [#1710](https://github.com/paullouisageneau/libdatachannel/pull/1710) | merged |
+| [03-capi.md](prs/03-capi.md) | [prs/03-capi/](prs/03-capi) | [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) | merged |
+| [04-websocket.md](prs/04-websocket.md) | [prs/04-websocket/](prs/04-websocket) | [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) | merged |
 | [05-dtls.md](prs/05-dtls.md) | [prs/05-dtls/](prs/05-dtls) | [#1713](https://github.com/paullouisageneau/libdatachannel/pull/1713) | merged |
 | [06-rtp-parsing.md](prs/06-rtp-parsing.md) | [prs/06-rtp-parsing/](prs/06-rtp-parsing) | [#1714](https://github.com/paullouisageneau/libdatachannel/pull/1714) | merged |
 | [07-jitter-buffer.md](prs/07-jitter-buffer.md) | | | proposal |
@@ -103,9 +92,11 @@ changes, the merge commit against its first parent.
 | [#1705](https://github.com/paullouisageneau/libdatachannel/pull/1705) | Fix quadratic parsing of rid attributes in remote descriptions | gubatron | merged | low | +78 −16 |
 | [#1692](https://github.com/paullouisageneau/libdatachannel/pull/1692) | Fix race when closing transports during a buffered amount callback | pinhopro | merged | medium | +1 −1 |
 | [#1709](https://github.com/paullouisageneau/libdatachannel/pull/1709) | Fix deadlock on close in DataChannel | szabolcsdombi | merged | low | +1 −0 |
+| [#1717](https://github.com/paullouisageneau/libdatachannel/pull/1717) | Make it compatible with newer C++ standards | Chocobo1 | merged | low | +5 −5 |
+| [#1650](https://github.com/paullouisageneau/libdatachannel/pull/1650) | Skip padding OBUs during AV1 RTP packetization | JoTurk | merged | low | +5 −1 |
 
 ## Build stamp
 
 Our builds add [`cmake/stamp.cmake`](cmake/stamp.cmake), which makes `rtcGetBuildVersion()` return the version and
-commit, for example `libdatachannel 0.25.0 @ 85bd5afd`. It is not part of any PR. Builds set the upstream commit with
+commit, for example `libdatachannel 0.25.0 @ f7d963a1`. It is not part of any PR. Builds set the upstream commit with
 `-DRTC_COMMIT=<commit>`.

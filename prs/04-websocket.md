@@ -4,11 +4,12 @@
 |---|---|
 | Branch | `pr/04-websocket` |
 | Base | `master` at `a782fe7d` |
-| State | submitted as [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712), changes requested on 2026-12-29 |
+| State | merged as [#1712](https://github.com/paullouisageneau/libdatachannel/pull/1712) (`e71968ba`) |
+| Changed in review | the `accept()` errors use `SEXXX` defines (added to `src/impl/socket.hpp`) and are handled the same way on every platform; the tests run on Windows too; the descriptor exhaustion test was dropped, as it depends on POSIX resource limits; the handshake limit test sends 16 KB + 1 byte instead of 64 KB. The rest of this file describes the version before the review |
 | Requested | by the maintainer on 2026-12-10 ("WebSocket") |
 | Risk | medium: rejects frames and handshakes that are accepted today, and changes how the server reacts to `accept()` errors |
-| Size | +376 −6 in 6 files: library +74 −6, tests +302 |
-| Owns | `src/impl/wstransport.cpp`, `src/impl/tcpserver.cpp`, `src/impl/wshandshake.cpp`, `test/websocket_robustness.cpp` |
+| Size | +339 −6 in 7 files: library +75 −6, tests +264 |
+| Owns | `src/impl/wstransport.cpp`, `src/impl/tcpserver.cpp`, `src/impl/wshandshake.cpp`, `src/impl/socket.hpp`, `test/websocket_robustness.cpp` |
 | Shares | `test/main.cpp`, `CMakeLists.txt` (test registration only, own slots) |
 | Fixes | mutation M1, mutation M2, unit 5, unit 16 |
 

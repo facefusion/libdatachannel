@@ -4,10 +4,11 @@
 |---|---|
 | Branch | `pr/03-capi` |
 | Base | `master` at `a782fe7d` |
-| State | submitted as [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711), changes requested on 2026-12-29 |
+| State | merged as [#1711](https://github.com/paullouisageneau/libdatachannel/pull/1711) (`530762cb`) |
+| Changed in review | the tests include `rtc.hpp` to link on Windows, and compile the RTP helpers only with media support. The rest of this file describes the version before the review |
 | Requested | by the maintainer on 2026-12-10 ("C API") |
 | Risk | medium: changes how C API objects are destroyed by `rtcCleanup()` and at process exit |
-| Size | +350 −24 in 4 files: library +53 −24, tests +297 |
+| Size | +355 −24 in 4 files: library +53 −24, tests +302 |
 | Owns | `src/capi.cpp`, `test/capi_lifetime.cpp` |
 | Shares | `test/main.cpp`, `CMakeLists.txt` (test registration only, own slots) |
 | Fixes | integration 1, 2, 3 (also listed as unit 9, 10, 11), plus the replacement metadata bug found while testing |
