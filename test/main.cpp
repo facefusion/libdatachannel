@@ -34,6 +34,7 @@ TestResult test_dtls_srtp_handshake_loss();
 TestResult test_pem();
 TestResult test_negotiated();
 TestResult test_reliability();
+TestResult test_datachannel_receive_queue_close();
 TestResult test_simulcast_sdp_generation();
 TestResult test_simulcast_sdp_parsing();
 TestResult test_turn_connectivity();
@@ -74,8 +75,13 @@ TestResult test_capi_connectivity();
 TestResult test_capi_track();
 TestResult test_websocket();
 TestResult test_websocketserver();
+TestResult test_websocket_receive_queue_close();
+TestResult test_websocket_reopen();
 TestResult test_websocketserver_tls_concurrent_send_recv();
 TestResult test_capi_websocketserver();
+TestResult test_websocket_frame_length();
+TestResult test_websocket_large_message();
+TestResult test_websocket_handshake_limit();
 size_t benchmark(chrono::milliseconds duration);
 
 void test_benchmark() {
@@ -109,6 +115,10 @@ TestResult test_capi_cleanup() {
 	}
 }
 
+TestResult test_capi_media_interceptor_one_track();
+TestResult test_capi_media_interceptor_two_tracks();
+TestResult test_capi_cleanup_live_callbacks();
+
 static const vector<Test> tests = {
     // C++ API tests
     Test("Certificate generation with small thread pool", test_certificate_small_thread_pool),
@@ -128,6 +138,7 @@ static const vector<Test> tests = {
     // Test("WebRTC TURN connectivity", test_turn_connectivity),
     Test("WebRTC negotiated DataChannel", test_negotiated),
     Test("WebRTC reliability mode", test_reliability),
+    Test("DataChannel receive queue release on close", test_datachannel_receive_queue_close),
     Test("WebRTC simulcast SDP generation", test_simulcast_sdp_generation),
     Test("WebRTC simulcast SDP parsing", test_simulcast_sdp_parsing),
 #if RTC_ENABLE_MEDIA
@@ -169,8 +180,13 @@ static const vector<Test> tests = {
     // TODO: Temporarily disabled as the echo service is unreliable
     // Test("WebSocket", test_websocket),
     Test("WebSocketServer", test_websocketserver),
+    Test("WebSocket receive queue release on close", test_websocket_receive_queue_close),
+    Test("WebSocket reopening", test_websocket_reopen),
     Test("WebSocketServer TLS concurrent send and receive",
          test_websocketserver_tls_concurrent_send_recv),
+    Test("WebSocket frame length validation", test_websocket_frame_length),
+    Test("WebSocket large message", test_websocket_large_message),
+    Test("WebSocket handshake size limit", test_websocket_handshake_limit),
 #endif
     Test("Cleanup", test_cleanup),
     // C API tests
@@ -182,6 +198,13 @@ static const vector<Test> tests = {
     Test("WebSocketServer C API", test_capi_websocketserver),
 #endif
     Test("C API cleanup", test_capi_cleanup),
+#if RTC_ENABLE_MEDIA
+    Test("C API media interceptor", test_capi_media_interceptor_one_track),
+    // On a build without the fix, this one crashes the runner: keep it after the one-track test
+    Test("C API media interceptor with two tracks", test_capi_media_interceptor_two_tracks),
+#endif
+    // Last: on failure, a deadlocked rtcCleanup() keeps the C API locked
+    Test("C API cleanup with live callbacks", test_capi_cleanup_live_callbacks),
 };
 
 int main(int argc, char **argv) {
